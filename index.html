@@ -78,6 +78,8 @@ button{font:inherit;cursor:pointer}
 .lbl{margin:0 0 9px;font:600 11px/1 ui-sans-serif,system-ui,sans-serif;
   letter-spacing:.11em;text-transform:uppercase;color:var(--zeste)}
 .hint{margin:8px 0 0;font-size:12.5px;color:var(--encre-douce)}
+.version{margin:0;padding:10px 16px;border-top:1px solid var(--trait);
+  font-size:11.5px;color:var(--encre-douce)}
 
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{position:relative;display:inline-flex}
@@ -182,6 +184,16 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 .paper svg.w{width:min(310px,100%)}
 .paper svg text{fill:currentColor;stroke:none;font:11px ui-sans-serif,system-ui,sans-serif}
 .paper svg .n{fill:currentColor}.paper svg .co{stroke:var(--co)}.paper svg .cv{stroke:var(--cv)}
+.paper svg .cb{stroke:var(--cb)}
+.paper svg .gr{stroke:#d9dce3;stroke-width:.8}
+.paper svg .ax{stroke:#8a8f98;stroke-width:1.1}
+.paper svg .pt{fill:currentColor;stroke:none}
+.paper svg .pl{fill:var(--cb);stroke:none;opacity:.14}
+.paper svg .tir{stroke-dasharray:3 3}
+.paper svg .lb{font-size:10px;fill:var(--mu)}
+.paper .fx>.sch{flex:0 0 auto;width:min(330px,100%)}
+.paper .sch svg{width:100%}
+.paper .sch .avert{display:block;margin-top:3px;font-size:11px;color:var(--mu);font-style:italic}
 .paper .fig{border:1px dashed color-mix(in srgb,var(--mu) 55%,transparent);border-radius:8px;
   padding:9px 12px;margin:10px 0;font-size:13px;color:var(--mu)}
 .paper .pied{margin-top:30px;padding-top:10px;border-top:1px solid #e8e8e4;
@@ -231,7 +243,8 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
       <h3 class="lbl" id="lbl1">1 · La leçon</h3>
       <div class="lignebtn" style="margin-top:0">
         <button class="btn mini jus" id="btnPrompt">Copier le prompt</button>
-        <button class="btn mini" id="btnExemple">Charger l’exemple</button>
+        <button class="btn mini" id="btnExempleM">Exemple · maths</button>
+        <button class="btn mini" id="btnExemple">Exemple · physique</button>
         <button class="btn mini" id="btnFichier">Ouvrir un .json</button>
         <input type="file" id="fichier" accept=".json,application/json" hidden>
       </div>
@@ -299,6 +312,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
       </ol>
       <p class="hint">Tes leçons enregistrées restent dans ce navigateur, sur cet appareil. Rien n’est envoyé sur Internet.</p>
     </details>
+    <p class="version">Lemon v1.3 · 15 décembre 2026</p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
@@ -350,6 +364,27 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 "points_incertitude":[]}
 </script>
 
+<script id="exempleMaths" type="application/json">
+{"meta":{"titre":"Fonction carré, tangente et cercle trigonométrique (extrait)","matiere":"mathématiques","niveau":"Terminale","source":"exemple de démonstration des schémas","profondeur":2},
+"essentiel":["La fonction carré est positive, décroissante puis croissante.","La tangente en a a pour coefficient directeur f′(a).","Sur le cercle trigonométrique, cos est l’abscisse et sin l’ordonnée."],
+"sections":[
+{"id":"s1","titre":"1. La fonction carré","elements":[
+{"id":"e1","type":"definition","niveau":1,"titre":"Fonction carré","texte":"La fonction carré associe à tout réel [[ x ]] le nombre [[ x^2 ]].","explication":"Autrement dit, on multiplie le nombre par lui-même ; le résultat ne peut pas être négatif.","schema":{"type":"courbe","x":[-3,3],"courbes":[{"f":"x^2","nom":"𝒞"}],"points":[{"x":0,"y":0,"nom":"O"}]}},
+{"id":"e2","type":"propriete","niveau":1,"titre":"Signe et variations","texte":"Pour tout réel [[ x ]], [[ x^2 ≥ 0 ]], avec égalité seulement si [[ x = 0 ]]. La fonction carré est décroissante sur les réels négatifs et croissante sur les réels positifs.","explication":"Autrement dit, elle descend jusqu’à 0 puis remonte, et 0 est son minimum.","schema":{"type":"axe","de":-4,"a":4,"graduation":1,"intervalles":[{"de":"-inf","a":0,"nom":"décroissante"},{"de":0,"a":"inf","nom":"croissante"}]}},
+{"id":"e3","type":"exemple","niveau":2,"pour":"e2","priorite":1,"texte":"[[ (−3)^2 = 9 ]] et [[ 3^2 = 9 ]] : deux nombres opposés ont le même carré, ce que traduit la symétrie de la courbe."}]},
+{"id":"s2","titre":"2. Tangente en un point","elements":[
+{"id":"e4","type":"propriete","niveau":1,"titre":"Équation de la tangente","texte":"Si [[ f ]] est dérivable en [[ a ]], la tangente à sa courbe au point d’abscisse [[ a ]] a pour équation [[ y = f'(a)(x − a) + f(a) ]].","explication":"Autrement dit, c’est la droite qui passe par le point et qui suit la pente de la courbe à cet endroit.","schema":{"type":"courbe","x":[-2,3],"y":[-2,6],"courbes":[{"f":"x^2","nom":"𝒞"}],"tangente":{"en":1},"points":[{"x":1,"nom":"A"}]}},
+{"id":"e5","type":"exemple","niveau":2,"pour":"e4","priorite":1,"texte":"Pour [[ f(x) = x^2 ]] et [[ a = 1 ]] : [[ f'(x) = 2x ]] donc [[ f'(1) = 2 ]], et [[ f(1) = 1 ]]. La tangente a pour équation [[ y = 2(x − 1) + 1 ]], soit [[ y = 2x − 1 ]]."},
+{"id":"e6","type":"ajout","niveau":2,"texte":"L’aire sous la courbe de [[ f(x) = x^2 ]] entre 0 et 2 vaut [[ {2^3|3} = {8|3} ]], soit environ 2,67.","schema":{"type":"courbe","x":[-0.5,3],"y":[-1,6],"courbes":[{"f":"x^2"}],"aire":{"de":0,"a":2}}}]},
+{"id":"s3","titre":"3. Cercle trigonométrique","elements":[
+{"id":"e7","type":"definition","niveau":1,"titre":"Cosinus et sinus","texte":"À un réel [[ t ]] on associe le point [[ M ]] du cercle de centre O et de rayon 1 obtenu en parcourant l’arc de longueur [[ t ]] depuis le point de coordonnées [[ (1 ; 0) ]]. Alors [[ cos(t) ]] est l’abscisse de [[ M ]] et [[ sin(t) ]] son ordonnée.","explication":"Autrement dit, on lit le cosinus à l’horizontale et le sinus à la verticale.","schema":{"type":"trigo","angles":[{"a":"pi/3","nom":"t = π/3","montrer":true}]}},
+{"id":"e8","type":"propriete","niveau":1,"titre":"Valeurs remarquables","texte":"[[ cos(0) = 1 ]], [[ cos(π/6) = {√(3)|2} ]], [[ cos(π/4) = {√(2)|2} ]], [[ cos(π/3) = {1|2} ]] et [[ cos(π/2) = 0 ]] ; les sinus suivent dans l’autre sens.","explication":"Autrement dit, quand l’angle grandit du quart de tour, le cosinus descend de 1 à 0 pendant que le sinus monte de 0 à 1.","schema":{"type":"trigo"}},
+{"id":"e9","type":"ajout","niveau":2,"texte":"Les mêmes valeurs se retrouvent dans un triangle rectangle, où le cosinus est le quotient du côté adjacent par l’hypoténuse.","svg":"<svg viewBox=\"0 0 200 118\"><path d=\"M48 92 H178 L48 26 Z\"/><path d=\"M48 80 H60 V92\"/><text x=\"113\" y=\"108\" text-anchor=\"middle\">adjacent</text><text x=\"41\" y=\"62\" text-anchor=\"end\">opposé</text><text x=\"115\" y=\"52\">hypoténuse</text></svg>"}]}],
+"pieges":[{"section":"s1","texte":"Écrire que la racine de [[ x^2 ]] vaut [[ x ]] : elle vaut [[ |x| ]]."},{"section":"s3","texte":"Lire le sinus à l’horizontale : c’est le cosinus."}],
+"autotest":[{"section":"s2","question":"Quelle est l’équation de la tangente à la courbe de [[ f(x) = x^2 ]] en [[ a = 1 ]] ?","reponse":"[[ y = 2x − 1 ]]."},{"section":"s3","question":"Que vaut [[ cos(π/3) ]] ?","reponse":"[[ {1|2} ]]."}],
+"points_incertitude":[]}
+</script>
+
 <!-- PROMPTS:DEBUT -->
 <script id="promptExpress" type="text/plain">
 PROMPT LEMON — NIVEAU 1 : FICHE EXPRESS
@@ -398,6 +433,8 @@ Interdits ici : exemple, remarque, demonstration, exercice. N'en produis aucun.
 Tu passes toute la leçon au crible et tu gardes les notions dont le reste dépend. Vise 12 à 20 éléments au total. Si la leçon est courte, garde tout ce qui relève de ces types ; si elle est longue, garde ce sans quoi aucun exercice ne peut être traité.
 
 Les pièges sont le second cœur de cette fiche : donnes-en 2 à 6, ceux qui coûtent vraiment des points.
+
+Schémas : deux ou trois au maximum, uniquement là où une image remplace un paragraphe. Voir « SCHÉMAS » en section 5.
 
 =======================================
 3. LA RÈGLE D'ÉCRITURE DE CE NIVEAU
@@ -456,9 +493,34 @@ Chaque élément de « elements » :
 - "texte" : le contenu, une phrase. Pour une methode, "etapes" (liste de 3 phrases au plus) remplace "texte" ;
 - "titre" : obligatoire pour definition, propriete et methode. Court : « Loi des nœuds », « Critère de divisibilité par 9 » ;
 - "explication" : obligatoire pour definition et propriete ;
-- "figure" : facultatif, voir ci-dessous.
+- "figure", "schema" ou "svg" : facultatif, voir ci-dessous.
 
-Figures. Pour une définition ou une propriété qui se comprend mieux avec un schéma, mets dans "figure" l'identifiant d'un schéma de la bibliothèque du site : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence. Si aucun ne convient mais qu'un schéma aiderait, mets "figure": null et ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
+SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'élément concerné, qui n'est pas forcément une définition. Un seul schéma par élément, et seulement là où il aide vraiment à comprendre.
+
+1) La bibliothèque du site. Si un schéma tout prêt convient, mets son identifiant dans "figure" : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence.
+
+2) La description. Pour les schémas de mathématiques, ne dessine pas : décris le schéma dans le champ "schema" et le site le trace proprement. Trois types existent.
+
+· Repère et courbe de fonction :
+  "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x^2","nom":"𝒞"}]}
+  Options : "y":[min,max] (sinon l'échelle est calculée), "tangente":{"en":1}, "aire":{"de":0,"a":2}, "points":[{"x":1,"nom":"A"}] (le "y" est facultatif : il est pris sur la courbe), "asymptotes":[{"v":2},{"h":0}], "pas_x", "pas_y", "nom_x", "nom_y". Plusieurs courbes peuvent figurer dans la liste. Pour une suite, ajoute "discret":true à la courbe : les points sont placés aux entiers.
+  ATTENTION : l'expression de "f" s'écrit en notation d'ordinateur, et surtout PAS dans la notation des formules de la section 6. On écrit x^2, 1/x, sqrt(x), exp(x), ln(x), log(x), sin(x), cos(x), tan(x), abs(x), pi, e. Le produit implicite est accepté : 2x, 3sin(x), (x+1)(x-2). Ni accolades, ni barres de fraction, ni crochets doubles ici.
+
+· Cercle trigonométrique :
+  "schema": {"type":"trigo"} donne le cercle avec π/6, π/4, π/3, π/2, π et 3π/2.
+  Pour mettre en avant un angle avec ses projections sur les axes :
+  "schema": {"type":"trigo","angles":[{"a":"pi/3","nom":"t = π/3","montrer":true}]}
+  Le champ "a" est une expression de la même notation qu'au point précédent : 0, pi/4, 2pi/3.
+
+· Droite réelle, intervalles, variations :
+  "schema": {"type":"axe","de":-4,"a":6,"graduation":1,
+             "intervalles":[{"de":-1,"a":3,"ouvert_droite":true,"nom":"[−1 ; 3["}],
+             "points":[{"x":5,"nom":"5"}]}
+  "ouvert_gauche" et "ouvert_droite" ouvrent les bornes ; une borne infinie s'écrit "-inf" ou "inf". Les intervalles se superposent sans se gêner : c'est ce qui permet de montrer un tableau de variations simple.
+
+3) Le dessin, en dernier recours seulement. Si ni 1 ni 2 ne convient et que le schéma est vraiment nécessaire à la compréhension, dessine-le toi-même en SVG dans le champ "svg". Règles : un seul élément <svg> portant un attribut viewBox ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g ; aucun script, aucun attribut style, aucune image extérieure (le site les retire, et un SVG illisible est écarté). Prends un repère d'environ 200 sur 120, des textes de 11 unités, et place les étiquettes à distance des traits : un schéma dont le texte chevauche un trait est inutilisable. Ce schéma sera affiché avec la mention « à vérifier », parce qu'une IA place mal les objets dans l'espace.
+
+Si aucun des trois ne convient mais qu'un schéma aiderait, laisse ces champs de côté et ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
 
 =======================================
 6. FORMULES
@@ -481,6 +543,7 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - Les longueurs de la section 3 sont tenues, sauf là où l'énoncé exact l'imposait.
 - Tous les calculs ont été refaits.
 - Toutes les formules sont entre [[ ]], dans la notation de la section 6.
+- Chaque "schema" suit la notation de la section 5 : expression de fonction en notation d'ordinateur, jamais entre [[ ]]. Aucun schéma dont une étiquette chevauche un trait.
 - Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
 - La fiche tient en une à deux pages : 12 à 20 éléments.
 
@@ -541,6 +604,8 @@ Chaque définition et chaque propriété a exactement un exemple, de "priorite" 
 Si « Alléger » vaut oui et que la leçon est très longue, retire d'abord les répétitions, les remarques secondaires et les exemples redondants — jamais une condition d'application.
 
 Les pièges : 3 à 8, ceux qui coûtent vraiment des points.
+
+Schémas : partout où une image fait gagner du temps, sans dépasser un par notion. Voir « SCHÉMAS » en section 5.
 
 =======================================
 3. LA RÈGLE D'ÉCRITURE DE CE NIVEAU
@@ -604,9 +669,34 @@ Chaque élément de « elements » :
 - "explication" : obligatoire pour definition et propriete ;
 - "pour" : obligatoire pour un exemple (l'id de la notion illustrée), facultatif pour un ajout ;
 - "priorite" : obligatoire pour un exemple ; vaut 1 à ce niveau ;
-- "figure" : facultatif, voir ci-dessous.
+- "figure", "schema" ou "svg" : facultatif, voir ci-dessous.
 
-Figures. Pour une définition ou une propriété qui se comprend mieux avec un schéma, mets dans "figure" l'identifiant d'un schéma de la bibliothèque du site : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence. Si aucun ne convient mais qu'un schéma aiderait, mets "figure": null et ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
+SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'élément concerné, qui n'est pas forcément une définition. Un seul schéma par élément, et seulement là où il aide vraiment à comprendre.
+
+1) La bibliothèque du site. Si un schéma tout prêt convient, mets son identifiant dans "figure" : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence.
+
+2) La description. Pour les schémas de mathématiques, ne dessine pas : décris le schéma dans le champ "schema" et le site le trace proprement. Trois types existent.
+
+· Repère et courbe de fonction :
+  "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x^2","nom":"𝒞"}]}
+  Options : "y":[min,max] (sinon l'échelle est calculée), "tangente":{"en":1}, "aire":{"de":0,"a":2}, "points":[{"x":1,"nom":"A"}] (le "y" est facultatif : il est pris sur la courbe), "asymptotes":[{"v":2},{"h":0}], "pas_x", "pas_y", "nom_x", "nom_y". Plusieurs courbes peuvent figurer dans la liste. Pour une suite, ajoute "discret":true à la courbe : les points sont placés aux entiers.
+  ATTENTION : l'expression de "f" s'écrit en notation d'ordinateur, et surtout PAS dans la notation des formules de la section 6. On écrit x^2, 1/x, sqrt(x), exp(x), ln(x), log(x), sin(x), cos(x), tan(x), abs(x), pi, e. Le produit implicite est accepté : 2x, 3sin(x), (x+1)(x-2). Ni accolades, ni barres de fraction, ni crochets doubles ici.
+
+· Cercle trigonométrique :
+  "schema": {"type":"trigo"} donne le cercle avec π/6, π/4, π/3, π/2, π et 3π/2.
+  Pour mettre en avant un angle avec ses projections sur les axes :
+  "schema": {"type":"trigo","angles":[{"a":"pi/3","nom":"t = π/3","montrer":true}]}
+  Le champ "a" est une expression de la même notation qu'au point précédent : 0, pi/4, 2pi/3.
+
+· Droite réelle, intervalles, variations :
+  "schema": {"type":"axe","de":-4,"a":6,"graduation":1,
+             "intervalles":[{"de":-1,"a":3,"ouvert_droite":true,"nom":"[−1 ; 3["}],
+             "points":[{"x":5,"nom":"5"}]}
+  "ouvert_gauche" et "ouvert_droite" ouvrent les bornes ; une borne infinie s'écrit "-inf" ou "inf". Les intervalles se superposent sans se gêner : c'est ce qui permet de montrer un tableau de variations simple.
+
+3) Le dessin, en dernier recours seulement. Si ni 1 ni 2 ne convient et que le schéma est vraiment nécessaire à la compréhension, dessine-le toi-même en SVG dans le champ "svg". Règles : un seul élément <svg> portant un attribut viewBox ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g ; aucun script, aucun attribut style, aucune image extérieure (le site les retire, et un SVG illisible est écarté). Prends un repère d'environ 200 sur 120, des textes de 11 unités, et place les étiquettes à distance des traits : un schéma dont le texte chevauche un trait est inutilisable. Ce schéma sera affiché avec la mention « à vérifier », parce qu'une IA place mal les objets dans l'espace.
+
+Si aucun des trois ne convient mais qu'un schéma aiderait, laisse ces champs de côté et ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
 
 =======================================
 6. FORMULES
@@ -629,6 +719,7 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - Chaque exemple montre le calcul en entier, et tu l'as refait toi-même.
 - Les longueurs de la section 3 sont tenues.
 - Toutes les formules sont entre [[ ]], dans la notation de la section 6.
+- Chaque "schema" suit la notation de la section 5 : expression de fonction en notation d'ordinateur, jamais entre [[ ]]. Aucun schéma dont une étiquette chevauche un trait.
 - Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
 - La fiche tient en trois à cinq pages.
 
@@ -688,6 +779,8 @@ Ce qui est attendu en plus des autres niveaux :
 Si la leçon ne démontre pas une propriété importante, écris la démonstration toi-même : elle prend alors le type « demonstration » et son texte commence par « Démonstration ajoutée : ». Si tu ne sais pas la démontrer proprement, ne bricole pas : dis-le dans « points_incertitude ».
 
 Les pièges : 5 à 12, y compris les pièges de raisonnement (hypothèse oubliée, réciproque fausse, cas limite).
+
+Schémas : aussi souvent qu'ils éclairent, y compris sur un exemple ou une démonstration. Voir « SCHÉMAS » en section 5.
 
 =======================================
 3. LA RÈGLE D'ÉCRITURE DE CE NIVEAU
@@ -753,9 +846,34 @@ Chaque élément de « elements » :
 - "pour" : obligatoire pour un exemple et pour une demonstration (l'id de la notion illustrée ou démontrée), facultatif pour un ajout ;
 - "priorite" : obligatoire pour un exemple ; 1 pour l'exemple principal, 2 pour le second ;
 - "solution" : obligatoire pour un exercice ;
-- "figure" : facultatif, voir ci-dessous.
+- "figure", "schema" ou "svg" : facultatif, voir ci-dessous.
 
-Figures. Pour une définition ou une propriété qui se comprend mieux avec un schéma, mets dans "figure" l'identifiant d'un schéma de la bibliothèque du site : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence. Si aucun ne convient mais qu'un schéma aiderait, mets "figure": null et ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
+SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'élément concerné, qui n'est pas forcément une définition. Un seul schéma par élément, et seulement là où il aide vraiment à comprendre.
+
+1) La bibliothèque du site. Si un schéma tout prêt convient, mets son identifiant dans "figure" : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence.
+
+2) La description. Pour les schémas de mathématiques, ne dessine pas : décris le schéma dans le champ "schema" et le site le trace proprement. Trois types existent.
+
+· Repère et courbe de fonction :
+  "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x^2","nom":"𝒞"}]}
+  Options : "y":[min,max] (sinon l'échelle est calculée), "tangente":{"en":1}, "aire":{"de":0,"a":2}, "points":[{"x":1,"nom":"A"}] (le "y" est facultatif : il est pris sur la courbe), "asymptotes":[{"v":2},{"h":0}], "pas_x", "pas_y", "nom_x", "nom_y". Plusieurs courbes peuvent figurer dans la liste. Pour une suite, ajoute "discret":true à la courbe : les points sont placés aux entiers.
+  ATTENTION : l'expression de "f" s'écrit en notation d'ordinateur, et surtout PAS dans la notation des formules de la section 6. On écrit x^2, 1/x, sqrt(x), exp(x), ln(x), log(x), sin(x), cos(x), tan(x), abs(x), pi, e. Le produit implicite est accepté : 2x, 3sin(x), (x+1)(x-2). Ni accolades, ni barres de fraction, ni crochets doubles ici.
+
+· Cercle trigonométrique :
+  "schema": {"type":"trigo"} donne le cercle avec π/6, π/4, π/3, π/2, π et 3π/2.
+  Pour mettre en avant un angle avec ses projections sur les axes :
+  "schema": {"type":"trigo","angles":[{"a":"pi/3","nom":"t = π/3","montrer":true}]}
+  Le champ "a" est une expression de la même notation qu'au point précédent : 0, pi/4, 2pi/3.
+
+· Droite réelle, intervalles, variations :
+  "schema": {"type":"axe","de":-4,"a":6,"graduation":1,
+             "intervalles":[{"de":-1,"a":3,"ouvert_droite":true,"nom":"[−1 ; 3["}],
+             "points":[{"x":5,"nom":"5"}]}
+  "ouvert_gauche" et "ouvert_droite" ouvrent les bornes ; une borne infinie s'écrit "-inf" ou "inf". Les intervalles se superposent sans se gêner : c'est ce qui permet de montrer un tableau de variations simple.
+
+3) Le dessin, en dernier recours seulement. Si ni 1 ni 2 ne convient et que le schéma est vraiment nécessaire à la compréhension, dessine-le toi-même en SVG dans le champ "svg". Règles : un seul élément <svg> portant un attribut viewBox ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g ; aucun script, aucun attribut style, aucune image extérieure (le site les retire, et un SVG illisible est écarté). Prends un repère d'environ 200 sur 120, des textes de 11 unités, et place les étiquettes à distance des traits : un schéma dont le texte chevauche un trait est inutilisable. Ce schéma sera affiché avec la mention « à vérifier », parce qu'une IA place mal les objets dans l'espace.
+
+Si aucun des trois ne convient mais qu'un schéma aiderait, laisse ces champs de côté et ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
 
 =======================================
 6. FORMULES
@@ -779,6 +897,7 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - Chaque calcul et chaque démonstration ont été refaits par toi.
 - Les longueurs et exigences de la section 3 sont tenues ; l'auto-test contient au moins deux questions de raisonnement.
 - Toutes les formules sont entre [[ ]], dans la notation de la section 6.
+- Chaque "schema" suit la notation de la section 5 : expression de fonction en notation d'ordinateur, jamais entre [[ ]]. Aucun schéma dont une étiquette chevauche un trait.
 - Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
 
 =======================================
@@ -805,6 +924,325 @@ const FIGURES = {
  thevenin_norton_equivalence:'<svg class="f w" viewBox="0 0 330 80" role="img" aria-label="Circuit actif, modèle de Thévenin, modèle de Norton"><rect x="6" y="12" width="52" height="52" rx="4"/><path d="M58 24H80M58 52H80M125 24H140M176 24H190M125 24V30M125 54V62H190M245 24V30M245 54V62H320M245 24H320M285 24V26M285 60V62"/><use href="#r" x="140" y="18" width="36" height="12"/><use href="#sv" x="113" y="30" width="24" height="24"/><use href="#sc" x="233" y="30" width="24" height="24"/><use href="#rv" x="279" y="26" width="12" height="36"/><circle class="n" cx="80" cy="24" r="3"/><circle class="n" cx="80" cy="52" r="3"/><circle class="n" cx="190" cy="24" r="3"/><circle class="n" cx="190" cy="62" r="3"/><circle class="n" cx="320" cy="24" r="3"/><circle class="n" cx="320" cy="62" r="3"/><text x="13" y="35" font-size="9">circuit</text><text x="13" y="46" font-size="9">linéaire</text><text x="13" y="57" font-size="9">actif</text><text x="92" y="42">⇔</text><text x="198" y="46">⇔</text><text x="145" y="14">R<tspan dy="3" font-size="8">th</tspan></text><text x="143" y="50">E<tspan dy="3" font-size="8">th</tspan></text><text x="218" y="46">I<tspan dy="3" font-size="8">N</tspan></text><text x="297" y="46">R<tspan dy="3" font-size="8">N</tspan></text></svg>'
 };
 
+/* ---------- 4.1b Générateurs de schémas ----------
+   L’IA ne dessine pas : elle décrit le schéma dans le champ "schema" du JSON,
+   et le code ci-dessous le trace. Trois types : courbe, trigo, axe.          */
+
+/* Évaluateur d’expressions : x, nombres, + − × ÷ ^, parenthèses, fonctions.
+   Écrit à la main exprès : aucun eval(), donc rien d’exécutable ne passe.    */
+const FONCTIONS={sqrt:Math.sqrt,racine:Math.sqrt,abs:Math.abs,exp:Math.exp,ln:Math.log,
+  log:x=>Math.log10(x),sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,
+  atan:Math.atan,sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,floor:Math.floor,
+  ceil:Math.ceil,round:Math.round};
+const CONSTANTES={pi:Math.PI,"π":Math.PI,e:Math.E};
+
+function compiler(source){
+  const s=String(source).replace(/[−–—]/g,"-").replace(/[·×]/g,"*").replace(/÷/g,"/")
+                        .replace(/,/g,".").replace(/\s+/g,"");
+  let i=0;
+  const estChiffre=c=>c&&/[0-9.]/.test(c);
+  const estLettreM=c=>c&&/[A-Za-zπ]/.test(c);
+  function primaire(){
+    if(s[i]==="("){i++;const e=expression();if(s[i]===")")i++;return e;}
+    if(estChiffre(s[i])){let j=i;while(estChiffre(s[j]))j++;
+      const v=parseFloat(s.slice(i,j));i=j;
+      if(!Number.isFinite(v))throw new Error("nombre invalide");
+      return()=>v;}
+    if(estLettreM(s[i])){
+      let j=i;while(estLettreM(s[j]))j++;
+      const mot=s.slice(i,j);i=j;
+      const f=FONCTIONS[mot];
+      if(f){const a=s[i]==="("?(i++,(()=>{const e=expression();if(s[i]===")")i++;return e;})()):puissance();
+            return x=>f(a(x));}
+      if(mot==="x")return x=>x;
+      if(mot in CONSTANTES){const v=CONSTANTES[mot];return()=>v;}
+      throw new Error("symbole inconnu : "+mot);
+    }
+    throw new Error("expression incomplète");
+  }
+  function puissance(){
+    const base=primaire();
+    if(s[i]==="^"){i++;const e=unaire();return x=>Math.pow(base(x),e(x));}
+    return base;
+  }
+  function unaire(){
+    if(s[i]==="-"){i++;const a=unaire();return x=>-a(x);}
+    if(s[i]==="+"){i++;return unaire();}
+    return puissance();
+  }
+  function terme(){
+    let a=unaire();
+    for(let garde=0;garde<200;garde++){
+      const c=s[i],p=a;
+      if(c==="*"){i++;const b=unaire();a=x=>p(x)*b(x);}
+      else if(c==="/"){i++;const b=unaire();a=x=>p(x)/b(x);}
+      else if(estChiffre(c)||estLettreM(c)||c==="("){const b=unaire();a=x=>p(x)*b(x);}
+      else return a;
+    }
+    return a;
+  }
+  function expression(){
+    let a=terme();
+    for(let garde=0;garde<200;garde++){
+      const c=s[i],p=a;
+      if(c==="+"){i++;const b=terme();a=x=>p(x)+b(x);}
+      else if(c==="-"){i++;const b=terme();a=x=>p(x)-b(x);}
+      else return a;
+    }
+    return a;
+  }
+  const f=expression();
+  if(i<s.length)throw new Error("caractère inattendu : "+s[i]);
+  f(1);                                   // essai : une expression fautive échoue ici
+  return f;
+}
+
+/* Un pas de graduation qui tombe juste (1, 2, 5, 10, 0,5 ...) */
+function pasJoli(etendue,cible){
+  const brut=etendue/Math.max(1,cible),p=Math.pow(10,Math.floor(Math.log10(brut)||0)),r=brut/p;
+  return (r<1.5?1:r<3?2:r<7?5:10)*p;
+}
+function fmtNb(v){
+  if(Math.abs(v)<1e-9)return"0";
+  let t=(Math.round(v*1000)/1000).toString().replace(".",",");
+  return t.replace("-","−");
+}
+const COULEURS=["cb","co","cv"];
+let compteurSchema=0;
+
+function cadre(W,H,contenu,description){
+  return `<svg class="f w" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(description)}">${contenu}</svg>`;
+}
+
+/* --- Repère et courbes de fonctions --- */
+function schemaCourbe(d){
+  const W=330,H=235,mg=32,md=14,mh=16,mb=26;
+  const bornes=d.x||[-5,5];
+  const x0=+bornes[0],x1=+bornes[1];
+  if(!(x1>x0))throw new Error("« x » doit aller du plus petit au plus grand");
+  const courbes=(d.courbes||[]).map(c=>({...c,fn:compiler(c.f)}));
+  if(!courbes.length)throw new Error("aucune courbe");
+  let y0,y1;
+  if(d.y){y0=+d.y[0];y1=+d.y[1];}
+  else{
+    let mn=Infinity,mx=-Infinity;
+    for(const c of courbes)for(let k=0;k<=240;k++){
+      const v=c.fn(x0+(x1-x0)*k/240);
+      if(Number.isFinite(v)){mn=Math.min(mn,v);mx=Math.max(mx,v);}
+    }
+    if(!Number.isFinite(mn)||!Number.isFinite(mx)){mn=-1;mx=1;}
+    const plafond=Math.max((x1-x0)*2,8);
+    mn=Math.max(mn,-plafond);mx=Math.min(mx,plafond);
+    if(mx-mn<1e-6){mn-=1;mx+=1;}
+    const marge=(mx-mn)*0.14;y0=mn-marge;y1=mx+marge;
+  }
+  const px=x=>mg+(x-x0)/(x1-x0)*(W-mg-md);
+  const py=y=>H-mb-(y-y0)/(y1-y0)*(H-mh-mb);
+  const dansX=x=>Math.min(Math.max(x,x0),x1), dansY=y=>Math.min(Math.max(y,y0),y1);
+  const ax=px(x0<=0&&0<=x1?0:x0), ay=py(y0<=0&&0<=y1?0:y0);
+  const idClip="cl"+(++compteurSchema);
+  const o=[`<clipPath id="${idClip}"><rect x="${mg}" y="${mh}" width="${W-mg-md}" height="${H-mh-mb}"/></clipPath>`];
+
+  /* graduations */
+  const pasX=d.pas_x||pasJoli(x1-x0,6), pasY=d.pas_y||pasJoli(y1-y0,5);
+  for(let x=Math.ceil(x0/pasX)*pasX;x<=x1+1e-9;x+=pasX){
+    if(Math.abs(x)<1e-9)continue;
+    o.push(`<path class="gr" d="M${px(x).toFixed(1)} ${mh} V${H-mb}"/>`);
+    o.push(`<text class="lb" x="${px(x).toFixed(1)}" y="${(ay+13).toFixed(1)}" text-anchor="middle">${fmtNb(x)}</text>`);
+  }
+  for(let y=Math.ceil(y0/pasY)*pasY;y<=y1+1e-9;y+=pasY){
+    if(Math.abs(y)<1e-9)continue;
+    o.push(`<path class="gr" d="M${mg} ${py(y).toFixed(1)} H${W-md}"/>`);
+    o.push(`<text class="lb" x="${(ax-5).toFixed(1)}" y="${(py(y)+3.5).toFixed(1)}" text-anchor="end">${fmtNb(y)}</text>`);
+  }
+  /* axes */
+  o.push(`<path class="ax" d="M${mg} ${ay.toFixed(1)} H${W-md+2}"/>`);
+  o.push(`<path class="ax" d="M${ax.toFixed(1)} ${H-mb} V${mh-2}"/>`);
+  o.push(`<text class="lb" x="${(ax-5).toFixed(1)}" y="${(ay+13).toFixed(1)}" text-anchor="end">0</text>`);
+  o.push(`<text class="lb" x="${W-md+4}" y="${(ay-6).toFixed(1)}" text-anchor="end">${esc(d.nom_x||"x")}</text>`);
+  o.push(`<text class="lb" x="${(ax+5).toFixed(1)}" y="${mh+4}">${esc(d.nom_y||"y")}</text>`);
+
+  /* aire sous la courbe */
+  if(d.aire&&courbes[0]){
+    const a=dansX(+d.aire.de),b=dansX(+d.aire.a);const pts=[];
+    for(let k=0;k<=80;k++){const x=a+(b-a)*k/80;pts.push(`${px(x).toFixed(1)} ${py(dansY(courbes[0].fn(x))).toFixed(1)}`);}
+    o.push(`<polygon class="pl" clip-path="url(#${idClip})" points="${px(a).toFixed(1)} ${ay.toFixed(1)} ${pts.join(" ")} ${px(b).toFixed(1)} ${ay.toFixed(1)}"/>`);
+  }
+  /* asymptotes */
+  for(const as of (d.asymptotes||[])){
+    if(as.v!==undefined)o.push(`<path class="ax tir" d="M${px(+as.v).toFixed(1)} ${mh} V${H-mb}"/>`);
+    if(as.h!==undefined)o.push(`<path class="ax tir" d="M${mg} ${py(+as.h).toFixed(1)} H${W-md}"/>`);
+  }
+  /* courbes */
+  courbes.forEach((c,n)=>{
+    const cl=COULEURS[n%COULEURS.length];
+    let chemin="",pose=false,avant=null;
+    for(let k=0;k<=400;k++){
+      const x=x0+(x1-x0)*k/400,v=c.fn(x);
+      if(!Number.isFinite(v)||v<y0-(y1-y0)||v>y1+(y1-y0)){pose=false;avant=null;continue;}
+      if(avant!==null&&Math.abs(v-avant)>(y1-y0)*0.8){pose=false;}
+      chemin+=(pose?"L":"M")+px(x).toFixed(1)+" "+py(v).toFixed(1);
+      pose=true;avant=v;
+    }
+    if(c.discret){
+      let pts="";
+      for(let x=Math.ceil(x0);x<=x1;x++){const v=c.fn(x);
+        if(Number.isFinite(v)&&v>=y0&&v<=y1)pts+=`<circle class="pt ${cl}" cx="${px(x).toFixed(1)}" cy="${py(v).toFixed(1)}" r="2.4" fill="currentColor"/>`;}
+      o.push(`<g clip-path="url(#${idClip})" style="color:var(--${cl})">${pts}</g>`);
+    }else if(chemin){
+      o.push(`<path class="${cl}" clip-path="url(#${idClip})" stroke-width="1.6" d="${chemin}"/>`);
+    }
+    if(c.nom){
+      const xf=x0+(x1-x0)*0.9,vf=c.fn(xf);
+      if(Number.isFinite(vf)&&vf>y0&&vf<y1){
+        const tx=Math.min(Math.max(px(xf),mg+12),W-md-10);
+        const ty=Math.min(Math.max(py(vf)-8,mh+9),H-mb-5);
+        o.push(`<text class="lb" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" style="fill:var(--${cl})">${esc(c.nom)}</text>`);
+      }
+    }
+  });
+  /* tangente */
+  if(d.tangente&&courbes[0]){
+    const t=+d.tangente.en,h=(x1-x0)/2000,f=courbes[0].fn;
+    const p=(f(t+h)-f(t-h))/(2*h),yt=f(t);
+    if(Number.isFinite(p)&&Number.isFinite(yt)){
+      const dx=(x1-x0)/4;
+      o.push(`<path class="co tir" clip-path="url(#${idClip})" d="M${px(t-dx).toFixed(1)} ${py(yt-p*dx).toFixed(1)} L${px(t+dx).toFixed(1)} ${py(yt+p*dx).toFixed(1)}"/>`);
+      o.push(`<circle class="pt" cx="${px(t).toFixed(1)}" cy="${py(yt).toFixed(1)}" r="2.6"/>`);
+    }
+  }
+  /* points remarquables */
+  for(const pt of (d.points||[])){
+    const x=+pt.x,y=pt.y!==undefined?+pt.y:courbes[0].fn(x);
+    if(!Number.isFinite(y))continue;
+    o.push(`<circle class="pt" cx="${px(dansX(x)).toFixed(1)}" cy="${py(dansY(y)).toFixed(1)}" r="2.6"/>`);
+    if(pt.nom)o.push(`<text class="lb" x="${(px(dansX(x))+6).toFixed(1)}" y="${(py(dansY(y))-5).toFixed(1)}">${esc(pt.nom)}</text>`);
+  }
+  const quoi=courbes.map(c=>c.nom||c.f).join(", ");
+  return cadre(W,H,o.join(""),d.description||("Repère et courbe de "+quoi));
+}
+
+/* --- Cercle trigonométrique --- */
+const REMARQUABLES=[["pi/6","π/6"],["pi/4","π/4"],["pi/3","π/3"],["pi/2","π/2"],
+                    ["pi","π"],["3pi/2","3π/2"]];
+function schemaTrigo(d){
+  const S=252,c=S/2,R=84;
+  const liste=(d.angles&&d.angles.length)?d.angles
+             :(d.remarquables===false?[]:REMARQUABLES.map(([a,nom])=>({a,nom})));
+  const o=[];
+  o.push(`<path class="ax" d="M${c-R-14} ${c} H${c+R+14}"/><path class="ax" d="M${c} ${c+R+14} V${c-R-14}"/>`);
+  o.push(`<text class="lb" x="${c+R+22}" y="${c-7}" text-anchor="end">cos</text>`);
+  o.push(`<text class="lb" x="${c+14}" y="${c-R-24}">sin</text>`);
+  o.push(`<circle cx="${c}" cy="${c}" r="${R}" stroke-width="1.3"/>`);
+  if(liste.length<=2){                       /* repères d’unité : seulement si le dessin est aéré */
+    o.push(`<text class="lb" x="${c+R}" y="${c+14}" text-anchor="middle">1</text>`);
+    o.push(`<text class="lb" x="${c-9}" y="${c-R+4}" text-anchor="end">1</text>`);
+  }
+  for(const a of liste){
+    let t;try{t=compiler(String(a.a))(0);}catch(e){continue;}
+    const X=c+R*Math.cos(t),Y=c-R*Math.sin(t);
+    const marque=a.montrer||liste.length<=2;
+    o.push(`<path class="${marque?"cb":"ax"}" d="M${c} ${c} L${X.toFixed(1)} ${Y.toFixed(1)}"${marque?' stroke-width="1.6"':' stroke-width=".9"'}/>`);
+    o.push(`<circle class="pt" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="2.6"/>`);
+    const L=R+19,ex=c+L*Math.cos(t),ey=c-L*Math.sin(t);
+    const ancre=Math.abs(Math.cos(t))<0.25?"middle":(Math.cos(t)>0?"start":"end");
+    o.push(`<text class="lb" x="${ex.toFixed(1)}" y="${(ey+3.5).toFixed(1)}" text-anchor="${ancre}">${esc(a.nom||a.a)}</text>`);
+    if(marque){
+      const r2=26;
+      o.push(`<path class="cb tir" d="M${c+r2} ${c} A${r2} ${r2} 0 ${t>Math.PI?1:0} 0 ${(c+r2*Math.cos(t)).toFixed(1)} ${(c-r2*Math.sin(t)).toFixed(1)}" stroke-width=".9"/>`);
+      o.push(`<path class="cb tir" d="M${X.toFixed(1)} ${Y.toFixed(1)} V${c}"/>`);
+      o.push(`<path class="cb tir" d="M${X.toFixed(1)} ${Y.toFixed(1)} H${c}"/>`);
+      o.push(`<text class="lb" x="${X.toFixed(1)}" y="${c+(Math.sin(t)>=0?15:-7)}" text-anchor="middle" style="fill:var(--cb)">cos</text>`);
+      o.push(`<text class="lb" x="${c+(Math.cos(t)>=0?-6:6)}" y="${Y.toFixed(1)}" text-anchor="${Math.cos(t)>=0?"end":"start"}" style="fill:var(--cb)">sin</text>`);
+    }
+  }
+  return cadre(S,S,o.join(""),d.description||"Cercle trigonométrique");
+}
+
+/* --- Droite réelle, intervalles --- */
+function schemaAxe(d){
+  const W=330,H=92,m=24,ay=56;
+  const a=Number.isFinite(+d.de)?+d.de:-5, b=Number.isFinite(+d.a)?+d.a:5;
+  if(!(b>a))throw new Error("« de » doit être plus petit que « a »");
+  const px=x=>m+(Math.min(Math.max(x,a),b)-a)/(b-a)*(W-2*m);
+  const o=[`<path class="ax" d="M${m-10} ${ay} H${W-m+12}"/>`,
+           `<path class="ax" d="M${W-m+6} ${ay-4} l6 4 l-6 4"/>`];
+  const pas=d.graduation||pasJoli(b-a,7);
+  for(let x=Math.ceil(a/pas)*pas;x<=b+1e-9;x+=pas){
+    o.push(`<path class="ax" d="M${px(x).toFixed(1)} ${ay-4} V${ay+4}" stroke-width=".9"/>`);
+    o.push(`<text class="lb" x="${px(x).toFixed(1)}" y="${ay+17}" text-anchor="middle">${fmtNb(x)}</text>`);
+  }
+  (d.intervalles||[]).forEach((it,n)=>{
+    const y=ay-14-n*15;
+    const gInf=!Number.isFinite(+it.de), dInf=!Number.isFinite(+it.a);
+    const g=gInf?a:Math.max(+it.de,a), dd=dInf?b:Math.min(+it.a,b);
+    o.push(`<path class="cb" d="M${px(g).toFixed(1)} ${y} H${px(dd).toFixed(1)}" stroke-width="2.4"/>`);
+    if(gInf)o.push(`<path class="cb" d="M${(px(g)+7).toFixed(1)} ${y-4} l-7 4 l7 4" stroke-width="1.3"/>`);
+    else o.push(`<path class="cb" d="M${(px(g)+(it.ouvert_gauche?-5:5)).toFixed(1)} ${y-6} H${px(g).toFixed(1)} V${y+6} H${(px(g)+(it.ouvert_gauche?-5:5)).toFixed(1)}" stroke-width="1.3"/>`);
+    if(dInf)o.push(`<path class="cb" d="M${(px(dd)-7).toFixed(1)} ${y-4} l7 4 l-7 4" stroke-width="1.3"/>`);
+    else o.push(`<path class="cb" d="M${(px(dd)+(it.ouvert_droite?5:-5)).toFixed(1)} ${y-6} H${px(dd).toFixed(1)} V${y+6} H${(px(dd)+(it.ouvert_droite?5:-5)).toFixed(1)}" stroke-width="1.3"/>`);
+    if(it.nom)o.push(`<text class="lb" x="${((px(g)+px(dd))/2).toFixed(1)}" y="${y-10}" text-anchor="middle" style="fill:var(--cb)">${esc(it.nom)}</text>`);
+  });
+  for(const pt of (d.points||[])){
+    o.push(`<circle class="pt" cx="${px(+pt.x).toFixed(1)}" cy="${ay}" r="3"/>`);
+    if(pt.nom)o.push(`<text class="lb" x="${px(+pt.x).toFixed(1)}" y="${ay-9}" text-anchor="middle">${esc(pt.nom)}</text>`);
+  }
+  return cadre(W,H,o.join(""),d.description||"Droite réelle et intervalles");
+}
+
+const GENERATEURS={courbe:schemaCourbe,trigo:schemaTrigo,axe:schemaAxe};
+
+function genererSchema(d){
+  try{
+    const g=GENERATEURS[d&&d.type];
+    if(!g)throw new Error("type de schéma inconnu : "+(d&&d.type));
+    return g(d);
+  }catch(err){
+    return `<div class="fig">Schéma non tracé : ${esc(err.message)}</div>`;
+  }
+}
+
+/* --- Secours : un SVG écrit par l’IA, filtré avant affichage --- */
+const SVG_BALISES=new Set(["svg","g","path","line","circle","ellipse","rect","polygon","polyline",
+  "text","tspan","defs","marker","title","desc"]);
+const SVG_ATTRS=new Set(["xmlns","viewbox","d","x","y","x1","y1","x2","y2","cx","cy","r","rx","ry",
+  "width","height","points","transform","fill","stroke","stroke-width","stroke-dasharray",
+  "stroke-linecap","stroke-linejoin","text-anchor","dominant-baseline","font-size","font-weight",
+  "font-style","opacity","fill-opacity","stroke-opacity","marker-end","marker-start","orient",
+  "refx","refy","markerwidth","markerheight","id","class","dx","dy"]);
+function nettoyerSvg(source){
+  try{
+    const doc=new DOMParser().parseFromString(String(source),"image/svg+xml");
+    if(doc.querySelector("parsererror"))return null;
+    const racine=doc.documentElement;
+    if(!racine||racine.nodeName.toLowerCase()!=="svg")return null;
+    (function parcourir(n){
+      for(const enfant of [...n.children]){
+        if(!SVG_BALISES.has(enfant.nodeName.toLowerCase())){enfant.remove();continue;}
+        for(const att of [...enfant.attributes])
+          if(!SVG_ATTRS.has(att.name.toLowerCase())||/javascript:/i.test(att.value))
+            enfant.removeAttribute(att.name);
+        parcourir(enfant);
+      }
+    })(racine);
+    for(const att of [...racine.attributes])
+      if(!SVG_ATTRS.has(att.name.toLowerCase()))racine.removeAttribute(att.name);
+    const vb=(racine.getAttribute("viewBox")||"").split(/[\s,]+/).map(Number);
+    if(vb.length!==4||!(vb[2]>0))return null;
+    racine.setAttribute("class","f w");
+    racine.removeAttribute("width");racine.removeAttribute("height");
+    /* L’IA choisit son repère : on cale la largeur dessus pour que ses
+       étiquettes gardent la même taille que le reste de la fiche. */
+    racine.setAttribute("style",`width:min(${Math.round(vb[2]*1.3)}px,100%)`);
+    return racine.outerHTML;
+  }catch(e){return null;}
+}
+function svgDeLIA(source){
+  const propre=nettoyerSvg(source);
+  if(!propre)return `<div class="fig">Schéma reçu de l’IA illisible : il a été écarté.</div>`;
+  return `<div class="sch">${propre}<span class="avert">Schéma proposé par l’IA, à vérifier.</span></div>`;
+}
+
 /* ---------- 4.2 Types d’éléments et code couleur ---------- */
 const TYPES   = ["definition","propriete","methode","remarque","exemple","demonstration","exercice","ajout"];
 const LABELS  = {definition:"Définition",propriete:"Propriété",methode:"Méthode",remarque:"Remarque",
@@ -826,7 +1264,7 @@ const PROMPTS = {1:"promptExpress",2:"promptStandard",3:"promptApprofondi"};
 const SUBS = {"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9"};
 const SUPS = {"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9"};
 const FUNCS = new Set(["sin","cos","tan","ln","log","exp","lim","max","min","det"]);
-const PRIMES = "′″‴";
+const PRIMES = "′″‴'’";   /* f'(x) écrit à l’apostrophe devient f′(x) */
 const RE_NUM = /\d+(?:[.,]\d+)?/y;
 const RE_WORD = /[A-Za-zÀ-ÿ]+/y;
 const estLettre = c => /\p{L}/u.test(c);
@@ -839,12 +1277,11 @@ class MathParser{
   lireNombre(depart){RE_NUM.lastIndex=depart;const m=RE_NUM.exec(this.s);
     return m?{texte:m[0],fin:RE_NUM.lastIndex}:null;}
   rangee(stop){
-    const out=[];let prof=0,garde=0;
+    const out=[];let garde=0;
     while(this.i<this.s.length&&garde++<4000){
       const c=this.s[this.i];
-      if(stop&&stop.indexOf(c)>=0&&prof===0)break;
+      if(stop&&stop.indexOf(c)>=0)break;
       if(/\s/.test(c)){this.i++;continue;}
-      if(c==="(")prof++; else if(c===")"&&prof>0)prof--;
       const avant=this.i;
       out.push(this.avecScripts());
       if(this.i===avant)this.i++;                 // sécurité anti-boucle
@@ -877,7 +1314,7 @@ class MathParser{
       else if(c==="^"&&haut===null){this.i++;haut=this.script();}
       else if(SUBS[c]&&bas===null){let d="";while(SUBS[this.peek()]){d+=SUBS[this.peek()];this.i++;}bas=`<mn>${d}</mn>`;}
       else if(SUPS[c]&&haut===null){let d="";while(SUPS[this.peek()]){d+=SUPS[this.peek()];this.i++;}haut=`<mn>${d}</mn>`;}
-      else if(c&&PRIMES.indexOf(c)>=0&&haut===null){this.i++;haut=`<mo>${c}</mo>`;}
+      else if(c&&PRIMES.indexOf(c)>=0&&haut===null){this.i++;haut=`<mo>${c==="'"||c==="’"?"′":c}</mo>`;}
       else return[bas,haut];
     }
   }
@@ -896,6 +1333,12 @@ class MathParser{
   }
   atome(){
     const c=this.s[this.i];
+    /* Les parenthèses forment un groupe : elles gardent leur taille normale
+       au lieu de s’étirer sur la hauteur d’une fraction. */
+    if(c==="("){
+      this.i++;const dedans=this.rangee(")");this.attendu(")");
+      return `<mrow><mo stretchy="false">(</mo>${dedans}<mo stretchy="false">)</mo></mrow>`;
+    }
     if(c==="{"){
       this.i++;const num=this.rangee("|}");
       if(this.peek()==="|"){
@@ -917,7 +1360,10 @@ class MathParser{
       if(FUNCS.has(mot)){this.i+=mot.length;return `<mi>${mot}</mi>`;}
       this.i++;return `<mi>${esc(c)}</mi>`;
     }
-    this.i++;return `<mo>${esc(c)}</mo>`;
+    this.i++;
+    if("()[]|".indexOf(c)>=0)return `<mo stretchy="false">${esc(c)}</mo>`;
+    if(c==="/")return `<mo lspace="0.06em" rspace="0.06em">/</mo>`;   /* π/6 serré */
+    return `<mo>${esc(c)}</mo>`;
   }
 }
 function convertirFormule(src){
@@ -960,6 +1406,9 @@ function valider(data){
     if(e.type==="exemple"&&![1,2].includes(e.priorite))err.push(`${e.id} : « priorite » doit valoir 1 ou 2.`);
     if(e.pour&&!ids.has(e.pour))err.push(`${e.id} : « pour » renvoie à un id inexistant (${e.pour}).`);
     if(e.figure&&!FIGURES[e.figure])err.push(`${e.id} : schéma inconnu « ${e.figure} ».`);
+    if(e.schema&&!GENERATEURS[e.schema.type])
+      err.push(`${e.id} : type de schéma inconnu « ${e.schema.type} ».`);
+    if(e.svg&&!nettoyerSvg(e.svg))err.push(`${e.id} : le SVG fourni est illisible ou sans viewBox.`);
   }
   for(const rub of ["pieges","autotest"]) for(const x of (data[rub]||[]))
     if(!secIds.has(x.section))err.push(`${rub} : section inconnue « ${x.section} ».`);
@@ -1021,16 +1470,26 @@ function corps(e){
   if(e.type==="exercice"&&e.solution)p.push(`<p><b>Solution.</b> ${texteHtml(e.solution)}</p>`);
   return p.join("");
 }
+/* Trois sources de schéma, dans cet ordre : la bibliothèque, la description
+   que le site trace, et en dernier recours le SVG écrit par l’IA. */
+function figureDe(e,r){
+  if(!r.schemas)return "";
+  if(e.figure&&FIGURES[e.figure])return FIGURES[e.figure];
+  if(e.schema)return genererSchema(e.schema);
+  if(e.svg)return svgDeLIA(e.svg);
+  return "";
+}
 function element(e,r,suggestions){
   if(!LABELS[e.type])return "";
   const label=LABELS[e.type]+(e.titre?` · ${esc(e.titre)}`:"");
   const sug=suggestions[e.id];
-  const placeholder=(r.schemas&&sug&&!e.figure)?`<div class="fig">Schéma à insérer : ${esc(sug)}</div>`:"";
+  const fig=figureDe(e,r);
+  const placeholder=(r.schemas&&sug&&!fig)?`<div class="fig">Schéma à insérer : ${esc(sug)}</div>`:"";
   if(PLEINS.has(e.type)){
-    const fig=(r.schemas&&e.figure)?FIGURES[e.figure]:"";
-    return `<div class="k ${CLASSES[e.type]}${fig?" fx":""}"><div><span class="t">${label}</span>${corps(e)}${placeholder}</div>${fig||""}</div>`;
+    return `<div class="k ${CLASSES[e.type]}${fig?" fx":""}"><div><span class="t">${label}</span>${corps(e)}${placeholder}</div>${fig}</div>`;
   }
-  return `<div class="u ${CLASSES[e.type]}"><h3>${label}</h3>${corps(e)}${placeholder}</div>`;
+  const dedans=fig?`<div class="fx"><div>${corps(e)}${placeholder}</div>${fig}</div>`:corps(e)+placeholder;
+  return `<div class="u ${CLASSES[e.type]}"><h3>${label}</h3>${dedans}</div>`;
 }
 const bloc=(cl,titre,contenu)=>`<div class="u ${cl}"><h3>${titre}</h3>${contenu}</div>`;
 const liste=(bal,items)=>`<${bal}>`+items.map(x=>`<li>${texteHtml(x)}</li>`).join("")+`</${bal}>`;
@@ -1188,7 +1647,8 @@ function majBiblio(){
 
 /* --- actions --- */
 $("#btnExemple").addEventListener("click",()=>lireTexte($("#exemple").textContent));
-$("#btnExemple2").addEventListener("click",()=>lireTexte($("#exemple").textContent));
+$("#btnExempleM").addEventListener("click",()=>lireTexte($("#exempleMaths").textContent));
+$("#btnExemple2").addEventListener("click",()=>lireTexte($("#exempleMaths").textContent));
 $("#btnLire").addEventListener("click",()=>lireTexte($("#json").value));
 $("#btnFichier").addEventListener("click",()=>$("#fichier").click());
 $("#fichier").addEventListener("change",ev=>{

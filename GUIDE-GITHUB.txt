@@ -1,0 +1,124 @@
+GARDER LE PROJET SUR GITHUB — guide pas à pas
+=============================================
+But : avoir une copie de tout le projet en ligne, privée, avec l'historique de
+toutes les versions. Si ton PC tombe en panne, tu récupères tout. Si tu casses
+quelque chose, tu reviens à la version d'avant.
+
+Tout ce qui suit est gratuit.
+
+
+1. CRÉER LE COMPTE
+------------------
+- Va sur github.com, clique sur « Sign up ».
+- Donne une adresse mail, un mot de passe, un nom d'utilisateur (il apparaîtra
+  dans l'adresse de tes dépôts : github.com/TON-NOM/...).
+- Confirme l'adresse mail.
+- La double authentification (2FA) n'est pas obligatoire pour un compte personnel
+  ordinaire, mais elle est vivement conseillée : Settings > Password and
+  authentication > Two-factor authentication. Avec une application comme Google
+  Authenticator ou Microsoft Authenticator sur ton téléphone.
+  Note les codes de secours quelque part : sans eux, un téléphone perdu = un
+  compte perdu.
+
+
+2. INSTALLER GITHUB DESKTOP
+---------------------------
+GitHub Desktop est un logiciel gratuit qui fait tout à ta place, sans ligne de
+commande et sans jeton d'accès à gérer.
+- Télécharge-le sur desktop.github.com, installe-le.
+- Au premier lancement : « Sign in to GitHub.com ». Le navigateur s'ouvre, tu
+  autorises, et c'est fini.
+
+
+3. CRÉER LE DÉPÔT
+-----------------
+Un « dépôt » (repository), c'est le dossier du projet suivi par Git.
+- Dans GitHub Desktop : File > New repository...
+  (ou le bouton « Créer un dépôt sur le disque dur... »)
+- Name : projet-lemon
+- Local path : l'endroit où tu veux le dossier (ex. Documents).
+- Laisse le reste tel quel, clique sur « Créer un dépôt ».
+GitHub Desktop crée alors le dossier Documents/projet-lemon.
+
+
+4. METTRE LES FICHIERS DEDANS
+-----------------------------
+Copie dans ce dossier ce que tu veux garder :
+  index.html
+  prompts/ (les trois prompts)
+  integrer_prompts.py
+  LISEZMOI.txt
+  ce guide
+GitHub Desktop les affiche aussitôt dans l'onglet « Changes ».
+
+ATTENTION, ce qu'on n'envoie JAMAIS sur GitHub :
+- le dossier data/ et les fichiers .db de la version Streamlit : ils contiennent
+  les comptes et les mots de passe (même chiffrés) ;
+- les clés d'API, les fichiers .env, secrets.toml.
+Le fichier .gitignore livré avec site_fiches les exclut automatiquement. Garde-le.
+
+
+5. PREMIER ENREGISTREMENT ET PUBLICATION
+----------------------------------------
+- En bas à gauche, dans « Summary », écris ce que contient cette version :
+  « Première version du site Lemon ».
+- Clique sur « Commit to main ». Un commit = une version figée, datée.
+- En haut, clique sur « Publier le référentiel » (Publish repository).
+- IMPORTANT : laisse cochée la case « Garder ce code privé » (Keep this code
+  private). Tant qu'elle est cochée, toi seul vois le dépôt.
+- Clique sur « Publier le référentiel ». C'est en ligne.
+
+
+6. ENSUITE, À CHAQUE MODIFICATION
+---------------------------------
+Trois gestes, toujours les mêmes :
+1. tu modifies tes fichiers normalement ;
+2. dans GitHub Desktop : un résumé dans « Summary », puis « Commit to main » ;
+3. « Push origin » pour envoyer en ligne.
+Fais-le à chaque fois que quelque chose marche : c'est ce qui te permet de
+revenir en arrière.
+
+Pour revenir à une version d'avant : onglet « History », clic droit sur un
+commit > « Revert changes in commit ».
+
+
+7. SI TU PRÉFÈRES SANS RIEN INSTALLER
+-------------------------------------
+Sur github.com : bouton « New » > nom du dépôt > coche « Private » > « Create
+repository », puis « uploading an existing file » et tu fais glisser tes
+fichiers dans la page. C'est plus rapide pour quelques fichiers, mais tu perds
+la synchronisation automatique : il faut recommencer à chaque modification.
+
+
+8. METTRE LE SITE EN LIGNE (facultatif)
+---------------------------------------
+GitHub Pages publie index.html à une vraie adresse, gratuitement :
+Settings > Pages > Source : « Deploy from a branch », branche main, dossier
+/ (root). Au bout d'une minute : https://TON-NOM.github.io/projet-lemon/
+Attention : pour cela le dépôt doit être public. C'est sans danger ici (le site
+ne contient aucune donnée personnelle), mais ne mets jamais le dossier data/
+dans un dépôt public.
+
+
+LE VOCABULAIRE, EN UNE LIGNE CHACUN
+-----------------------------------
+dépôt (repository) : le dossier du projet, avec son historique
+commit            : une version figée, avec un résumé et une date
+push              : envoyer les commits sur GitHub
+pull              : récupérer sur ton PC ce qui est sur GitHub
+.gitignore        : la liste des fichiers à ne jamais envoyer
+
+
+LES MÊMES ÉTAPES EN LIGNE DE COMMANDE (pour plus tard)
+------------------------------------------------------
+git init
+git add .
+git commit -m "Première version du site Lemon"
+git branch -M main
+git remote add origin https://github.com/TON-NOM/projet-lemon.git
+git push -u origin main
+
+puis, à chaque fois :
+git add .
+git commit -m "ce que j'ai changé"
+git push

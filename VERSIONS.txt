@@ -1,3 +1,14 @@
+v2.1 — 16 décembre 2026
+-----------------------
+- Le site est toujours clair : il ne suit plus le mode sombre de l'ordinateur, qui
+  rendait la page brune et terne.
+- Palette plus fraîche et plus moderne : fond presque blanc avec un léger halo
+  citron, bordures plus discrètes, boutons arrondis, bouton principal jaune plein.
+- Nouveau logo : une tranche de citron à huit quartiers, reprise dans l'icône de
+  l'onglet et sur l'écran d'accueil.
+Fichier modifié : index.html.
+
+
 v2.0 — 16 décembre 2026
 =======================
 Refonte : design des fiches, nouvelles rubriques, page Lemon, prompt unique, circuits.

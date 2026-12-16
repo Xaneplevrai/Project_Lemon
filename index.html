@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lemon — Fiches de révision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2222%22%20fill%3D%22%23ffd43b%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%23f0b400%22%20stroke-width%3D%221.4%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2218.6%22%20fill%3D%22%23fffbe3%22/%3E%3Cpath%20d%3D%22M27.39%2024.30L39.54%2025.36A15.6%2015.6%200%200%201%2035.95%2034.03L26.60%2026.19ZM26.19%2026.60L34.03%2035.95A15.6%2015.6%200%200%201%2025.36%2039.54L24.30%2027.39ZM23.70%2027.39L22.64%2039.54A15.6%2015.6%200%200%201%2013.97%2035.95L21.81%2026.60ZM21.40%2026.19L12.05%2034.03A15.6%2015.6%200%200%201%208.46%2025.36L20.61%2024.30ZM20.61%2023.70L8.46%2022.64A15.6%2015.6%200%200%201%2012.05%2013.97L21.40%2021.81ZM21.81%2021.40L13.97%2012.05A15.6%2015.6%200%200%201%2022.64%208.46L23.70%2020.61ZM24.30%2020.61L25.36%208.46A15.6%2015.6%200%200%201%2034.03%2012.05L26.19%2021.40ZM26.60%2021.81L35.95%2013.97A15.6%2015.6%200%200%201%2039.54%2022.64L27.39%2023.70Z%22%20fill%3D%22%23ffe36e%22%20stroke%3D%22%23ffe36e%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M14%2015.5a13%2013%200%200%201%206-4.2%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.9%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%221.7%22%20fill%3D%22%23fffbe3%22/%3E%3C/svg%3E">
 <meta name="description" content="Lemon : fabrique des fiches de révision personnalisées à partir d’une leçon résumée par l’IA.">
 
 <!-- ============================================================
@@ -11,33 +12,28 @@
      ============================================================ -->
 <style id="appCss">
 :root{
-  --citron:#ffd60a;        /* jaune citron, couleur principale */
-  --citron-fonce:#f2c200;
-  --citron-pale:#fff6c9;   /* fonds légers */
-  --citron-voile:#fffcea;
-  --zeste:#8f6c00;         /* texte d’accent, lisible sur clair */
-  --ecorce:#5d4700;
-  --feuille:#4f7a3f;       /* vert feuille de citronnier */
-  --fond:#fffdf4;
+  /* v2.1 : un seul thème, clair, quel que soit le réglage de l’ordinateur */
+  --citron:#ffd43b;        /* jaune citron, couleur principale */
+  --citron-fonce:#f0b400;
+  --citron-pale:#fff3bf;   /* fonds légers */
+  --citron-voile:#fffbe8;
+  --zeste:#8a6400;         /* texte d’accent, lisible sur clair */
+  --ecorce:#5c4400;
+  --feuille:#3f8a4f;       /* vert feuille de citronnier */
+  --fond:#f8f8f5;
   --carte:#ffffff;
-  --encre:#231f16;
-  --encre-douce:#6f6757;
-  --trait:#ebe3c8;
-  --ombre:0 1px 2px rgba(80,66,0,.06), 0 8px 24px -12px rgba(80,66,0,.25);
+  --encre:#1d2024;
+  --encre-douce:#6b7079;
+  --trait:#e9e8e2;
+  --ombre:0 1px 2px rgba(16,24,40,.04), 0 12px 32px -18px rgba(16,24,40,.22);
   --co:#b8652f; --cv:#4f7a5a;        /* flèches des schémas (voir defs) */
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --citron:#ffd60a; --citron-fonce:#e8c200;
-    --citron-pale:#3b3306; --citron-voile:#241f0a;
-    --zeste:#ffd983; --ecorce:#ffe9a8;
-    --fond:#15140d; --carte:#1d1b13; --encre:#f4f1e5; --encre-douce:#a9a28c; --trait:#36311f;
-    --ombre:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
-  }
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--fond);color:var(--encre);
+body{margin:0;color:var(--encre);min-height:100vh;
+  background:radial-gradient(900px 420px at 8% -8%,#fff4c4 0%,rgba(255,244,196,0) 62%),
+             radial-gradient(700px 380px at 100% 0%,#fdfbef 0%,rgba(253,251,239,0) 60%),var(--fond);
+  background-attachment:fixed;
   font:15px/1.55 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 h1,h2,h3{margin:0}
 button{font:inherit;cursor:pointer}
@@ -48,7 +44,7 @@ button{font:inherit;cursor:pointer}
   border-bottom:1px solid var(--trait)}
 .marque{display:flex;align-items:center;gap:10px;margin-right:auto}
 .outils{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.btn.fin{border-color:transparent;background:transparent;color:var(--encre-douce)}
+.btn.fin{border-color:transparent;background:transparent;color:var(--encre-douce);box-shadow:none}
 .btn.fin:hover{background:var(--citron-voile);color:var(--encre)}
 .menu{position:relative}
 .menu>summary{list-style:none;display:inline-flex;align-items:center;gap:6px}
@@ -65,7 +61,8 @@ button{font:inherit;cursor:pointer}
 .deroule .sous{margin:6px 10px 2px;font:600 10.5px/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:.09em;
   text-transform:uppercase;color:var(--encre-douce)}
 .deroule .sous.note{text-transform:none;letter-spacing:0;font-weight:400;font-size:11.5px;margin:6px 10px 4px}
-.logo{width:34px;height:34px;flex:0 0 auto}
+.accueil .tranche{width:72px;height:72px;filter:drop-shadow(0 6px 14px rgba(240,180,0,.3))}
+.logo{width:36px;height:36px;flex:0 0 auto;filter:drop-shadow(0 2px 4px rgba(240,180,0,.25))}
 .nom{font:700 22px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em}
 .nom em{font-style:normal;color:var(--citron-fonce)}
 .slogan{font-size:12.5px;color:var(--encre-douce);border-left:1px solid var(--trait);padding-left:10px}
@@ -73,11 +70,12 @@ button{font:inherit;cursor:pointer}
   .outils .btn{padding:6px 10px;font-size:13px}}
 
 .btn{border:1px solid var(--trait);background:var(--carte);color:var(--encre);
-  border-radius:9px;padding:8px 13px;font-size:13.5px;font-weight:600;transition:.15s}
-.btn:hover{border-color:var(--citron-fonce);background:var(--citron-voile)}
-.btn.jus{background:linear-gradient(180deg,var(--citron),var(--citron-fonce));
-  border-color:var(--citron-fonce);color:#2a2100}
-.btn.jus:hover{filter:brightness(1.05)}
+  border-radius:11px;padding:8px 14px;font-size:13.5px;font-weight:600;transition:.15s;
+  box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.btn:hover{border-color:#e3d9a8;background:var(--citron-voile)}
+.btn.jus{background:var(--citron);border-color:transparent;color:#2b2000;
+  box-shadow:0 1px 2px rgba(240,180,0,.3),0 6px 16px -8px rgba(240,180,0,.7)}
+.btn.jus:hover{background:#ffcd1f;filter:none}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.mini{padding:5px 9px;font-size:12.5px;font-weight:500}
 
@@ -369,16 +367,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 
 <header class="bar">
   <div class="marque">
-    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-      <g transform="rotate(-22 24 27)">
-        <ellipse cx="24" cy="27" rx="16" ry="12.5" fill="#ffd60a" stroke="#d9a900" stroke-width="1.6"/>
-        <circle cx="40.5" cy="27" r="2.6" fill="#ffd60a" stroke="#d9a900" stroke-width="1.6"/>
-        <circle cx="7.5" cy="27" r="2.6" fill="#ffd60a" stroke="#d9a900" stroke-width="1.6"/>
-        <ellipse cx="18" cy="22" rx="5.5" ry="3" fill="#fff3a8" opacity=".85"/>
-      </g>
-      <path d="M27 11c4-6 10-7 14-5-1 7-7 10-13 8z" fill="#4f7a3f"/>
-      <path d="M28.5 13.5c3.5-2.6 7-4 10.5-4.6" stroke="#3c6130" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-    </svg>
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffd43b"/><circle cx="24" cy="24" r="22" fill="none" stroke="#f0b400" stroke-width="1.4"/><circle cx="24" cy="24" r="18.6" fill="#fffbe3"/><path d="M27.39 24.30L39.54 25.36A15.6 15.6 0 0 1 35.95 34.03L26.60 26.19ZM26.19 26.60L34.03 35.95A15.6 15.6 0 0 1 25.36 39.54L24.30 27.39ZM23.70 27.39L22.64 39.54A15.6 15.6 0 0 1 13.97 35.95L21.81 26.60ZM21.40 26.19L12.05 34.03A15.6 15.6 0 0 1 8.46 25.36L20.61 24.30ZM20.61 23.70L8.46 22.64A15.6 15.6 0 0 1 12.05 13.97L21.40 21.81ZM21.81 21.40L13.97 12.05A15.6 15.6 0 0 1 22.64 8.46L23.70 20.61ZM24.30 20.61L25.36 8.46A15.6 15.6 0 0 1 34.03 12.05L26.19 21.40ZM26.60 21.81L35.95 13.97A15.6 15.6 0 0 1 39.54 22.64L27.39 23.70Z" fill="#ffe36e" stroke="#ffe36e" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 15.5a13 13 0 0 1 6-4.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="24" cy="24" r="1.7" fill="#fffbe3"/></svg>
     <h1 class="nom">L<em>e</em>mon</h1>
     <span class="slogan">Fiches de révision personnalisées</span>
   </div>
@@ -471,21 +460,14 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
       </div>
     </details>
 
-    <p class="version">Lemon v2.0 · 16 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
+    <p class="version">Lemon v2.1 · 16 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
   <main class="stage">
     <article class="paper" id="fiche">
       <div class="accueil">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <g transform="rotate(-22 24 27)">
-            <ellipse cx="24" cy="27" rx="16" ry="12.5" fill="#fff3a8" stroke="#e8c200" stroke-width="1.4"/>
-            <circle cx="40.5" cy="27" r="2.6" fill="#fff3a8" stroke="#e8c200" stroke-width="1.4"/>
-            <circle cx="7.5" cy="27" r="2.6" fill="#fff3a8" stroke="#e8c200" stroke-width="1.4"/>
-          </g>
-          <path d="M27 11c4-6 10-7 14-5-1 7-7 10-13 8z" fill="#9dc08b"/>
-        </svg>
+        <svg class="tranche" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffd43b"/><circle cx="24" cy="24" r="22" fill="none" stroke="#f0b400" stroke-width="1.4"/><circle cx="24" cy="24" r="18.6" fill="#fffbe3"/><path d="M27.39 24.30L39.54 25.36A15.6 15.6 0 0 1 35.95 34.03L26.60 26.19ZM26.19 26.60L34.03 35.95A15.6 15.6 0 0 1 25.36 39.54L24.30 27.39ZM23.70 27.39L22.64 39.54A15.6 15.6 0 0 1 13.97 35.95L21.81 26.60ZM21.40 26.19L12.05 34.03A15.6 15.6 0 0 1 8.46 25.36L20.61 24.30ZM20.61 23.70L8.46 22.64A15.6 15.6 0 0 1 12.05 13.97L21.40 21.81ZM21.81 21.40L13.97 12.05A15.6 15.6 0 0 1 22.64 8.46L23.70 20.61ZM24.30 20.61L25.36 8.46A15.6 15.6 0 0 1 34.03 12.05L26.19 21.40ZM26.60 21.81L35.95 13.97A15.6 15.6 0 0 1 39.54 22.64L27.39 23.70Z" fill="#ffe36e" stroke="#ffe36e" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 15.5a13 13 0 0 1 6-4.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="24" cy="24" r="1.7" fill="#fffbe3"/></svg>
         <h3>Ta fiche apparaîtra ici</h3>
         <p>Suis les trois étapes à gauche : copie le prompt, donne-le à l’IA avec ta leçon, colle sa réponse. La fiche se construit toute seule.</p>
         <button class="btn jus" id="btnExemple2">Voir un exemple</button>

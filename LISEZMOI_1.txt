@@ -76,11 +76,23 @@ Il y a trois moyens d’obtenir un schéma, du meilleur au dernier recours.
    ajoute son identifiant à la liste des trois prompts et relance integrer_prompts.py.
 
 2. La description : l’IA ne dessine pas, elle remplit le champ "schema" et le site
-   trace. Trois types sont programmés (section « 4.1b Générateurs de schémas ») :
-     courbe  repère, courbes de fonctions, tangente, aire, asymptotes, points, suites
-     trigo   cercle trigonométrique, angles marqués, projections cos et sin
-     axe     droite réelle, intervalles ouverts ou fermés, bornes infinies
-   C’est la voie à privilégier en maths : le résultat est toujours lisible.
+   trace. Sept types sont programmés (section « 4.1b Générateurs de schémas ») :
+     courbe       repère, courbes de fonctions, tangente, aire, asymptotes, suites
+     trigo        cercle trigonométrique, angles marqués, projections cos et sin
+     axe          droite réelle, intervalles ouverts ou fermés, bornes infinies
+     panneaux     deux à quatre repères empilés sur un même axe des temps
+     forces       bilan des forces : support, système, repère, projections
+     trajectoire  trajectoire, vitesse, accélération, chronophoto, Frenet
+     circuit      circuit électrique posé sur une grille, avec ses annotations
+   C’est la voie à privilégier : le résultat est toujours lisible.
+
+   Deux de ces types font un travail que l’IA fait mal, et le site le reprend :
+   · en « trajectoire », les vecteurs vitesse et accélération ne sont pas décrits
+     par l’IA mais dérivés de la trajectoire : ils sont donc toujours bien orientés ;
+   · en « forces », "equilibre":true fait vérifier que la somme des forces se
+     referme, et en « circuit » le site contrôle qu’aucun nœud n’est en l’air et
+     qu’une maille se ferme. Si ce n’est pas le cas, une réserve s’affiche sous
+     le schéma plutôt qu’un dessin faux présenté comme juste.
 
 3. Le SVG de l’IA : champ "svg", en dernier recours. Il est filtré avant affichage
    (ni script, ni attribut style, ni image extérieure) et porte la mention

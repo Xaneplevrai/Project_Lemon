@@ -133,7 +133,7 @@ SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'éléme
 
 1) La bibliothèque du site. Si un schéma tout prêt convient, mets son identifiant dans "figure" : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence.
 
-2) La description. Pour les schémas de mathématiques, ne dessine pas : décris le schéma dans le champ "schema" et le site le trace proprement. Trois types existent.
+2) La description. C'est le moyen normal. Tu ne dessines pas : tu décris le schéma dans le champ "schema" et le site le trace proprement. Sept types existent, en maths comme en physique.
 
 · Repère et courbe de fonction :
   "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x^2","nom":"𝒞"}]}
@@ -152,6 +152,47 @@ SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'éléme
              "points":[{"x":5,"nom":"5"}]}
   "ouvert_gauche" et "ouvert_droite" ouvrent les bornes ; une borne infinie s'écrit "-inf" ou "inf". Les intervalles se superposent sans se gêner : c'est ce qui permet de montrer un tableau de variations simple.
 
+· Bilan des forces (mécanique) :
+  "schema": {"type":"forces","support":{"type":"incline","angle":30},"objet":"bloc",
+             "forces":[{"nom":"P","angle":-90,"l":1},{"nom":"N","angle":120,"l":0.87},{"nom":"f","angle":30,"l":0.5}],
+             "projections":true,"equilibre":true}
+  "support" : {"type":"sol"}, {"type":"incline","angle":30}, {"type":"fil","angle":25} (pendule), {"type":"ressort"}, {"type":"aucun"}. "objet" : "bloc", "boule" ou "point". "nom_objet" nomme le système.
+  "angle" est en DEGRÉS, mesuré comme en maths : 0 vers la droite, 90 vers le haut, −90 vers le bas. "l" est une longueur RELATIVE entre les forces (la plus longue sert d'échelle) : mets 1 pour le poids et donne aux autres leur valeur par rapport à lui.
+  "systeme":true entoure l'objet d'un pointillé. "axes":true dessine le repère ; avec "projections":true, le repère traverse l'objet et chaque force y est projetée en pointillés. Le repère suit la pente d'un plan incliné, sauf si "axes":{"angle":0}.
+  "equilibre":true fait vérifier au site que la somme des forces se referme. S'il manque une force ou si un angle est faux, le schéma s'affiche avec une réserve visible : ne mets "equilibre":true que si le corps est vraiment à l'équilibre.
+
+· Trajectoire, vitesse, accélération :
+  "schema": {"type":"trajectoire","t":[0,2],"x":"4t","y":"6t-5t^2","nom":"trajectoire",
+             "chrono":9,"points":[{"t":0.4,"nom":"M_1","a":true}]}
+  La trajectoire est paramétrée : "x" et "y" sont deux expressions du temps "t", en notation d'ordinateur. Le repère est isométrique, donc un cercle a l'air d'un cercle.
+  "points" place des instants nommés. Le site calcule lui-même le vecteur vitesse (toujours tangent) et, avec "a":true, le vecteur accélération : ne les décris pas, ils seraient faux. "v":false retire la vitesse.
+  "chrono":9 pose neuf points également espacés en temps : l'écartement montre si le mouvement accélère ou ralentit.
+  "frenet":{"en":1.4} dessine les vecteurs tangent et normal à cet instant ; "decomposer":true y ajoute l'accélération et ses composantes a_t et a_n. En mouvement circulaire uniforme, le site ne décompose pas : a est déjà porté par N.
+
+· Graphiques horaires empilés :
+  "schema": {"type":"panneaux","x":[0,3],"nom_x":"t (s)",
+             "panneaux":[{"courbes":[{"f":"4.9t^2"}],"nom_y":"x (m)"},
+                         {"courbes":[{"f":"9.8t"}],"nom_y":"v (m/s)"},
+                         {"courbes":[{"f":"9.8"}],"nom_y":"a (m/s²)"}]}
+  Deux à quatre repères superposés qui partagent le même axe des temps, aligné. C'est la forme qui fait voir la dérivation : chaque panneau accepte les mêmes options qu'une « courbe ».
+
+· Circuit électrique :
+  "schema": {"type":"circuit","grille":[2,4],
+             "composants":[{"de":[0,0],"a":[0,4],"c":"source_tension","nom":"E"},
+                           {"de":[0,0],"a":[2,0],"c":"fil"},
+                           {"de":[2,0],"a":[2,2],"c":"resistance","nom":"R_1"},
+                           {"de":[2,2],"a":[2,4],"c":"resistance","nom":"R_2"},
+                           {"de":[0,4],"a":[2,4],"c":"fil"}],
+             "noeuds":[{"en":[2,2],"nom":"A"}],
+             "tensions":[{"de":[2,4],"a":[2,2],"nom":"U_2"}]}
+  Tu ne dessines pas le circuit : tu poses ses composants sur une grille entière. "grille":[colonnes,lignes] ; les coordonnées sont [colonne,ligne], la ligne 0 étant EN HAUT. Le site trace les fils et les symboles normalisés.
+  Chaque composant va de "de" à "a" et doit être HORIZONTAL ou VERTICAL : même colonne, ou même ligne. Jamais en diagonale.
+  "c" vaut : fil, resistance, pile, source_tension, source_courant, condensateur, bobine, interrupteur, lampe, diode, amperemetre, voltmetre.
+  Annotations, toutes facultatives : "noeuds" (un point et sa lettre), "masses" ([{"en":[0,4]}]), "courants" ([{"de":[0,0],"a":[2,0],"nom":"I_1"}], flèche sur le fil), "tensions" (flèche À CÔTÉ de la branche, orientée de "de" vers "a"), "maille" ({"sens":"horaire","nom":"maille 1"}).
+  Le site vérifie le circuit : un nœud qui ne relie qu'une branche, un schéma en morceaux ou l'absence de maille fermée sont signalés sous le schéma. Compte tes nœuds avant d'écrire.
+  Pour une équivalence ou une simplification pas à pas, mets plusieurs circuits côte à côte :
+  "schema": {"type":"circuit","etapes":[ {…circuit 1…}, {…circuit 2…} ],"liens":["⇔"]}
+
 3) Le dessin, en dernier recours seulement. Si ni 1 ni 2 ne convient et que le schéma est vraiment nécessaire à la compréhension, dessine-le toi-même en SVG dans le champ "svg". Règles : un seul élément <svg> portant un attribut viewBox ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g ; aucun script, aucun attribut style, aucune image extérieure (le site les retire, et un SVG illisible est écarté). Prends un repère d'environ 200 sur 120, des textes de 11 unités, et place les étiquettes à distance des traits : un schéma dont le texte chevauche un trait est inutilisable. Ce schéma sera affiché avec la mention « à vérifier », parce qu'une IA place mal les objets dans l'espace.
 
 Si aucun des trois ne convient mais qu'un schéma aiderait, laisse ces champs de côté et ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
@@ -165,6 +206,7 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - exposant : ^ de la même façon : I^2, 10^(−6)
 - somme : ∑ avec ses bornes : [[ ∑_(k=1)^(n) E_k ]]
 - racine : √(expression)
+- vecteur : vec(...) place une flèche au-dessus. Exemple : [[ ∑ vec(F_(ext)) = m vec(a) ]]. En mécanique, une loi vectorielle s'écrit avec ses flèches : les oublier en fait une égalité fausse.
 - symboles écrits directement : × · ± ≈ ≠ ≤ ≥ → ⇔ ∈ ∞ π Ω µ η ε Δ α β ℤ ℕ ℝ
 - les unités s'écrivent hors des [[ ]], juste après : [[ I = 2 ]] mA
 
@@ -177,7 +219,9 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - Chaque exemple montre le calcul en entier, et tu l'as refait toi-même.
 - Les longueurs de la section 3 sont tenues.
 - Toutes les formules sont entre [[ ]], dans la notation de la section 6.
-- Chaque "schema" suit la notation de la section 5 : expression de fonction en notation d'ordinateur, jamais entre [[ ]]. Aucun schéma dont une étiquette chevauche un trait.
+- Chaque "schema" suit la notation de la section 5 : expression de fonction en notation d'ordinateur, jamais entre [[ ]].
+- Dans un "forces" : les angles sont en degrés (0 à droite, 90 en haut) et les longueurs "l" sont cohérentes entre elles. "equilibre":true seulement si le corps est vraiment à l'équilibre.
+- Dans un "circuit" : chaque composant est horizontal ou vertical, et chaque nœud relie au moins deux branches.
 - Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
 - Le tri de la section 2 a été fait : aucune notion triviale, aucun élément qui en redit un autre, aucune remarque qui redit un piège.
 - Aucune "explication" ne répète son "texte" ; « essentiel » ne recopie aucun énoncé déjà présent.

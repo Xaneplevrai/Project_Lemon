@@ -11,7 +11,8 @@ COMMENT S’EN SERVIR
 1. Ouvre index.html.
 2. Clique sur « Charger l’exemple » pour voir ce que ça donne.
 3. Pour ta propre leçon :
-   - choisis d’abord le niveau dans « 2 · Profondeur » : il y a un prompt par niveau ;
+   - choisis d’abord dans « 2 · Type de fiche » une fiche (et sa profondeur) ou un
+     mémo d’une page : chacun a son propre prompt ;
    - clique sur « Copier le prompt » (le bouton indique le niveau choisi) ;
    - colle ce prompt dans l’IA, avec ta leçon (PDF, scan ou texte) ;
    - l’IA répond par un bloc JSON : copie-le, colle-le dans « Coller la réponse de
@@ -22,12 +23,13 @@ COMMENT S’EN SERVIR
    « Enregistrer au format PDF »). « Télécharger la fiche » enregistre un fichier HTML
    autonome, que tu peux envoyer à quelqu’un.
 
-LES TROIS PROMPTS
------------------
-Un prompt par niveau, dans le dossier prompts/ :
+LES QUATRE PROMPTS
+------------------
+Un prompt par niveau de fiche, plus celui du mémo, dans le dossier prompts/ :
   1-express.txt     style télégraphique, l’indispensable et les pièges, 1 à 2 pages ;
   2-standard.txt    phrases courtes, un exemple détaillé par notion, 3 à 5 pages ;
-  3-approfondi.txt  rédaction suivie, démonstrations et exercices, 6 à 10 pages.
+  3-approfondi.txt  rédaction suivie, démonstrations et exercices, 6 à 10 pages ;
+  4-memo.txt        le mémo, un format à part : voir plus bas, une seule page.
 Ce qui change d’un niveau à l’autre, c’est surtout la façon de rédiger : chaque
 prompt impose ses longueurs, son ton et ses interdits, avec un exemple de ce qu’il
 faut écrire et de ce qu’il ne faut pas écrire.
@@ -44,6 +46,23 @@ fiche.
 
 Chaque prompt fait écrire "profondeur": 1, 2 ou 3 dans le JSON, et le site se règle
 tout seul sur ce niveau quand tu charges la leçon.
+
+LE MÉMO
+-------
+Le mémo n’est pas un quatrième niveau de fiche : c’est un autre objet, avec sa
+propre structure JSON ("format": "memo", des « blocs » au lieu des « sections »).
+Il ne contient que trois sortes d’entrées :
+  formule  un nom de 1 à 4 mots et la formule seule, encadrée ;
+  loi      un énoncé à réciter par cœur (lois de Newton, théorème avec ses
+           hypothèses), encadré lui aussi, 25 mots au plus ;
+  def      une définition, à titre d’exception, 12 mots au plus.
+Pas d’explication, pas d’exemple, pas de méthode, pas de schéma ni de courbe.
+Les formules se rangent sur deux colonnes, et le tout vise une page A4 :
+15 à 26 entrées, 30 au plus ; le site signale un mémo qui dépasse.
+Quand « Mémo » est choisi, la profondeur, les exemples et les options
+disparaissent du panneau : ils n’ont pas de sens pour un mémo. Seul le tri des
+blocs reste. Et c’est la leçon qui décide de son rendu : un JSON de mémo s’affiche
+toujours en mémo, une fiche toujours en fiche.
 
 Ces fichiers sont la version qui fait foi. Si tu en modifies un, lance ensuite :
     python integrer_prompts.py
@@ -110,7 +129,7 @@ c’est la version Streamlit + SQLite qui le fait, mais elle demande ton PC allu
 LES FICHIERS
 ------------
 index.html            le site (c’est le seul fichier nécessaire pour s’en servir)
-prompts/*.txt         les trois prompts, en version lisible et modifiable
+prompts/*.txt         les quatre prompts, en version lisible et modifiable
 integrer_prompts.py   recopie les prompts dans index.html après modification
 LISEZMOI.txt          ce fichier
 

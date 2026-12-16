@@ -4,6 +4,29 @@ Le numéro de la version que tu utilises est écrit en bas du panneau de réglag
 dans le site. Compare-le avec le haut de cette liste pour savoir si tu es à jour.
 
 
+v1.6 — 16 décembre 2026
+-----------------------
+- Nouveau format « Mémo · une page », séparé des fiches : son propre prompt
+  (prompts/4-memo.txt), sa propre structure JSON ("format": "memo", des blocs
+  d'entrées au lieu des sections d'éléments), son propre rendu.
+- Trois sortes d'entrées seulement : « formule » (nom + formule encadrée),
+  « loi » (énoncé à savoir par cœur, encadré), « def » (exception, 12 mots).
+  Ni explication, ni exemple, ni méthode, ni schéma. Pièges : 3 au plus, sur
+  une ligne en bas de page.
+- Mise en page sur deux colonnes, pensée pour tenir sur une page A4. Le site
+  signale un mémo de plus de 30 entrées, une définition ou une note trop longue,
+  une formule écrite entre [[ ]] ou mal fermée.
+- Dans le panneau, « 2 · Type de fiche » choisit entre fiche et mémo ; en mémo,
+  profondeur, exemples et options disparaissent, seul le tri des blocs reste.
+  Charger un JSON de mémo bascule tout seul en mémo, et inversement.
+- Nouvel « Exemple · mémo » (dynamique du point, 20 entrées, une page).
+- Formules : une lettre comme 𝒫 ou ℬ s'affiche désormais correctement, et « ; »
+  laisse un vrai espace entre deux égalités posées côte à côte.
+- 141 contrôles automatiques (29 nouveaux pour le mémo, dont « tient sur une page »).
+Fichiers modifiés : index.html, integrer_prompts.py, LISEZMOI.txt.
+Fichier ajouté : prompts/4-memo.txt.
+
+
 v1.5 — 16 décembre 2026
 -----------------------
 - Quatre nouveaux types de schémas, décrits par l'IA et tracés par le site :

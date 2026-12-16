@@ -134,6 +134,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
 /* ---------- impression : seule la fiche part sur le papier ---------- */
+[hidden]{display:none!important}   /* même sur un élément en flex */
 @media print{
   @page{size:A4;margin:14mm 14mm 16mm}
   body{background:#fff}
@@ -152,6 +153,31 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
         ont un titre coloré souligné d’un filet)
      ============================================================ -->
 <style id="ficheCss">
+/* ---- Mémo : une page A4, formules encadrées, aucune explication ---- */
+.paper.memo{font-size:13.5px;line-height:1.38}
+.paper.memo h1{font-size:21px;margin:0 0 1px}
+.paper.memo .mt{margin:0 0 10px}
+.paper.memo .mcols{columns:2 245px;column-gap:18px}
+.paper.memo .mb{margin:0 0 9px}
+.paper.memo .mb>h2{font:700 10.5px/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--es);margin:0 0 5px;padding:0 0 3px;border-bottom:1.5px solid var(--es);
+  break-after:avoid}
+.paper.memo .mn{display:block;font:600 9.5px/1.3 ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;
+  text-transform:uppercase}
+.paper.memo .mf{border:1.5px solid var(--p);border-radius:6px;padding:3px 9px 4px;margin:0 0 5px;
+  break-inside:avoid;background:#fff}
+.paper.memo .mf .mn{color:var(--p)}
+.paper.memo .mx{text-align:center;font-size:16px;padding:1px 0}
+.paper.memo .ml{border:1.5px solid var(--d);background:var(--fd);border-radius:6px;padding:3px 9px 5px;
+  margin:0 0 5px;break-inside:avoid;font-size:13px}
+.paper.memo .ml .mn{color:var(--d)}
+.paper.memo .mnote{display:block;text-align:right;font-size:10.5px;line-height:1.2;color:var(--mu)}
+.paper.memo .md{margin:0 0 5px;font-size:12.5px;break-inside:avoid}
+.paper.memo .md b{color:var(--d);font-weight:600}
+.paper.memo .mpie{margin:4px 0 0;padding:4px 0 0;border-top:1.5px solid var(--pie);font-size:12px}
+.paper.memo .mpie b{color:var(--pie);font:700 10.5px/1 ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.09em;text-transform:uppercase;margin-right:4px}
+.paper.memo .pied{margin-top:10px}
 .paper{--fd:#eef2f8;--fp:#f3eff8;--fm:#eef4ee;
   --d:#3d5a8a;--p:#6b4f8f;--m:#4f7a5a;--rem:#6f6a62;--exe:#a0701f;--aj:#2f7a76;--dem:#60708a;
   --exo:#8a5a3a;--pie:#b0583a;--aut:#a8436b;--hor:#8a8f98;--es:#26334d;--co:#b8652f;--cv:#4f7a5a;--cb:#2563eb;
@@ -252,6 +278,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
         <button class="btn mini" id="btnExempleM">Exemple · maths</button>
         <button class="btn mini" id="btnExempleP">Exemple · mécanique</button>
         <button class="btn mini" id="btnExemple">Exemple · électricité</button>
+        <button class="btn mini" id="btnExempleMemo">Exemple · mémo</button>
         <button class="btn mini" id="btnFichier">Ouvrir un .json</button>
         <input type="file" id="fichier" accept=".json,application/json" hidden>
       </div>
@@ -274,8 +301,12 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
     </div>
 
     <div class="grp" role="group" aria-labelledby="lbl2">
-      <h3 class="lbl" id="lbl2">2 · Profondeur</h3>
-      <div class="chips" id="prof">
+      <h3 class="lbl" id="lbl2">2 · Type de fiche</h3>
+      <div class="chips" id="format">
+        <label class="chip"><input type="radio" name="format" value="fiche" checked><span>Fiche de révision</span></label>
+        <label class="chip"><input type="radio" name="format" value="memo"><span>Mémo · une page</span></label>
+      </div>
+      <div class="chips" id="prof" style="margin-top:8px">
         <label class="chip"><input type="radio" name="prof" value="1"><span>1 · Express</span></label>
         <label class="chip"><input type="radio" name="prof" value="2" checked><span>2 · Standard</span></label>
         <label class="chip"><input type="radio" name="prof" value="3"><span>3 · Approfondi</span></label>
@@ -283,7 +314,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
       <p class="hint" id="profHint"></p>
     </div>
 
-    <div class="grp" role="group" aria-labelledby="lbl3">
+    <div class="grp" id="grpEx" role="group" aria-labelledby="lbl3">
       <h3 class="lbl" id="lbl3">3 · Exemples</h3>
       <div class="chips" id="ex">
         <label class="chip"><input type="radio" name="ex" value="auto" checked><span>Selon la profondeur</span></label>
@@ -298,7 +329,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
       <div class="coches" id="parties"><p class="vide">Charge une leçon pour choisir les parties.</p></div>
     </div>
 
-    <div class="grp" role="group" aria-labelledby="lbl5">
+    <div class="grp" id="grpOpt" role="group" aria-labelledby="lbl5">
       <h3 class="lbl" id="lbl5">5 · Options</h3>
       <div class="coches">
         <label class="coche"><input type="checkbox" id="optSchemas" checked><span>Schémas</span></label>
@@ -311,7 +342,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
     <details class="aide">
       <summary>Mode d’emploi</summary>
       <ol>
-        <li>Choisis d’abord le niveau en <b>2 · Profondeur</b> : il y a un prompt par niveau.</li>
+        <li>Choisis d’abord en <b>2 · Type de fiche</b> une fiche (et sa profondeur) ou un mémo d’une page : chacun a son propre prompt.</li>
         <li>Clique sur <b>Copier le prompt</b>, colle-le dans l’IA avec ta leçon.</li>
         <li>L’IA répond par un bloc JSON : copie-le et colle-le dans <b>Coller la réponse de l’IA</b>, puis <b>Lire ce JSON</b>.</li>
         <li>Ajuste les exemples, les parties et les options : la fiche se refait toute seule.</li>
@@ -319,7 +350,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
       </ol>
       <p class="hint">Tes leçons enregistrées restent dans ce navigateur, sur cet appareil. Rien n’est envoyé sur Internet.</p>
     </details>
-    <p class="version">Lemon v1.5 · 16 décembre 2026</p>
+    <p class="version">Lemon v1.6 · 16 décembre 2026</p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
@@ -433,6 +464,42 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 {"section":"s3","question":"Sur un plan incliné d’angle α, que vaut la réaction normale pour un bloc immobile ?","reponse":"[[ N = m g cos(α) ]], obtenue en projetant la deuxième loi sur l’axe perpendiculaire au plan."},
 {"section":"s3","question":"Un bloc glisse sans frottement sur un plan incliné. Son accélération dépend-elle de sa masse ?","reponse":"Non : [[ m a = m g sin(α) ]] donne [[ a = g sin(α) ]], la masse se simplifie."}],
 "points_incertitude":[]}
+</script>
+
+<script id="exempleMemo" type="application/json">
+{"meta":{"titre":"Dynamique du point","matiere":"physique","niveau":"CPS 1","source":"cours de mécanique, chapitre 3","format":"memo"},
+"blocs":[
+{"id":"b1","titre":"Cinématique","items":[
+{"type":"formule","nom":"Vitesse","f":"vec(v) = {d vec(OM)|dt}"},
+{"type":"formule","nom":"Accélération","f":"vec(a) = {d vec(v)|dt} = {d^2 vec(OM)|dt^2}"},
+{"type":"formule","nom":"Base de Frenet","f":"vec(a) = {dv|dt} vec(T) + {v^2|R} vec(N)","note":"R : rayon de courbure"},
+{"type":"formule","nom":"Mouvement circulaire uniforme","f":"v = R ω ; a = {v^2|R} = R ω^2","note":"a dirigée vers le centre"},
+{"type":"formule","nom":"Chute libre","f":"v = g t ; z = {1|2} g t^2","note":"départ au repos, axe vers le bas"}
+]},
+{"id":"b2","titre":"Lois de Newton","items":[
+{"type":"loi","nom":"1re loi (inertie)","texte":"Dans un référentiel galiléen, un point isolé ou pseudo-isolé est au repos ou en mouvement rectiligne uniforme."},
+{"type":"loi","nom":"2e loi","texte":"Dans un référentiel galiléen, pour un système de masse constante : [[ ∑ vec(F_(ext)) = m vec(a) ]]"},
+{"type":"loi","nom":"3e loi","texte":"Deux corps en interaction : [[ vec(F_(A/B)) = − vec(F_(B/A)) ]], même droite d’action."}
+]},
+{"id":"b3","titre":"Forces usuelles","items":[
+{"type":"formule","nom":"Poids","f":"vec(P) = m vec(g)","note":"g ≈ 9,81 m·s⁻²"},
+{"type":"formule","nom":"Rappel élastique","f":"vec(F) = − k (ℓ − ℓ_0) vec(u)"},
+{"type":"formule","nom":"Frottement solide (Coulomb)","f":"T ≤ μ_s N ; T = μ_d N","note":"adhérence ; glissement"},
+{"type":"formule","nom":"Frottement fluide","f":"vec(f) = − λ vec(v)","note":"faibles vitesses"},
+{"type":"formule","nom":"Poussée d’Archimède","f":"Π = ρ_(fluide) V_(immergé) g"}
+]},
+{"id":"b4","titre":"Plan incliné","items":[
+{"type":"formule","nom":"Le long de la pente","f":"m a = m g sin(α) − T"},
+{"type":"formule","nom":"Perpendiculaire au plan","f":"N = m g cos(α)"},
+{"type":"formule","nom":"Sans frottement","f":"a = g sin(α)","note":"indépendant de la masse"}
+]},
+{"id":"b5","titre":"Énergie et quantité de mouvement","items":[
+{"type":"formule","nom":"Quantité de mouvement","f":"vec(p) = m vec(v)"},
+{"type":"formule","nom":"Énergie cinétique","f":"E_c = {1|2} m v^2"},
+{"type":"formule","nom":"Énergie potentielle de pesanteur","f":"E_p = m g z","note":"axe z vers le haut"},
+{"type":"formule","nom":"Puissance d’une force","f":"𝒫 = vec(F) · vec(v)"}
+]}],
+"pieges":["Sur un plan incliné, la pente porte [[ m g sin(α) ]], pas [[ m g cos(α) ]].","Les deux forces de la 3e loi s’appliquent à deux corps différents.","Un mouvement circulaire uniforme est accéléré."]}
 </script>
 
 <!-- PROMPTS:DEBUT -->
@@ -1135,6 +1202,132 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 8. LEÇON À TRAITER
 =======================================
 [Joindre la leçon (PDF, scan ou texte) ou la coller ici.]
+</script>
+<script id="promptMemo" type="text/plain">
+RÔLE
+Tu es un professeur qui fabrique un mémo de formules à partir d'une leçon. Ce n'est pas une fiche de révision : c'est l'aide-mémoire qu'on relit en cinq minutes juste avant l'épreuve, et qui doit tenir sur UNE page A4. La justesse prime sur tout ; la brièveté vient juste après, et elle passe avant le confort de lecture.
+
+À QUOI SERT UN MÉMO
+L'élève a déjà compris la leçon. Il n'a besoin ni d'explications, ni d'exemples, ni de méthodes : il a besoin d'avoir sous les yeux, d'un coup d'œil, ce qu'il doit savoir écrire sans réfléchir. Chaque ligne du mémo est donc une chose à restituer telle quelle : une formule avec son nom, ou une loi à connaître par cœur.
+
+SORTIE ATTENDUE
+Un seul bloc de code JSON, et rien d'autre : ni phrase avant, ni phrase après.
+
+──────────────────────────────────────────────
+1. ZONE DE PERSONNALISATION
+──────────────────────────────────────────────
+- Matière : [ex. physique]
+- Niveau : [ex. CPS 1]
+- Parties à couvrir : [toute la leçon, ou la liste des parties]
+- Mode de recherche : [non]
+  Si « oui » et que tu as accès au web, vérifie les formules dont tu n'es pas certain ; sinon ne cherche rien.
+
+──────────────────────────────────────────────
+2. CE QUE CONTIENT UN MÉMO
+──────────────────────────────────────────────
+Trois sortes d'entrées, et seulement trois.
+
+· "formule" — l'essentiel du mémo. Un nom court et la formule, seule, que le site encadre. Exemples : « Loi d'Ohm » → U = R I ; « Énergie cinétique » → E_c = {1|2} m v^2.
+
+· "loi" — un énoncé à savoir par cœur, quand la formule seule ne suffit pas parce que ses conditions font partie de ce qu'on doit réciter : les lois de Newton, un théorème avec ses hypothèses, un principe. Elle est encadrée elle aussi. Ne l'emploie que si l'énoncé exact est réellement exigé à l'épreuve.
+
+· "def" — une définition, et c'est l'exception. La plupart des définitions disparaissent : on les connaît déjà, ou la formule qui suit les contient. Garde une définition seulement si elle est à réciter mot pour mot et qu'aucune formule ne la porte, et réduis-la à l'os.
+
+Tout le reste est exclu, sans exception : pas d'exemple, pas de méthode, pas de remarque, pas de démonstration, pas d'exercice, pas d'explication, pas de « autrement dit », pas de schéma, pas de courbe, pas de tableau.
+
+Les entrées sont rangées en "blocs", un par grande partie de la leçon, 2 à 6 blocs. Vise 15 à 26 entrées au total, 30 au grand maximum : au-delà, le mémo ne tient plus sur une page.
+
+Les pièges se réduisent à 0 à 3 lignes, seulement ceux qui font écrire une formule fausse (un signe, un facteur, une condition oubliée).
+
+──────────────────────────────────────────────
+3. LE TRI (À FAIRE AVANT D'ÉCRIRE)
+──────────────────────────────────────────────
+Un mémo qui déborde d'une page a échoué. Passe chaque entrée que tu comptes garder à ces cinq questions, et retire-la dès qu'une seule réponse est oui.
+1. Est-ce une explication, un exemple, une méthode ou une remarque ? Retirée : ce n'est pas le rôle d'un mémo.
+2. Est-ce une définition que l'élève connaît déjà, ou que la formule suivante contient ? Retirée.
+3. Se déduit-elle en une ligne d'une autre formule du mémo ? Retirée, sauf si l'épreuve la demande directement.
+4. Fait-elle double emploi avec une autre entrée, sous une autre forme ? Garde la plus générale, une fois.
+5. N'est-elle jamais utilisée dans un exercice du chapitre ? Retirée.
+
+Ce tri ne retire jamais une formule centrale du chapitre, ni la condition sans laquelle une formule devient fausse : cette condition va dans "note".
+
+──────────────────────────────────────────────
+4. LA RÈGLE D'ÉCRITURE DU MÉMO
+──────────────────────────────────────────────
+Style télégraphique, aucun mot de liaison superflu.
+- "nom" : 1 à 4 mots. « Loi d'Ohm », « 2e loi de Newton », « Pont diviseur ». Jamais une phrase.
+- "f" : la formule seule. Pas de texte autour, pas de « on a », pas de point final. Plusieurs égalités liées peuvent tenir dans un même "f", séparées par « ; » (ex. v = g t ; x = {1|2} g t^2).
+- "note" : facultative, 8 mots au plus. Réservée à ce qui rend la formule fausse si on l'oublie : condition de validité (« référentiel galiléen », « régime permanent »), convention (« convention récepteur »), unité piégeuse (« α en radians »). Jamais une explication.
+- "texte" d'une "loi" : 25 mots au plus, formule comprise. Hypothèses d'abord, puis la conclusion.
+- "texte" d'une "def" : 12 mots au plus.
+- "titre" d'un bloc : 1 à 4 mots.
+- Un piège : 12 mots au plus.
+
+Exemple — à écrire :
+{"type":"formule","nom":"Pont diviseur","f":"U_2 = {R_2|R_1 + R_2} E","note":"aucune charge entre les deux résistances"}
+À ne pas écrire :
+{"type":"formule","nom":"Le diviseur de tension permet de calculer","f":"On a U_2 = R_2/(R_1+R_2) × E, ce qui montre que la tension se répartit"}
+
+Exemple — à écrire :
+{"type":"loi","nom":"2e loi de Newton","texte":"Dans un référentiel galiléen, pour un système de masse constante : [[ ∑ vec(F_(ext)) = m vec(a) ]]"}
+
+──────────────────────────────────────────────
+5. RÈGLES DE RIGUEUR
+──────────────────────────────────────────────
+- Exactitude. Chaque formule est juste, avec ses facteurs, ses signes et ses indices. Ne réécris jamais une formule de mémoire si la leçon la donne : recopie-la, puis vérifie-la.
+- Correction silencieuse. Si la leçon contient une erreur, écris la version juste, sans le signaler.
+- Notations. Garde celles de la leçon : l'élève doit reconnaître ses propres symboles.
+- Vecteurs. Une loi vectorielle s'écrit avec ses flèches, vec(...) : sans elles, l'égalité devient fausse.
+- Fidélité. N'ajoute une formule absente de la leçon que si elle est indispensable aux exercices du chapitre.
+
+──────────────────────────────────────────────
+6. FORMAT DU JSON
+──────────────────────────────────────────────
+{
+  "meta": {"titre": "", "matiere": "", "niveau": "", "source": "", "format": "memo"},
+  "blocs": [
+    {"id": "b1", "titre": "", "items": [
+      {"type": "formule", "nom": "", "f": "", "note": ""},
+      {"type": "loi", "nom": "", "texte": ""},
+      {"type": "def", "nom": "", "texte": ""}
+    ]}
+  ],
+  "pieges": [""]
+}
+- "format" vaut toujours "memo" : c'est ce qui fait afficher le mémo, et non une fiche.
+- "id" des blocs : b1, b2, b3…, chacun unique.
+- "note" est facultative : omets-la plutôt que de la remplir.
+- Aucun autre champ : pas de "schema", pas de "figure", pas d'"explication", pas d'"essentiel", pas de "sections".
+
+──────────────────────────────────────────────
+7. FORMULES
+──────────────────────────────────────────────
+Dans "f", écris la formule nue, SANS [[ ]] : le champ entier est une formule.
+Dans "texte", "note" et les pièges, une formule s'écrit entre [[ ]], et le reste est du texte ordinaire.
+Notation, la même partout :
+- fraction : {numérateur|dénominateur}  →  {1|2} m v^2
+- indice : _ ; exposant : ^. Plusieurs caractères : entre parenthèses, R_(éq), 10^(-3)
+- racine : √(expression)
+- somme : ∑
+- vecteur : vec(F), vec(F_(ext))
+- symboles : utilise directement × · ≤ ≥ ≠ ≈ → ∞ α β θ ω Δ π
+N'écris jamais une formule avec une barre oblique pour une fraction (a/b) : écris {a|b}.
+
+──────────────────────────────────────────────
+8. VÉRIFIE AVANT DE RÉPONDRE
+──────────────────────────────────────────────
+- Le JSON est valide, en un seul bloc, et "format" vaut "memo".
+- Aucun exemple, aucune méthode, aucune explication, aucun schéma.
+- Les définitions sont rares, et chacune fait 12 mots au plus.
+- 15 à 26 entrées, 30 au maximum ; 0 à 3 pièges.
+- Chaque "f" est une formule seule, sans [[ ]] ni texte autour.
+- Chaque formule a été relue terme à terme : signes, facteurs, indices, flèches.
+- Chaque condition sans laquelle une formule est fausse figure dans sa "note".
+
+──────────────────────────────────────────────
+9. LEÇON À TRAITER
+──────────────────────────────────────────────
+[Colle ici le texte de la leçon, ou joins le fichier.]
 </script>
 <!-- PROMPTS:FIN -->
 
@@ -1938,6 +2131,7 @@ const DESC_NIV= {1:"Écrit au plus court : l’indispensable et les pièges. Pou
                  2:"Rédigé court : énoncés expliqués et un exemple par notion.",
                  3:"Rédigé complet : démonstrations, exercices et cas limites."};
 const PROMPTS = {1:"promptExpress",2:"promptStandard",3:"promptApprofondi"};
+const DESC_MEMO="Une page : les formules encadrées avec leur nom, les lois à réciter. Ni explication, ni exemple, ni schéma.";
 
 /* ---------- 4.3 Formules : notation simple → MathML ----------
    {num|den} fraction · _ indice · ^ exposant · ∑ somme · √(expr)      */
@@ -2039,6 +2233,11 @@ class MathParser{
     }
     const n=this.lireNombre(this.i);
     if(n){this.i=n.fin;return `<mn>${n.texte}</mn>`;}
+    /* lettre hors du plan de base (𝒫, ℬ…) : deux unités, un seul caractère */
+    const u=c.charCodeAt(0);
+    if(u>=0xD800&&u<=0xDBFF&&this.i+1<this.s.length){
+      const ch=this.s.slice(this.i,this.i+2);this.i+=2;return `<mi>${esc(ch)}</mi>`;
+    }
     if(estLettre(c)){
       RE_WORD.lastIndex=this.i;const m=RE_WORD.exec(this.s);const mot=m?m[0]:c;
       if(FUNCS.has(mot)){this.i+=mot.length;return `<mi>${mot}</mi>`;}
@@ -2047,6 +2246,7 @@ class MathParser{
     this.i++;
     if("()[]|".indexOf(c)>=0)return `<mo stretchy="false">${esc(c)}</mo>`;
     if(c==="/")return `<mo lspace="0.06em" rspace="0.06em">/</mo>`;   /* π/6 serré */
+    if(c===";")return `<mo lspace="0em" rspace="1em">;</mo>`;           /* deux égalités côte à côte */
     return `<mo>${esc(c)}</mo>`;
   }
 }
@@ -2111,6 +2311,77 @@ function valider(data){
     if(hors.test(reste))err.push(`Formule probablement écrite hors de [[ ]] : « ${reste.slice(0,70)} ».`);
   }
   return err;
+}
+
+/* ---------- 4.4b Le mémo : un format à part ----------
+   Pas de sections ni d’éléments : des blocs d’entrées « formule », « loi » ou « def ». */
+const estMemo=d=>!!(d&&d.meta&&d.meta.format==="memo");
+const blocsDe=d=>estMemo(d)?(d.blocs||[]):(d.sections||[]);
+const nbMots=t=>String(t||"").replace(/\[\[[\s\S]+?\]\]/g," x ").trim().split(/\s+/).filter(Boolean).length;
+const TYPES_MEMO=["formule","loi","def"];
+
+function validerMemo(d){
+  if(!Array.isArray(d.blocs))return ["« blocs » manquant, ou n’est pas une liste."];
+  const err=[],ids=new Set();let n=0;
+  for(const b of d.blocs){
+    if(b.id===undefined||ids.has(String(b.id)))err.push(`Identifiant de bloc manquant ou en double : ${b.id}.`);
+    ids.add(String(b.id));
+    for(const it of (b.items||[])){
+      n++;
+      const qui=`${b.id} · ${it.nom||"entrée sans nom"}`;
+      if(!TYPES_MEMO.includes(it.type)){err.push(`${qui} : type « ${it.type} » inconnu (formule, loi ou def).`);continue;}
+      if(!it.nom)err.push(`${qui} : « nom » manquant.`);
+      if(it.type==="formule"){
+        if(!it.f)err.push(`${qui} : « f » manquant.`);
+        else if(/\[\[|\]\]/.test(it.f))err.push(`${qui} : « f » est déjà une formule, il s’écrit sans [[ ]].`);
+        else{
+          /* le moteur referme seul ce qui est ouvert : une formule tronquée passerait sans bruit */
+          const f=String(it.f),cpt=c=>f.split(c).length-1;
+          if(cpt("{")!==cpt("}")||cpt("(")!==cpt(")")||convertirFormule(f).includes('class="erreur"'))
+            err.push(`${qui} : formule illisible ou mal fermée « ${f} ».`);
+        }
+      }else if(!it.texte)err.push(`${qui} : « texte » manquant.`);
+      if(it.type==="def"&&nbMots(it.texte)>16)err.push(`${qui} : définition de ${nbMots(it.texte)} mots, 12 au plus.`);
+      if(it.type==="loi"&&nbMots(it.texte)>34)err.push(`${qui} : loi de ${nbMots(it.texte)} mots, 25 au plus.`);
+      if(it.note&&nbMots(it.note)>11)err.push(`${qui} : note de ${nbMots(it.note)} mots, 8 au plus.`);
+      if(it.schema||it.svg||it.figure)err.push(`${qui} : un mémo n’a pas de schéma, il est ignoré.`);
+    }
+  }
+  if(n>30)err.push(`Mémo trop long : ${n} entrées, 30 au plus pour tenir sur une page.`);
+  if((d.pieges||[]).length>3)err.push(`${d.pieges.length} pièges : un mémo en garde 3 au plus.`);
+  const tout=JSON.stringify(d);
+  if((tout.match(/\[\[/g)||[]).length!==(tout.match(/\]\]/g)||[]).length)
+    err.push("Les délimiteurs de formules [[ ]] ne sont pas équilibrés.");
+  return err;
+}
+function entreeMemo(it){
+  const nom=it.nom?`<span class="mn">${texteHtml(it.nom)}</span>`:"";
+  const note=it.note?`<span class="mnote">${texteHtml(it.note)}</span>`:"";
+  if(it.type==="formule")
+    return `<div class="mf">${nom}<div class="mx">${convertirFormule(String(it.f||""))}</div>${note}</div>`;
+  if(it.type==="loi")return `<div class="ml">${nom}<div>${texteHtml(it.texte)}</div>${note}</div>`;
+  if(it.type==="def")return `<p class="md"><b>${texteHtml(it.nom||"")}</b> — ${texteHtml(it.texte||"")}</p>`;
+  return "";
+}
+function construireMemo(data,r){
+  const meta=data.meta||{};
+  const choisis=r.parties&&r.parties.length?new Set(r.parties):null;
+  const blocs=(data.blocs||[]).filter(b=>!choisis||choisis.has(String(b.id)));
+  const h=[`<h1>${esc(meta.titre||"Mémo")}</h1>`];
+  const st=[meta.matiere?esc(meta.matiere[0].toUpperCase()+meta.matiere.slice(1)):"",esc(meta.niveau||""),"Mémo"]
+    .filter(Boolean).join(" · ");
+  h.push(`<div class="mt">${st}</div>`);
+  if(!blocs.length)h.push(`<p class="mt">Aucun bloc sélectionné : coche au moins un bloc.</p>`);
+  else{
+    h.push(`<div class="mcols">`);
+    for(const b of blocs)
+      h.push(`<section class="mb"><h2>${esc(b.titre||"")}</h2>${(b.items||[]).map(entreeMemo).join("")}</section>`);
+    h.push(`</div>`);
+  }
+  const pie=(data.pieges||[]).map(x=>typeof x==="string"?x:(x&&x.texte)).filter(Boolean).slice(0,3);
+  if(pie.length)h.push(`<p class="mpie"><b>Pièges</b>${pie.map(texteHtml).join(" · ")}</p>`);
+  h.push(`<div class="pied"><span>${esc(meta.titre||"Mémo")}</span><span>Mémo produit avec Lemon</span></div>`);
+  return h.join("\n");
 }
 
 /* ---------- 4.5 Filtrage selon les réglages ---------- */
@@ -2231,8 +2502,10 @@ function toast(msg){
   clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2200);
 }
 const profondeurChoisie=()=>+document.querySelector('input[name="prof"]:checked').value;
+const formatChoisi=()=>document.querySelector('input[name="format"]:checked').value;
 function reglages(){
   return{
+    format:formatChoisi(),
     profondeur:profondeurChoisie(),
     exemples:document.querySelector('input[name="ex"]:checked').value,
     parties:[...document.querySelectorAll('#parties input:checked')].map(c=>c.value),
@@ -2246,11 +2519,18 @@ function relire(cle){try{const v=localStorage.getItem("lemon."+cle);return v?JSO
 function rendre(){
   if(!data)return;
   const r=reglages();
-  fiche.innerHTML=construireFiche(data,r);
+  const memo=estMemo(data);                      /* c’est la leçon qui décide de son rendu */
+  fiche.classList.toggle("memo",memo);
+  fiche.innerHTML=memo?construireMemo(data,r):construireFiche(data,r);
   $("#btnPrint").disabled=false;$("#btnHtml").disabled=false;
   memoriser("reglages",r);
 }
 function majAideProfondeur(){
+  const memo=formatChoisi()==="memo";
+  /* le mémo n’a ni profondeur, ni réglage d’exemples, ni options : on les retire de la vue */
+  $("#prof").hidden=memo;$("#grpEx").hidden=memo;$("#grpOpt").hidden=memo;
+  $("#lbl4").textContent=memo?"3 · Blocs à garder":"4 · Parties à réviser";
+  if(memo){$("#profHint").textContent=DESC_MEMO;$("#btnPrompt").textContent="Copier le prompt · Mémo";return;}
   const p=profondeurChoisie();
   $("#profHint").textContent=DESC_NIV[p];
   $("#btnPrompt").textContent="Copier le prompt · "+NOM_NIV[p];
@@ -2263,9 +2543,10 @@ function appliquerProfondeur(){
 }
 function listerParties(){
   const zone=$("#parties");
-  if(!data||!data.sections.length){zone.innerHTML='<p class="vide">Charge une leçon pour choisir les parties.</p>';return;}
-  zone.innerHTML=data.sections.map(s=>{
-    const n=(s.elements||[]).length;
+  const liste=data?blocsDe(data):[];
+  if(!liste.length){zone.innerHTML='<p class="vide">Charge une leçon pour choisir les parties.</p>';return;}
+  zone.innerHTML=liste.map(s=>{
+    const n=(s.elements||s.items||[]).length;
     return `<label class="coche"><input type="checkbox" value="${esc(s.id)}" checked>
       <span>${esc(s.titre||s.id)} <span class="n">(${n})</span></span></label>`;
   }).join("");
@@ -2278,7 +2559,8 @@ function afficherEtat(err,titre,applique){
   if(!err.length){
     e.className="etat ok";
     e.innerHTML=`✓ Leçon lue : <b>${esc(titre)}</b>. Format conforme.`+
-      (applique?` Niveau ${NOM_NIV[applique]} appliqué.`:"");
+      (applique==="memo"?" Format Mémo appliqué.":applique==="fiche"?" Format Fiche appliqué.":
+       applique?` Niveau ${NOM_NIV[applique]} appliqué.`:"");
   }else{
     e.className="etat ko";
     e.innerHTML=`⚠ ${err.length} point${err.length>1?"s":""} à corriger dans le JSON :`+
@@ -2291,11 +2573,17 @@ function utiliser(obj,texteBrut){
   /* Une leçon produite par un prompt de niveau porte "profondeur" : on s'y règle. */
   const p=data.meta&&data.meta.profondeur;
   let applique=null;
-  if([1,2,3].includes(p)&&p!==profondeurChoisie()){
+  /* Le format de la leçon s’impose : un mémo se lit en mémo, une fiche en fiche. */
+  const fmt=estMemo(data)?"memo":"fiche";
+  if(fmt!==formatChoisi()){
+    document.querySelector(`input[name="format"][value="${fmt}"]`).checked=true;applique=fmt;
+  }
+  if(fmt==="fiche"&&[1,2,3].includes(p)&&p!==profondeurChoisie()){
     const r=document.querySelector(`input[name="prof"][value="${p}"]`);
     if(r){r.checked=true;appliquerProfondeur();applique=p;}
   }
-  const err=valider(data);
+  majAideProfondeur();
+  const err=estMemo(data)?validerMemo(data):valider(data);
   afficherEtat(err,(data.meta&&data.meta.titre)||"sans titre",applique);
   listerParties();
   rendre();
@@ -2333,6 +2621,7 @@ function majBiblio(){
 $("#btnExemple").addEventListener("click",()=>lireTexte($("#exemple").textContent));
 $("#btnExempleM").addEventListener("click",()=>lireTexte($("#exempleMaths").textContent));
 $("#btnExempleP").addEventListener("click",()=>lireTexte($("#exempleMeca").textContent));
+$("#btnExempleMemo").addEventListener("click",()=>lireTexte($("#exempleMemo").textContent));
 $("#btnExemple2").addEventListener("click",()=>lireTexte($("#exempleMaths").textContent));
 $("#btnLire").addEventListener("click",()=>lireTexte($("#json").value));
 $("#btnFichier").addEventListener("click",()=>$("#fichier").click());
@@ -2344,10 +2633,10 @@ $("#fichier").addEventListener("change",ev=>{
   ev.target.value="";
 });
 $("#btnPrompt").addEventListener("click",async()=>{
-  const niveau=profondeurChoisie();
-  const txt=$("#"+PROMPTS[niveau]).textContent.trim();
+  const memo=formatChoisi()==="memo",niveau=profondeurChoisie();
+  const txt=$("#"+(memo?"promptMemo":PROMPTS[niveau])).textContent.trim();
   try{await navigator.clipboard.writeText(txt);
-    toast(`Prompt ${NOM_NIV[niveau]} copié. Colle-le dans l’IA avec ta leçon.`);}
+    toast(`Prompt ${memo?"Mémo":NOM_NIV[niveau]} copié. Colle-le dans l’IA avec ta leçon.`);}
   catch(e){
     const t=$("#json");t.value=txt;$("#detColler").open=true;t.select();
     toast("Copie impossible : le prompt est dans la zone de texte, copie-le à la main.");
@@ -2371,13 +2660,20 @@ $("#btnHtml").addEventListener("click",()=>{
 .paper{max-width:820px;margin:0 auto;padding:40px 46px}
 @media print{@page{size:A4;margin:14mm 14mm 16mm}.paper{max-width:none;padding:0}
 .k,.u,.fig{break-inside:avoid}h2{break-after:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-${css}</style></head><body>${defs}<article class="paper">${fiche.innerHTML}</article></body></html>`;
+${css}</style></head><body>${defs}<article class="${esc(fiche.className)}">${fiche.innerHTML}</article></body></html>`;
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([doc],{type:"text/html;charset=utf-8"}));
   a.download=titre.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9 _-]/g,"").trim().replace(/\s+/g,"-").toLowerCase()+".html";
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   toast("Fiche téléchargée.");
 });
+document.querySelectorAll('input[name="format"]').forEach(i=>i.addEventListener("change",()=>{
+  majAideProfondeur();
+  /* une leçon ne change pas de nature : on prévient au lieu de la tordre */
+  if(data&&estMemo(data)!==(formatChoisi()==="memo"))
+    toast(estMemo(data)?"Cette leçon est un mémo. Pour une fiche, recopie le prompt de fiche dans l’IA."
+                       :"Cette leçon est une fiche. Pour un mémo, recopie le prompt Mémo dans l’IA.");
+}));
 document.querySelectorAll('input[name="prof"]').forEach(i=>i.addEventListener("change",()=>{
   appliquerProfondeur();
   rendre();
@@ -2392,6 +2688,7 @@ majBiblio();
   const r=relire("reglages");
   if(r){
     const p=document.querySelector(`input[name="prof"][value="${r.profondeur}"]`);if(p)p.checked=true;
+    const f=document.querySelector(`input[name="format"][value="${r.format}"]`);if(f)f.checked=true;
     const x=document.querySelector(`input[name="ex"][value="${r.exemples}"]`);if(x)x.checked=true;
     $("#optSchemas").checked=r.schemas!==false;$("#optPieges").checked=r.pieges!==false;
     $("#optTest").checked=!!r.autotest;$("#optHors").checked=r.hors!==false;

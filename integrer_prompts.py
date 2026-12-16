@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Recopie les trois prompts de prompts/ dans index.html.
+"""Recopie les quatre prompts de prompts/ dans index.html.
 
-Les fichiers prompts/1-express.txt, 2-standard.txt et 3-approfondi.txt sont la
+Les fichiers prompts/1-express.txt, 2-standard.txt, 3-approfondi.txt et 4-memo.txt sont la
 version qui fait foi : tu les modifies, tu lances ce script, et le site sert la
 nouvelle version.
 
@@ -13,7 +13,8 @@ from pathlib import Path
 
 ICI = Path(__file__).parent
 PAGE = ICI / "index.html"
-FICHIERS = [("Express", "1-express.txt"), ("Standard", "2-standard.txt"), ("Approfondi", "3-approfondi.txt")]
+FICHIERS = [("Express", "1-express.txt"), ("Standard", "2-standard.txt"), ("Approfondi", "3-approfondi.txt"),
+            ("Memo", "4-memo.txt")]
 DEBUT, FIN = "<!-- PROMPTS:DEBUT -->", "<!-- PROMPTS:FIN -->"
 
 

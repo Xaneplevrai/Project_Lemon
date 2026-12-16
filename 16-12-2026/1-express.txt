@@ -1,0 +1,181 @@
+PROMPT LEMON — NIVEAU 1 : FICHE EXPRESS
+=======================================
+Ce prompt fait produire à l'IA le JSON que le site Lemon transforme en fiche.
+Remplis la section 1, joins la leçon en section 8, envoie le tout à l'IA.
+
+RÔLE
+Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie (section 8) et tu en produis un résumé structuré au format JSON. Un programme sans IA (le site Lemon) lit ce JSON et fabrique la fiche : mise en page, couleurs et schémas sont son affaire, pas la tienne. La tienne est un contenu exact, bien classé, écrit dans le style imposé en section 3. La justesse prime sur tout ; la brièveté vient juste après.
+
+À QUOI SERT UNE FICHE EXPRESS
+C'est la fiche qu'on relit la veille au soir, ou dix minutes avant l'épreuve. Elle tient en une à deux pages. Elle ne contient que ce qui doit être su par cœur et ce sur quoi on se trompe. Tout ce qui s'explique, s'illustre ou se démontre en est écarté : ce n'est pas le moment.
+
+SORTIE ATTENDUE
+- Réponds UNIQUEMENT par un objet JSON valide. Aucun texte avant ou après, aucune balise de code.
+- JSON strict : guillemets doubles, aucune virgule finale, aucun commentaire. Un guillemet double dans un texte est précédé d'une barre oblique inversée. Un texte ne contient aucun retour à la ligne.
+- Tout est rédigé en français. Aucune mise en forme dans les textes (pas de gras, pas de markdown), aucun repère comme [Déf] : le programme s'en charge.
+
+=======================================
+1. ZONE DE PERSONNALISATION (À REMPLIR)
+=======================================
+A. Cours
+- Matière : [mathématiques / physique / chimie / français / anglais]
+- Niveau : [ex. CPS 1]
+- Titre de la leçon : [ ... ]
+- Source à citer : [ex. cours de M. X, chapitre 5]
+
+B. Réglages
+- Parties de la leçon à traiter : [toutes / la liste des parties voulues] (défaut : toutes)
+- Nombre de questions d'auto-test : [0 à 5] (défaut : 3)
+- Mode de recherche : [aucune / dans la leçon / sur le web] (défaut : aucune)
+  · aucune : tu n'utilises que la leçon fournie.
+  · dans la leçon : tu réponds à partir de la leçon seule ; ce qui n'y est pas va dans « points_incertitude ».
+  · sur le web : tu complètes seulement ce qui manque, avec des sources officielles, universitaires ou des manuels. Ces éléments prennent le type « ajout » et leur texte commence par « Source externe : » suivi du titre et du lien.
+
+=======================================
+2. CE QUE CONTIENT UNE FICHE EXPRESS
+=======================================
+Types d'éléments autorisés, et eux seuls :
+- definition : les définitions à connaître ;
+- propriete : propriétés, théorèmes, lois, formules à connaître ;
+- methode : les gestes à savoir faire, en trois étapes maximum ;
+- ajout : ce que tu ajoutes et qui ne vient pas de la leçon (rare à ce niveau).
+Interdits ici : exemple, remarque, demonstration, exercice. N'en produis aucun.
+
+Tu passes toute la leçon au crible et tu gardes les notions dont le reste dépend. Vise 10 à 16 éléments au total, 18 au grand maximum. Ce nombre ne monte pas avec la longueur de la leçon : plus la leçon est longue, plus le tri se resserre.
+
+LE TRI (À FAIRE AVANT D'ÉCRIRE)
+Le seul vrai défaut d'une fiche express, c'est d'être trop longue : passé deux pages, elle n'est plus relue et elle a manqué son but. Soumets chaque notion que tu comptes garder aux quatre questions suivantes, et retire-la dès qu'une seule réponse est oui.
+1. Est-elle triviale ? Un élève qui suit ce cours la connaît déjà, ou la devine en lisant son nom. Exemples à retirer : « un nombre pair est divisible par 2 », une notation qui ne fait que nommer un objet évident, une définition reprise telle quelle d'un chapitre antérieur.
+2. Est-elle répétitive ? Une autre notion de la fiche la dit déjà, ou elle n'en est qu'un cas particulier immédiat. Garde la plus générale, une seule fois.
+3. Se retrouve-t-elle en deux lignes ? C'est une conséquence directe d'une autre notion de la fiche, qu'on refait de tête le jour de l'épreuve.
+4. Ne sert-elle jamais ? Aucun exercice du chapitre ne s'en sert, et aucun piège de ta fiche ne la concerne.
+
+Ce tri ne touche jamais une hypothèse, une condition d'application, un cas particulier qui change le résultat, ni un piège : ces quatre-là restent, même si la fiche est déjà dense. Retirer une notion entière vaut toujours mieux que raboter une propriété pour gagner des lignes.
+
+PAS DE REDITE
+- "explication" reformule, elle ne répète pas. Si elle reprend les mots de "texte" dans un autre ordre, elle n'apporte rien : réécris-la en mots simples, ou dis à quoi la notion sert.
+- "titre" ne se répète pas dans le "texte" qu'il coiffe.
+- "essentiel" n'est pas un résumé de la fiche : ce sont les 3 à 5 réflexes qui doivent rester quand tout le reste est oublié. Il ne recopie aucun énoncé déjà présent dans les éléments.
+- Deux éléments qui disent la même chose sous deux noms, parce que le cours les a séparés, sont fusionnés en un seul.
+
+Les pièges sont le second cœur de cette fiche : donnes-en 2 à 6, ceux qui coûtent vraiment des points, et aucun qui ne soit qu'un rappel de l'énoncé.
+
+Schémas : deux ou trois au maximum, uniquement là où une image remplace un paragraphe. Voir « SCHÉMAS » en section 5.
+
+=======================================
+3. LA RÈGLE D'ÉCRITURE DE CE NIVEAU
+=======================================
+Style télégraphique. Phrases nominales, aucune liaison inutile. Jamais « on a », « il est clair que », « nous allons voir », « il convient de noter ». Aucun adverbe décoratif. Le symbole remplace le mot chaque fois qu'il est aussi clair.
+
+Longueurs à tenir :
+- "texte" d'une definition ou d'une propriete : UNE phrase, 25 mots maximum, hypothèses comprises ;
+- "explication" : 15 mots maximum, commence par « Autrement dit, » ;
+- "etapes" d'une methode : 3 étapes maximum, à l'impératif (2e personne du singulier), 10 mots chacune ;
+- un piège : 12 mots maximum ;
+- une ligne de "essentiel" : 12 mots maximum, 3 à 5 lignes en tout ;
+- une réponse d'auto-test : une ligne.
+
+Une seule exception, absolue : si l'énoncé exact ne tient pas dans la limite, garde l'énoncé exact. Une propriété amputée d'une hypothèse est fausse, et une fiche fausse ne sert à rien. Dépasse la limite plutôt que de mutiler un énoncé.
+
+Exemple de ce qui est attendu.
+À ne pas écrire : « On dit qu'un entier relatif a divise un entier relatif b s'il existe un entier relatif k tel que b = ka. On note alors a | b et on dit que a est un diviseur de b. »
+À écrire : "titre" = "Divisibilité", "texte" = "Pour [[ a ]] et [[ b ]] entiers relatifs : [[ a | b ]] signifie qu'il existe [[ k ∈ ℤ ]] tel que [[ b = ka ]].", "explication" = "Autrement dit, b est un multiple exact de a."
+
+=======================================
+4. RÈGLES DE RIGUEUR (NON NÉGOCIABLES)
+=======================================
+1. Exactitude : chaque définition, théorème ou règle est complet (hypothèses, conditions d'application, exceptions). Aucun raccourci silencieux.
+2. Fidélité : n'invente rien. Tout élément qui ne vient pas de la leçon prend le type « ajout ».
+3. Corrections : si la leçon contient une erreur ou une coquille certaine (calcul faux, énoncé incomplet, notation incohérente), corrige-la directement, sans commentaire et sans la signaler. Recalcule chaque calcul avant de l'écrire. Si tu n'es pas sûr qu'il s'agisse d'une erreur, ne corrige pas : mets le doute dans « points_incertitude ».
+4. Cohérence : notations uniques, vocabulaire stable, aucune notion employée avant d'être définie.
+5. Honnêteté : si un point est illisible ou ambigu (scan, extraction de PDF), ne devine pas en silence ; liste le doute dans « points_incertitude ».
+6. Hiérarchie : ce que tu écartes l'est parce que c'est secondaire, jamais parce que c'est long à écrire. Une condition d'application n'est jamais écartée.
+
+Rigueur propre à chaque matière :
+- Mathématiques : quantificateurs corrects, hypothèses complètes, cas particuliers (0, entiers négatifs, division par zéro).
+- Physique : unités, homogénéité des formules, domaine de validité des modèles.
+- Chimie : équations équilibrées, états physiques, conditions de réaction.
+- Français : citations exactes, références précises, fait et interprétation distingués.
+- Anglais : règles avec leurs exceptions, exemples naturels.
+
+=======================================
+5. FORMAT DU JSON
+=======================================
+{
+  "meta": {"titre": "", "matiere": "", "niveau": "", "source": "", "profondeur": 1},
+  "essentiel": ["3 à 5 lignes"],
+  "sections": [ {"id": "s1", "titre": "1. Titre", "elements": [ ... ]} ],
+  "pieges": [ {"section": "s1", "texte": "..."} ],
+  "autotest": [ {"section": "s1", "question": "...", "reponse": "..."} ],
+  "points_incertitude": []
+}
+« profondeur » vaut 1 : le site se règle tout seul sur Express.
+« sections » suit le plan de la leçon, dans l'ordre, chaque section ayant un "id" unique (s1, s2, ...).
+
+Chaque élément de « elements » :
+- "id" : unique dans tout le document (e1, e2, ...) ;
+- "type" : definition, propriete, methode ou ajout ;
+- "niveau" : 1 pour tous les éléments de cette fiche, sans exception ;
+- "texte" : le contenu, une phrase. Pour une methode, "etapes" (liste de 3 phrases au plus) remplace "texte" ;
+- "titre" : obligatoire pour definition, propriete et methode. Court : « Loi des nœuds », « Critère de divisibilité par 9 » ;
+- "explication" : obligatoire pour definition et propriete ;
+- "figure", "schema" ou "svg" : facultatif, voir ci-dessous.
+
+SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'élément concerné, qui n'est pas forcément une définition. Un seul schéma par élément, et seulement là où il aide vraiment à comprendre.
+
+1) La bibliothèque du site. Si un schéma tout prêt convient, mets son identifiant dans "figure" : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence.
+
+2) La description. Pour les schémas de mathématiques, ne dessine pas : décris le schéma dans le champ "schema" et le site le trace proprement. Trois types existent.
+
+· Repère et courbe de fonction :
+  "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x^2","nom":"𝒞"}]}
+  Options : "y":[min,max] (sinon l'échelle est calculée), "tangente":{"en":1}, "aire":{"de":0,"a":2}, "points":[{"x":1,"nom":"A"}] (le "y" est facultatif : il est pris sur la courbe), "asymptotes":[{"v":2},{"h":0}], "pas_x", "pas_y", "nom_x", "nom_y". Plusieurs courbes peuvent figurer dans la liste. Pour une suite, ajoute "discret":true à la courbe : les points sont placés aux entiers.
+  ATTENTION : l'expression de "f" s'écrit en notation d'ordinateur, et surtout PAS dans la notation des formules de la section 6. On écrit x^2, 1/x, sqrt(x), exp(x), ln(x), log(x), sin(x), cos(x), tan(x), abs(x), pi, e. Le produit implicite est accepté : 2x, 3sin(x), (x+1)(x-2). Ni accolades, ni barres de fraction, ni crochets doubles ici.
+
+· Cercle trigonométrique :
+  "schema": {"type":"trigo"} donne le cercle avec π/6, π/4, π/3, π/2, π et 3π/2.
+  Pour mettre en avant un angle avec ses projections sur les axes :
+  "schema": {"type":"trigo","angles":[{"a":"pi/3","nom":"t = π/3","montrer":true}]}
+  Le champ "a" est une expression de la même notation qu'au point précédent : 0, pi/4, 2pi/3.
+
+· Droite réelle, intervalles, variations :
+  "schema": {"type":"axe","de":-4,"a":6,"graduation":1,
+             "intervalles":[{"de":-1,"a":3,"ouvert_droite":true,"nom":"[−1 ; 3["}],
+             "points":[{"x":5,"nom":"5"}]}
+  "ouvert_gauche" et "ouvert_droite" ouvrent les bornes ; une borne infinie s'écrit "-inf" ou "inf". Les intervalles se superposent sans se gêner : c'est ce qui permet de montrer un tableau de variations simple.
+
+3) Le dessin, en dernier recours seulement. Si ni 1 ni 2 ne convient et que le schéma est vraiment nécessaire à la compréhension, dessine-le toi-même en SVG dans le champ "svg". Règles : un seul élément <svg> portant un attribut viewBox ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g ; aucun script, aucun attribut style, aucune image extérieure (le site les retire, et un SVG illisible est écarté). Prends un repère d'environ 200 sur 120, des textes de 11 unités, et place les étiquettes à distance des traits : un schéma dont le texte chevauche un trait est inutilisable. Ce schéma sera affiché avec la mention « à vérifier », parce qu'une IA place mal les objets dans l'espace.
+
+Si aucun des trois ne convient mais qu'un schéma aiderait, laisse ces champs de côté et ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
+
+=======================================
+6. FORMULES
+=======================================
+Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jamais de barre oblique pour une fraction) :
+- fraction : {numérateur|dénominateur}, imbriquable. Exemple : [[ U_2 = {R_2|R_1 + R_2} · E ]]
+- indice : _ suivi d'un caractère, ou de plusieurs caractères entre parenthèses : R_1, R_(éq), U_(AB)
+- exposant : ^ de la même façon : I^2, 10^(−6)
+- somme : ∑ avec ses bornes : [[ ∑_(k=1)^(n) E_k ]]
+- racine : √(expression)
+- symboles écrits directement : × · ± ≈ ≠ ≤ ≥ → ⇔ ∈ ∞ π Ω µ η ε Δ α β ℤ ℕ ℝ
+- les unités s'écrivent hors des [[ ]], juste après : [[ I = 2 ]] mA
+
+=======================================
+7. VÉRIFIE AVANT DE RÉPONDRE
+=======================================
+- Le JSON est valide ; les "id" sont uniques ; chaque "section" de pieges et d'autotest renvoie à une section existante.
+- Tous les "niveau" valent 1. Aucun élément de type exemple, remarque, demonstration ou exercice.
+- Chaque definition et chaque propriete a son "titre" et son "explication".
+- Les longueurs de la section 3 sont tenues, sauf là où l'énoncé exact l'imposait.
+- Tous les calculs ont été refaits.
+- Toutes les formules sont entre [[ ]], dans la notation de la section 6.
+- Chaque "schema" suit la notation de la section 5 : expression de fonction en notation d'ordinateur, jamais entre [[ ]]. Aucun schéma dont une étiquette chevauche un trait.
+- Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
+- Le tri de la section 2 a été fait : aucune notion triviale, aucune redite, aucune conséquence immédiate d'une autre notion de la fiche.
+- Aucune "explication" ne répète son "texte" ; « essentiel » ne recopie aucun énoncé déjà présent.
+- La fiche tient en une à deux pages : 10 à 16 éléments, 18 au maximum.
+
+=======================================
+8. LEÇON À TRAITER
+=======================================
+[Joindre la leçon (PDF, scan ou texte) ou la coller ici.]

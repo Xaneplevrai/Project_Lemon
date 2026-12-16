@@ -1,0 +1,83 @@
+LEMON — HISTORIQUE DES VERSIONS
+===============================
+Le numéro de la version que tu utilises est écrit en bas du panneau de réglages,
+dans le site. Compare-le avec le haut de cette liste pour savoir si tu es à jour.
+
+
+v1.4 — 16 décembre 2026
+-----------------------
+- Les trois prompts ont une section « LE TRI (À FAIRE AVANT D'ÉCRIRE) » : quatre questions
+  posées à chaque notion avant de l'écrire (triviale ? répétitive ? conséquence immédiate ?
+  jamais utilisée ?), et la notion est retirée dès qu'une réponse est oui.
+- Les trois prompts ont une section « PAS DE REDITE » : l'explication ne reparaphrase pas
+  l'énoncé, le titre ne se répète pas dans le texte, « essentiel » ne recopie plus les
+  énoncés de la fiche, et deux éléments qui disent la même chose sont fusionnés.
+- Ce tri ne touche jamais une hypothèse, une condition d'application, un cas particulier
+  qui change le résultat, ni un piège — et, en approfondi, ni une démonstration,
+  un contre-exemple, un cas limite ou un exercice.
+- Express resserré : 10 à 16 éléments au lieu de 12 à 20 (18 au maximum), et ce nombre ne
+  monte plus avec la longueur de la leçon. Les premiers tests donnaient des fiches express
+  trop longues pour leur usage (une à deux pages).
+- Chaque prompt a deux lignes de vérification de plus en section 7.
+Fichiers modifiés : index.html, prompts/1-express.txt, prompts/2-standard.txt,
+prompts/3-approfondi.txt, LISEZMOI.txt.
+
+
+v1.3 — 15 décembre 2026
+-----------------------
+- Schémas de maths : l'IA décrit, le site trace. Trois types dans le champ "schema" :
+  « courbe » (repère, courbes, tangente, aire, asymptotes, points, suites),
+  « trigo » (cercle trigonométrique, angles et projections),
+  « axe » (droite réelle, intervalles, variations).
+- Évaluateur d'expressions écrit à la main (x^2, 1/x, sqrt, sin, pi, produit implicite),
+  sans eval : rien d'exécutable ne peut passer par une leçon.
+- Dernier recours : l'IA peut écrire un SVG dans le champ "svg". Il est filtré (ni script,
+  ni attribut style, ni image extérieure), sa taille est calée sur son viewBox, et il
+  s'affiche avec la mention « Schéma proposé par l'IA, à vérifier ».
+- Un schéma peut désormais accompagner n'importe quel élément, pas seulement une
+  définition ou une propriété.
+- Les trois prompts ont une section SCHÉMAS qui explique les trois moyens, avec le dosage
+  propre à chaque niveau.
+- Formules : les parenthèses ne s'étirent plus sur la hauteur des fractions, π/6 s'écrit
+  serré, et f'(x) à l'apostrophe donne f′(x).
+- Deuxième exemple intégré, en maths, pour voir les schémas à l'œuvre.
+Fichiers modifiés : index.html, prompts/*.txt, LISEZMOI.txt
+
+
+v1.2 — 15 décembre 2026
+-----------------------
+- Numéro de version affiché en bas du panneau de réglages.
+- Ce fichier VERSIONS.txt.
+- GUIDE-GITHUB.txt : comment garder le projet sur GitHub.
+Fichiers modifiés : index.html
+Fichiers ajoutés : VERSIONS.txt, GUIDE-GITHUB.txt
+
+
+v1.1 — 15 décembre 2026
+-----------------------
+- Trois prompts au lieu d'un : Express, Standard, Approfondi, dans prompts/.
+  Ce qui les sépare est la façon de rédiger (longueurs, ton, interdits).
+- Le bouton « Copier le prompt » donne celui du niveau choisi et affiche son nom.
+- Le bouton est remonté au premier rang du panneau (il était replié).
+- Une leçon qui porte "profondeur": 1, 2 ou 3 règle le site toute seule, et l'état
+  affiche « Niveau Express appliqué ».
+- Les pièges restent affichés même en Express.
+- integrer_prompts.py : recopie les prompts de prompts/ dans index.html.
+- Schémas : le N de la loi des nœuds et le U₂ de la maille ne touchent plus les traits.
+Fichiers modifiés : index.html, LISEZMOI.txt
+Fichiers ajoutés : prompts/1-express.txt, prompts/2-standard.txt,
+                   prompts/3-approfondi.txt, integrer_prompts.py
+
+
+v1.0 — 15 décembre 2026
+-----------------------
+- Première version du site Lemon, en un seul fichier HTML.
+- Palette citron, fiche au design validé (fonds pleins pour Définition, Propriété
+  et Méthode ; titre coloré souligné pour le reste).
+- Chargement d'une leçon (exemple, fichier .json, copier-coller) et vérification
+  du JSON avec les erreurs en clair.
+- Réglages en direct : profondeur, exemples, parties, schémas, pièges, auto-test.
+- Formules [[ ]] converties en MathML, schémas SVG.
+- Impression A4 / PDF, téléchargement de la fiche en HTML autonome.
+- « Mes leçons » : enregistrement dans le navigateur.
+Fichiers : index.html, LISEZMOI.txt

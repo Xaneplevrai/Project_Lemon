@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemon v2.0 · propositions</title>
+<style>
+:root{--citron:#f5c400;--citron-fonce:#d9a900;--citron-pale:#fff6c8;--citron-voile:#fffbe6;
+  --fond:#fffdf4;--carte:#fff;--encre:#231f16;--encre-douce:#6f6757;--trait:#ebe3c8;
+  --fd:#eef2f8;--fp:#f3eff8;--fm:#eef4ee;--d:#3d5a8a;--p:#6b4f8f;--m:#4f7a5a;--exe:#a0701f;
+  --pie:#b0583a;--es:#26334d;--mu:#6b7280;--co:#b8652f;--cv:#4f7a5a;--cb:#2563eb;--rem:#6f6a62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:15px/1.6 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+header.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+header.top b{font-size:24px;letter-spacing:-.02em}
+header.top b em{font-style:normal;color:var(--citron-fonce)}
+.intro{color:var(--encre-douce);max-width:760px;margin:0 0 30px}
+h2.part{display:flex;align-items:center;gap:12px;font-size:21px;letter-spacing:-.01em;margin:44px 0 6px}
+h2.part span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--citron);color:#2a2100;font-size:15px}
+p.chap{color:var(--encre-douce);margin:0 0 18px;max-width:780px}
+.grille{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+@media (max-width:520px){.g2,.g3{grid-template-columns:1fr}}
+.choix{background:var(--carte);border:1px solid var(--trait);border-radius:16px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(80,66,0,.05),0 10px 26px -16px rgba(80,66,0,.3)}
+.choix>.tete{padding:13px 16px 11px;border-bottom:1px solid var(--trait);background:var(--citron-voile)}
+.choix>.tete b{font-size:16px}
+.choix>.tete small{display:block;color:var(--encre-douce);font-size:12.5px;line-height:1.45}
+.choix>.corps{padding:18px}
+.lettre{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--encre);
+  color:#fff;font-size:12px;font-weight:700;margin-right:6px;vertical-align:1px}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",serif}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+
+/* ===== A · Zeste ===== */
+.zeste{font-size:13.5px;line-height:1.65}
+.zeste h3{font:700 19px/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 2px}
+.zeste .meta{color:var(--mu);font-size:12px;margin-bottom:14px}
+.zeste .ess{background:var(--citron-voile);border:1px solid #f3e3a1;border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.zeste .ess b{font:700 10.5px/1 ui-sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a6d00}
+.zeste .ess ul{margin:6px 0 0;padding-left:17px}
+.zeste .sec{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin:4px 0 10px}
+.zeste .sec i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;
+  background:var(--es);color:#fff;font-size:12px}
+.zeste .k{border-radius:14px;padding:12px 15px;margin-bottom:10px}
+.zeste .pill{display:inline-block;font:700 10px/1 ui-sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 8px;border-radius:99px;margin-bottom:6px}
+.zeste .kd{background:var(--fd)}.zeste .kd .pill{background:#dbe4f2;color:var(--d)}
+.zeste .kp{background:var(--fp)}.zeste .kp .pill{background:#e6ddf0;color:var(--p)}
+.zeste .kx{border:1px dashed #e1cfa4;padding:10px 14px}.zeste .kx .pill{background:#f6ecd5;color:var(--exe)}
+.zeste .kq{border-left:3px solid var(--pie);border-radius:0 12px 12px 0;background:#fbf1ec}
+.zeste .kq .pill{background:#f4ddd2;color:var(--pie)}
+.zeste .aut{color:var(--mu);font-size:12.5px;margin-top:4px}
+
+/* ===== B · Carnet ===== */
+.carnet{font-size:13.5px;line-height:1.6}
+.carnet h3{font-weight:600;font-size:21px;margin:0}
+.carnet .meta{color:var(--mu);font-size:12px;margin:2px 0 12px;padding-bottom:10px;border-bottom:2px solid var(--es)}
+.carnet .ligne{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #ece9e1}
+.carnet .marge{font:700 10px/1.3 ui-sans-serif;letter-spacing:.07em;text-transform:uppercase;padding-top:3px}
+.carnet .marge small{display:block;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mu);font-size:11px;margin-top:2px}
+.carnet .surl{background:linear-gradient(transparent 58%,#fff0a3 58%)}
+.carnet .sect{font-weight:600;font-size:15px;margin:14px 0 2px;color:var(--es)}
+.carnet .ess{font-size:12.5px;color:var(--encre-douce);font-style:italic;margin-bottom:6px}
+
+/* ===== C · Cartes ===== */
+.cartes{font-size:12.8px;line-height:1.55}
+.cartes .bandeau{background:var(--es);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.cartes .bandeau h3{font-size:17px;margin:0}
+.cartes .bandeau small{opacity:.75}
+.cartes .bandeau ul{margin:8px 0 0;padding-left:16px;font-size:12px;opacity:.95}
+.cartes .mur{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cartes .c{border:1px solid #e6e3da;border-radius:10px;overflow:hidden;background:#fff}
+.cartes .c>b{display:flex;align-items:center;gap:6px;font:700 10px/1 ui-sans-serif;letter-spacing:.07em;
+  text-transform:uppercase;padding:7px 10px;color:#fff}
+.cartes .c>div{padding:8px 10px}
+.cartes .large{grid-column:1/-1}
+
+/* ===== Rubriques ===== */
+.rub{font-size:13.5px}
+.rub .pill{display:inline-block;font:700 10px/1 ui-sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 8px;border-radius:99px;margin-bottom:8px;background:#e6e9ef;color:var(--es)}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;border:1px solid #e3e0d6;border-radius:10px;overflow:hidden}
+table.t th{background:#f4f2ea;text-align:left;font-weight:600;padding:6px 10px;font-size:12px}
+table.t td{padding:6px 10px;border-top:1px solid #ece9e1}
+table.t td:first-child{font-weight:600;color:var(--es)}
+.tv{width:100%;font-size:13px;border-collapse:collapse}
+.tv td,.tv th{border:1px solid #d9d6cc;padding:4px 6px;text-align:center}
+.tv th{background:#f4f2ea;font-weight:600;width:54px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #e3e0d6;border-radius:10px;overflow:hidden;font-size:13px}
+.duo>div{padding:9px 11px}.duo>div+div{border-left:1px solid #e3e0d6}
+.duo b{display:block;margin-bottom:3px}
+.cle{border:2px solid var(--p);border-radius:12px;text-align:center;padding:8px 10px 6px;background:#fff}
+.cle small{display:block;font:700 10px/1 ui-sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:4px}
+.cle .f{font-size:19px}
+.cle .n{display:block;color:var(--mu);font-size:11.5px;margin-top:2px}
+.corr{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.corr>div{border-radius:10px;padding:8px 10px}
+.corr .faux{background:#fbeeea;color:#7d3522}.corr .juste{background:#eaf3ec;color:#2f5a3a}
+.corr b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.plan{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.plan span{border:1px solid #e3e0d6;border-radius:99px;padding:4px 10px;background:#fff}
+.plan span i{font-style:normal;font-weight:700;color:var(--citron-fonce);margin-right:4px}
+.vf{font-size:13px}.vf div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #e3e0d6}
+.vf em{font-style:normal;font-weight:700;font-size:11px;padding:2px 7px;border-radius:6px}
+.mn{background:#fff8d6;border-radius:12px;padding:9px 12px;font-size:13px}
+
+/* ===== Interface ===== */
+.ui{border:1px solid var(--trait);border-radius:12px;overflow:hidden;background:var(--fond);font-size:11.5px}
+.ui .barre{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--trait)}
+.ui .barre b{font-size:14px}.ui .barre b em{font-style:normal;color:var(--citron-fonce)}
+.ui .esp{margin-left:auto}
+.ui .bt{border:1px solid var(--trait);border-radius:8px;padding:4px 8px;background:#fff;font-weight:600;white-space:nowrap}
+.ui .bt.j{background:var(--citron);border-color:var(--citron-fonce)}
+.ui .bt.g{border-color:transparent;background:transparent;color:var(--encre-douce)}
+.ui .papier{background:#fff;border-radius:10px;box-shadow:0 6px 20px -12px rgba(80,66,0,.35);padding:12px 14px}
+.ui .papier i{display:block;height:6px;border-radius:3px;background:#ece9e1;margin:6px 0}
+.ui .papier i.t{height:10px;width:55%;background:#d7d3c6}
+.ui .papier i.d{background:var(--fd);height:26px}
+.ui .papier i.p{background:var(--fp);height:22px}
+.ui .papier i.c{width:70%}
+/* guidée */
+.ui .guide{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:12px}
+.ui .etape{background:#fff;border:1px solid var(--trait);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.ui .etape.on{border-color:var(--citron-fonce);box-shadow:0 0 0 3px #fff2b3}
+.ui .etape b{display:flex;align-items:center;gap:6px;font-size:12px}
+.ui .etape b i{font-style:normal;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;
+  background:var(--citron);font-size:10px}
+.ui .etape.ok b i{background:#cfe6d4}
+.ui .seg{display:flex;border:1px solid var(--trait);border-radius:8px;overflow:hidden;margin-top:6px}
+.ui .seg span{flex:1;text-align:center;padding:3px 0}.ui .seg span.on{background:var(--citron-pale);font-weight:700}
+.ui .plus{color:var(--encre-douce);margin-top:6px}
+/* atelier */
+.ui .outils{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--trait);background:#fffcef}
+.ui .puce{border:1px solid var(--trait);background:#fff;border-radius:99px;padding:3px 9px}
+.ui .puce b{color:var(--encre-douce);font-weight:500;margin-right:3px}
+.ui .atelier{display:grid;grid-template-columns:1fr 150px;gap:12px;padding:12px}
+.ui .sommaire{background:#fff;border:1px solid var(--trait);border-radius:10px;padding:8px 10px}
+.ui .sommaire div{padding:3px 0;color:var(--encre-douce)}.ui .sommaire div.on{color:var(--encre);font-weight:700}
+.ui .vide{border:2px dashed #ecd88a;border-radius:10px;padding:10px;text-align:center;color:var(--encre-douce);margin-bottom:8px;background:#fffdf0}
+
+/* ===== Prompts, circuits ===== */
+.blocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;font-size:12.5px}
+.blocs div{border-radius:9px;padding:7px 10px;background:#f4f2ea}
+.blocs div.var{background:var(--citron-pale);border:1px solid #f0d96b}
+.blocs b{display:block;font-size:11px;color:var(--encre-douce);font-weight:600}
+table.niv{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+table.niv th,table.niv td{border-bottom:1px solid #ece9e1;padding:6px 8px;text-align:left;vertical-align:top}
+table.niv th{font-size:11.5px;color:var(--encre-douce);font-weight:600}
+pre{background:#22201a;color:#f4efd9;border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.45;overflow:auto;margin:8px 0}
+.paper{--mu:#6b7280}
+.paper svg.f{width:min(300px,100%);height:auto;fill:none;stroke:currentColor;stroke-width:1.4}
+.paper svg text{fill:currentColor;stroke:none;font:11px ui-sans-serif,system-ui,sans-serif}
+.paper svg .co{stroke:var(--co)}.paper svg .cv{stroke:var(--cv)}.paper svg .cb{stroke:var(--cb)}
+.paper svg .ax{stroke:#8a8f98;stroke-width:1.1}.paper svg .pt{fill:currentColor;stroke:none}
+.paper svg .tir{stroke-dasharray:3 3}.paper svg .lb{font-size:10px;fill:var(--mu)}
+ul.amel{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ul.amel li{background:#fff;border:1px solid var(--trait);border-radius:12px;padding:10px 13px}
+ul.amel li b{display:block}
+ul.amel li span{color:var(--encre-douce);font-size:13.5px}
+.paper .sch .avert{display:block;font-size:11.5px;color:#9a4a2c;background:#fbeee8;border-radius:8px;padding:5px 8px;margin-top:6px;text-align:left}
+.note{font-size:12.5px;color:var(--encre-douce);margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="36" rx="22" ry="17" fill="#f5c400" transform="rotate(-25 32 36)"/><path d="M40 12c6-6 14-5 16-3-4 4-10 6-16 3z" fill="#4f7a3f"/></svg><b>Lem<em>o</em>n v2.0</b></header>
+<p class="intro">Les propositions avant de reconstruire. Chaque partie se termine par un choix à faire ; je te pose les questions juste après. Tous les exemples portent sur le même contenu, pour comparer la forme et rien d’autre.</p>
+
+<!-- ============ A ============ -->
+<h2 class="part"><span>A</span>Le design des fiches</h2>
+<p class="chap">Trois directions. La première prolonge l’actuelle en lui donnant de l’air ; les deux autres changent davantage la lecture. Les couleurs de sens (bleu définition, violet propriété, vert méthode, ocre exemple, rouille piège) restent dans les trois.</p>
+<div class="grille g3">
+
+<div class="choix"><div class="tete"><b><span class="lettre">1</span>Zeste</b><small>L’actuelle, aérée. Cartes arrondies, étiquettes en pastille, l’essentiel en encadré citron, sections numérotées. Même ambiance, moitié moins dense.</small></div>
+<div class="corps zeste">
+<h3>Lois de Newton</h3><div class="meta">Physique · CPS 1 · Standard</div>
+<div class="ess"><b>L’essentiel</b><ul><li>Choisir le système avant tout calcul.</li><li>La somme des forces donne l’accélération.</li></ul></div>
+<div class="sec"><i>2</i>Deuxième loi</div>
+<div class="k kp"><span class="pill">Propriété</span><div>Dans un référentiel galiléen : <math><mo>∑</mo><mover accent="true"><msub><mi>F</mi><mtext>ext</mtext></msub><mo>→</mo></mover><mo>=</mo><mi>m</mi><mover accent="true"><mi>a</mi><mo>→</mo></mover></math></div><div class="aut">Autrement dit, les forces fixent l’accélération, pas la vitesse.</div></div>
+<div class="k kx"><span class="pill">Exemple</span><div>Bloc de 2 kg poussé par 6 N sans frottement : <math><mi>a</mi><mo>=</mo><mn>3</mn></math> m·s⁻².</div></div>
+<div class="k kq"><span class="pill">Piège</span><div>Les forces de la 3ᵉ loi n’agissent pas sur le même corps.</div></div>
+</div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">2</span>Carnet</b><small>Mise en page de cahier : l’étiquette dans la marge, le texte à droite, des filets fins, pas de fonds colorés. Très léger, s’imprime bien en noir et blanc.</small></div>
+<div class="corps carnet">
+<h3 class="serif">Lois de Newton</h3><div class="meta">Physique · CPS 1 · Standard</div>
+<div class="ess">À retenir : choisir le système avant tout calcul · la somme des forces donne l’accélération.</div>
+<div class="sect serif">2. Deuxième loi</div>
+<div class="ligne"><div class="marge" style="color:var(--p)">Propriété<small>à savoir</small></div><div>Dans un référentiel galiléen : <span class="surl"><math><mo>∑</mo><mover accent="true"><msub><mi>F</mi><mtext>ext</mtext></msub><mo>→</mo></mover><mo>=</mo><mi>m</mi><mover accent="true"><mi>a</mi><mo>→</mo></mover></math></span><br><span style="color:var(--mu)">Les forces fixent l’accélération, pas la vitesse.</span></div></div>
+<div class="ligne"><div class="marge" style="color:var(--exe)">Exemple</div><div>Bloc de 2 kg poussé par 6 N sans frottement : <math><mi>a</mi><mo>=</mo><mn>3</mn></math> m·s⁻².</div></div>
+<div class="ligne"><div class="marge" style="color:var(--pie)">Piège</div><div>Les forces de la 3ᵉ loi n’agissent pas sur le même corps.</div></div>
+</div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">3</span>Cartes</b><small>Un mur de petites cartes à bandeau coloré, sur deux colonnes, sous un bandeau de résumé foncé. Le plus moderne, et celui qui tient le plus sur une page.</small></div>
+<div class="corps cartes">
+<div class="bandeau"><h3>Lois de Newton</h3><small>Physique · CPS 1 · Standard</small><ul><li>Choisir le système avant tout calcul.</li><li>La somme des forces donne l’accélération.</li></ul></div>
+<div class="mur">
+<div class="c large"><b style="background:var(--p)">◆ Propriété · 2ᵉ loi</b><div>Référentiel galiléen : <math><mo>∑</mo><mover accent="true"><msub><mi>F</mi><mtext>ext</mtext></msub><mo>→</mo></mover><mo>=</mo><mi>m</mi><mover accent="true"><mi>a</mi><mo>→</mo></mover></math><br><span style="color:var(--mu)">Les forces fixent l’accélération.</span></div></div>
+<div class="c"><b style="background:var(--exe)">● Exemple</b><div>2 kg, 6 N : <math><mi>a</mi><mo>=</mo><mn>3</mn></math> m·s⁻².</div></div>
+<div class="c"><b style="background:var(--pie)">▲ Piège</b><div>3ᵉ loi : deux corps différents.</div></div>
+</div></div></div>
+</div>
+
+<!-- ============ B ============ -->
+<h2 class="part"><span>B</span>De nouvelles rubriques</h2>
+<p class="chap">Ce que les fiches ne savent pas faire aujourd’hui. Chacune serait un nouveau type d’élément dans le JSON, que l’IA emploie quand le contenu s’y prête — et le prompt dirait quand. Montrées ici dans le style Zeste.</p>
+<div class="grille g3">
+
+<div class="choix"><div class="tete"><b><span class="lettre">a</span>Tableau</b><small>Récapitulatif, comparatif, propriétés par cas. Le plus demandé : « série ou parallèle ? » tient mieux en tableau qu’en trois paragraphes.</small></div>
+<div class="corps rub"><span class="pill">Tableau</span>
+<table class="t"><tr><th></th><th>Série</th><th>Parallèle</th></tr>
+<tr><td>Courant</td><td>le même</td><td>se partage</td></tr>
+<tr><td>Tension</td><td>s’ajoute</td><td>la même</td></tr>
+<tr><td>Résistance</td><td><math><msub><mi>R</mi><mtext>éq</mtext></msub><mo>=</mo><mo>∑</mo><msub><mi>R</mi><mi>k</mi></msub></math></td><td><math><mfrac><mn>1</mn><msub><mi>R</mi><mtext>éq</mtext></msub></mfrac><mo>=</mo><mo>∑</mo><mfrac><mn>1</mn><msub><mi>R</mi><mi>k</mi></msub></mfrac></math></td></tr></table>
+</div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">b</span>Tableau de variations</b><small>Pour les maths : signe de la dérivée et flèches, construit par le site à partir de quelques valeurs. Ce que tout cours d’analyse contient et que la v1 ne trace pas.</small></div>
+<div class="corps rub"><span class="pill">Variations</span>
+<table class="tv"><tr><th>x</th><td>−∞</td><td></td><td>0</td><td></td><td>+∞</td></tr>
+<tr><th>f′(x)</th><td></td><td>−</td><td>0</td><td>+</td><td></td></tr>
+<tr><th>f(x)</th><td>+∞</td><td style="font-size:17px">↘</td><td>1</td><td style="font-size:17px">↗</td><td>+∞</td></tr></table>
+<div class="note">f(x) = eˣ − x</div></div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">c</span>À ne pas confondre</b><small>Deux notions voisines en vis-à-vis. Remplace les pièges du type « ne pas confondre A et B » par une vraie comparaison.</small></div>
+<div class="corps rub"><span class="pill">À ne pas confondre</span>
+<div class="duo"><div><b style="color:var(--d)">Masse</b>en kg · propre au corps · la même sur la Lune</div><div><b style="color:var(--d)">Poids</b>en N · force · <math><mi>P</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>, varie avec g</div></div></div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">d</span>Formule clé</b><small>La formule centrale du chapitre, encadrée au milieu de la fiche, comme dans le mémo. Une à trois par fiche, pas plus.</small></div>
+<div class="corps rub"><div class="cle"><small>Formule clé · loi d’Ohm</small><div class="f"><math><mi>U</mi><mo>=</mo><mi>R</mi><mi>I</mi></math></div><span class="n">convention récepteur</span></div></div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">e</span>Erreur corrigée</b><small>Une erreur de copie typique à gauche, la version juste à droite. Plus parlant qu’un piège en une phrase.</small></div>
+<div class="corps rub"><span class="pill">Erreur fréquente</span>
+<div class="corr"><div class="faux"><b>Copie</b><math><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></math></div><div class="juste"><b>Juste</b><math><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></math></div></div></div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">f</span>Plan du chapitre</b><small>Les sections en pastilles en haut de la fiche, pour voir d’un coup d’œil ce qu’elle couvre. Construit par le site, rien à demander à l’IA.</small></div>
+<div class="corps rub"><div class="plan"><span><i>1</i>Cinématique</span><span><i>2</i>Lois de Newton</span><span><i>3</i>Forces usuelles</span><span><i>4</i>Énergie</span></div></div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">g</span>Vrai ou faux</b><small>Un auto-test éclair : des affirmations, la réponse cachée jusqu’au survol à l’écran, visible à l’impression.</small></div>
+<div class="corps rub"><span class="pill">Vrai ou faux</span><div class="vf">
+<div>Un virage à vitesse constante est accéléré.<em style="background:#e4f1e7;color:#2f5a3a">Vrai</em></div>
+<div>Le poids se mesure en kilogrammes.<em style="background:#f6e3dc;color:#7d3522">Faux</em></div></div></div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">h</span>Vocabulaire</b><small>Pour l’anglais et le français : mot, traduction ou définition, exemple en contexte. Un tableau à trois colonnes dédié.</small></div>
+<div class="corps rub"><span class="pill">Vocabulaire</span>
+<table class="t"><tr><th>Mot</th><th>Sens</th><th>En contexte</th></tr>
+<tr><td>to tackle</td><td>s’attaquer à</td><td><i>to tackle climate change</i></td></tr>
+<tr><td>a breakthrough</td><td>une percée</td><td><i>a medical breakthrough</i></td></tr></table></div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">i</span>Moyen mnémotechnique</b><small>Une astuce pour retenir, quand le cours en donne une ou qu’une existe classiquement. Rare, toujours courte.</small></div>
+<div class="corps rub"><div class="mn"><b>Pour retenir</b> · SOH CAH TOA : sinus = opposé / hypoténuse, cosinus = adjacent / hypoténuse, tangente = opposé / adjacent.</div></div></div>
+</div>
+
+<!-- ============ C ============ -->
+<h2 class="part"><span>C</span>La page Lemon</h2>
+<p class="chap">Aujourd’hui le panneau de gauche empile cinq groupes de réglages et six boutons d’exemples : tout est visible tout le temps. Deux façons de l’alléger, en gardant le citron, le crème et les mêmes boutons.</p>
+<div class="grille g2">
+
+<div class="choix"><div class="tete"><b><span class="lettre">1</span>Parcours guidé</b><small>Le panneau devient trois étapes : copier le prompt, coller la réponse, ajuster. L’étape en cours est mise en avant, les autres se replient. Les réglages fins passent dans « Plus d’options ». Les exemples vont dans un menu.</small></div>
+<div class="corps"><div class="ui">
+<div class="barre"><b>Lem<em>o</em>n</b><span class="esp"></span><span class="bt g">Exemples ▾</span><span class="bt g">Mes leçons</span><span class="bt">Télécharger</span><span class="bt j">Imprimer</span></div>
+<div class="guide"><div>
+<div class="etape ok"><b><i>✓</i>Choisir et copier</b><div class="seg"><span class="on">Fiche</span><span>Mémo</span></div><div class="seg"><span>Express</span><span class="on">Standard</span><span>Approf.</span></div></div>
+<div class="etape ok"><b><i>✓</i>Coller la réponse</b><div class="plus">Dynamique du point · conforme</div></div>
+<div class="etape on"><b><i>3</i>Ajuster</b><div class="seg"><span>Aucun</span><span class="on">1 ex.</span><span>Tous</span></div><div class="plus">4 parties sur 4 · Plus d’options ▸</div></div>
+</div><div class="papier"><i class="t"></i><i class="c"></i><i class="d"></i><i></i><i class="p"></i><i class="c"></i><i class="d"></i><i></i></div></div>
+</div></div></div>
+
+<div class="choix"><div class="tete"><b><span class="lettre">2</span>Atelier</b><small>La fiche prend toute la largeur. Les réglages deviennent une barre de puces au-dessus d’elle (chaque puce ouvre un petit menu), avec un sommaire cliquable à droite. Coller la réponse se fait par une grande zone de dépôt.</small></div>
+<div class="corps"><div class="ui">
+<div class="barre"><b>Lem<em>o</em>n</b><span class="esp"></span><span class="bt j">Copier le prompt</span><span class="bt g">Exemples ▾</span><span class="bt">Télécharger</span><span class="bt">Imprimer</span></div>
+<div class="outils"><span class="puce"><b>Type</b>Fiche</span><span class="puce"><b>Niveau</b>Standard</span><span class="puce"><b>Exemples</b>un par notion</span><span class="puce"><b>Parties</b>4 / 4</span><span class="puce"><b>Afficher</b>schémas, pièges</span></div>
+<div class="atelier"><div><div class="vide">Dépose ou colle ici la réponse de l’IA</div><div class="papier"><i class="t"></i><i class="c"></i><i class="d"></i><i></i><i class="p"></i></div></div>
+<div class="sommaire"><div class="on">1. Cinématique</div><div>2. Newton</div><div>3. Mise en œuvre</div><div>Pièges</div></div></div>
+</div></div></div>
+</div>
+
+<!-- ============ D ============ -->
+<h2 class="part"><span>D</span>Des prompts uniformisés</h2>
+<p class="chap">Aujourd’hui les trois prompts se ressemblent mais divergent par endroits : sections pas tout à fait dans le même ordre, règles de rigueur reformulées, blocs ajoutés à des moments différents. La v2 leur donnerait un tronc commun identique au mot près, et une seule partie qui change : la fiche d’identité du niveau.</p>
+<div class="choix"><div class="corps">
+<div class="blocs">
+<div><b>1</b>Rôle et sortie</div><div><b>2</b>Personnalisation</div><div class="var"><b>3 · propre au niveau</b>Fiche d’identité du niveau</div><div><b>4</b>Le tri</div><div><b>5</b>Rigueur</div><div><b>6</b>Rubriques et schémas</div><div><b>7</b>Format JSON</div><div><b>8</b>Formules</div><div><b>9</b>Vérification</div><div><b>10</b>Leçon</div>
+</div>
+<table class="niv"><tr><th>Dans la fiche d’identité</th><th>Express</th><th>Standard</th><th>Approfondi</th></tr>
+<tr><td>Longueur</td><td>1–2 pages</td><td>3–5 pages</td><td>6–10 pages</td></tr>
+<tr><td>Rubriques permises</td><td>déf., prop., méthode, tableau, formule clé</td><td>+ remarque, exemple, à ne pas confondre</td><td>toutes</td></tr>
+<tr><td>Style et longueurs</td><td>télégraphique, ≤ 25 mots</td><td>phrases courtes, ≤ 30 mots/idée</td><td>prose liée, 2–4 phrases</td></tr>
+<tr><td>Schémas</td><td>2 ou 3</td><td>un par notion</td><td>autant qu’utile</td></tr>
+<tr><td>Pièges · auto-test</td><td>2–6 · non</td><td>3–8 · oui</td><td>5–12 · avec raisonnement</td></tr></table>
+<p class="note">Deux manières de le livrer : <b>trois fichiers</b> construits à partir d’un modèle commun (rien ne change pour toi), ou <b>un seul prompt</b> où le site remplit la fiche d’identité selon le niveau choisi au moment de copier. Les deux donnent exactement le même texte à l’IA ; la seconde garantit qu’ils ne divergeront plus jamais.</p>
+</div></div>
+
+<!-- ============ E ============ -->
+<h2 class="part"><span>E</span>Les schémas, surtout les circuits</h2>
+<p class="chap">Le défaut principal des circuits v1 : c’est encore l’IA qui place chaque composant sur la grille, case par case. Elle s’y trompe (nœuds en l’air, croisements), et la description est longue. La v2 lui ferait décrire le circuit <i>électriquement</i>, et le site le placerait.</p>
+<div class="grille g2">
+<div class="choix"><div class="tete"><b>Aujourd’hui : 6 composants posés à la main</b><small>Coordonnées de grille pour chaque morceau de fil.</small></div><div class="corps">
+<pre>"composants":[
+ {"de":[0,0],"a":[0,2],"c":"source_tension","nom":"E"},
+ {"de":[0,0],"a":[2,0],"c":"resistance","nom":"R_1"},
+ {"de":[2,0],"a":[2,2],"c":"resistance","nom":"R_2"},
+ {"de":[2,0],"a":[4,0],"c":"fil"},
+ {"de":[4,0],"a":[4,2],"c":"resistance","nom":"R_3"},
+ {"de":[0,2],"a":[4,2],"c":"fil"}]</pre></div></div>
+<div class="choix"><div class="tete"><b>En v2 : la structure, et le site place tout</b><small>Série et parallèle s’emboîtent ; fils, nœuds et coins sont calculés.</small></div><div class="corps">
+<pre>"source": {"c":"source_tension","nom":"E"},
+"circuit": {"serie":[
+   {"c":"resistance","nom":"R_1","valeur":"100 Ω"},
+   {"parallele":[{"c":"resistance","nom":"R_2"},
+                 {"c":"resistance","nom":"R_3"}]}]},
+"mesures": [{"voltmetre":"R_3"}]</pre>
+<div class="paper" style="text-align:center"><div class="sch"><svg class="f w" style="width:min(310px,100%)" viewBox="0 0 262 170" role="img" aria-label="Circuit électrique"><path d="M39 39 L39.0 74.0"/><path d="M39.0 96.0 L39 131"/><g transform="translate(39.0 85.0) rotate(90.0)"><circle r="11"/><path d="M0 -11V11"/></g><text class="lb" x="22.0" y="88.6" text-anchor="end">E</text><path d="M39 39 L73.0 39.0"/><path d="M97.0 39.0 L131 39"/><g transform="translate(85.0 39.0) rotate(0.0)"><rect x="-12" y="-5.5" width="24" height="11"/></g><text class="lb" x="85.0" y="20.0" text-anchor="middle">R<tspan font-size="78%" dy="2.4">1</tspan><tspan dy="-2.4"></tspan></text><path d="M131 39 L131.0 73.0"/><path d="M131.0 97.0 L131 131"/><g transform="translate(131.0 85.0) rotate(90.0)"><rect x="-12" y="-5.5" width="24" height="11"/></g><text class="lb" x="114.0" y="88.6" text-anchor="end">R<tspan font-size="78%" dy="2.4">2</tspan><tspan dy="-2.4"></tspan></text><path d="M131 39 L177.0 39.0"/><path d="M177.0 39.0 L223 39"/><path d="M223 39 L223.0 73.0"/><path d="M223.0 97.0 L223 131"/><g transform="translate(223.0 85.0) rotate(90.0)"><rect x="-12" y="-5.5" width="24" height="11"/></g><text class="lb" x="240.0" y="88.6" text-anchor="start">R<tspan font-size="78%" dy="2.4">3</tspan><tspan dy="-2.4"></tspan></text><path d="M39 131 L131.0 131.0"/><path d="M131.0 131.0 L223 131"/><circle cx="131" cy="39" r="3" style="fill:currentColor;stroke:none"/><text class="lb" x="122" y="31" text-anchor="end">A</text><circle cx="131" cy="131" r="3" style="fill:currentColor;stroke:none"/><text class="lb" x="122" y="145" text-anchor="end">B</text><path class="co" d="M66.6 39.0 L81.6 39.0" stroke-width="1.7"/><polygon style="fill:var(--co);stroke:none" points="86.6 39.0 79.1 42.4 79.1 35.6"/><text class="lb" x="86.6" y="53.4" text-anchor="middle" style="fill:var(--co)">I</text></svg><span class="avert">Nœud en l’air en [2,2] : la branche ne se referme sur rien.</span></div></div>
+<p class="note">Ce dessin est le rendu <b>actuel</b> du code de gauche, et il montre deux défauts de la v1 : le fil du bas passe par le nœud B sans y être relié, d’où l’alerte, et la flèche du courant chevauche R₁. En v2 ce même circuit sortirait de la description de droite, avec la valeur sous le nom et le voltmètre branché en dérivation.</p></div></div>
+</div>
+<ul class="amel" style="margin-top:16px">
+<li><b>Placement automatique (série / parallèle emboîtés)</b><span>Plus de coordonnées, donc plus de nœud en l’air ni de composant en diagonale. La grille reste possible pour les circuits que l’arbre ne décrit pas (pont de Wheatstone).</span></li>
+<li><b>Appareils de mesure branchés par le site</b><span>« voltmètre aux bornes de R₃ » : il se place en dérivation, l’ampèremètre en série, sans qu’on ait à dessiner les fils.</span></li>
+<li><b>Conventions fléchées automatiquement</b><span>On donne le courant ; la tension de chaque dipôle se flèche en convention récepteur ou générateur selon son rôle, comme au tableau.</span></li>
+<li><b>Valeurs sous les noms</b><span>« R₁ » et « 100 Ω » sur deux lignes, et une étiquette qui ne chevauche jamais un fil ni une flèche.</span></li>
+<li><b>Symboles en plus</b><span>Générateur réel (source + résistance interne), DEL, condensateur polarisé, fusible, moteur, AOP idéal pour les montages de base.</span></li>
+<li><b>Pour tous les schémas</b><span>Un placement des étiquettes qui évite toutes les collisions dans le même dessin, et des traits un peu plus fins pour un rendu plus moderne, cohérent avec le design choisi.</span></li>
+</ul>
+
+</main>
+</body>
+</html>

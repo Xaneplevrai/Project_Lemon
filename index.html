@@ -312,7 +312,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
       </ol>
       <p class="hint">Tes leçons enregistrées restent dans ce navigateur, sur cet appareil. Rien n’est envoyé sur Internet.</p>
     </details>
-    <p class="version">Lemon v1.3 · 15 décembre 2026</p>
+    <p class="version">Lemon v1.4 · 16 décembre 2026</p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
@@ -430,9 +430,24 @@ Types d'éléments autorisés, et eux seuls :
 - ajout : ce que tu ajoutes et qui ne vient pas de la leçon (rare à ce niveau).
 Interdits ici : exemple, remarque, demonstration, exercice. N'en produis aucun.
 
-Tu passes toute la leçon au crible et tu gardes les notions dont le reste dépend. Vise 12 à 20 éléments au total. Si la leçon est courte, garde tout ce qui relève de ces types ; si elle est longue, garde ce sans quoi aucun exercice ne peut être traité.
+Tu passes toute la leçon au crible et tu gardes les notions dont le reste dépend. Vise 10 à 16 éléments au total, 18 au grand maximum. Ce nombre ne monte pas avec la longueur de la leçon : plus la leçon est longue, plus le tri se resserre.
 
-Les pièges sont le second cœur de cette fiche : donnes-en 2 à 6, ceux qui coûtent vraiment des points.
+LE TRI (À FAIRE AVANT D'ÉCRIRE)
+Le seul vrai défaut d'une fiche express, c'est d'être trop longue : passé deux pages, elle n'est plus relue et elle a manqué son but. Soumets chaque notion que tu comptes garder aux quatre questions suivantes, et retire-la dès qu'une seule réponse est oui.
+1. Est-elle triviale ? Un élève qui suit ce cours la connaît déjà, ou la devine en lisant son nom. Exemples à retirer : « un nombre pair est divisible par 2 », une notation qui ne fait que nommer un objet évident, une définition reprise telle quelle d'un chapitre antérieur.
+2. Est-elle répétitive ? Une autre notion de la fiche la dit déjà, ou elle n'en est qu'un cas particulier immédiat. Garde la plus générale, une seule fois.
+3. Se retrouve-t-elle en deux lignes ? C'est une conséquence directe d'une autre notion de la fiche, qu'on refait de tête le jour de l'épreuve.
+4. Ne sert-elle jamais ? Aucun exercice du chapitre ne s'en sert, et aucun piège de ta fiche ne la concerne.
+
+Ce tri ne touche jamais une hypothèse, une condition d'application, un cas particulier qui change le résultat, ni un piège : ces quatre-là restent, même si la fiche est déjà dense. Retirer une notion entière vaut toujours mieux que raboter une propriété pour gagner des lignes.
+
+PAS DE REDITE
+- "explication" reformule, elle ne répète pas. Si elle reprend les mots de "texte" dans un autre ordre, elle n'apporte rien : réécris-la en mots simples, ou dis à quoi la notion sert.
+- "titre" ne se répète pas dans le "texte" qu'il coiffe.
+- "essentiel" n'est pas un résumé de la fiche : ce sont les 3 à 5 réflexes qui doivent rester quand tout le reste est oublié. Il ne recopie aucun énoncé déjà présent dans les éléments.
+- Deux éléments qui disent la même chose sous deux noms, parce que le cours les a séparés, sont fusionnés en un seul.
+
+Les pièges sont le second cœur de cette fiche : donnes-en 2 à 6, ceux qui coûtent vraiment des points, et aucun qui ne soit qu'un rappel de l'énoncé.
 
 Schémas : deux ou trois au maximum, uniquement là où une image remplace un paragraphe. Voir « SCHÉMAS » en section 5.
 
@@ -545,7 +560,9 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - Toutes les formules sont entre [[ ]], dans la notation de la section 6.
 - Chaque "schema" suit la notation de la section 5 : expression de fonction en notation d'ordinateur, jamais entre [[ ]]. Aucun schéma dont une étiquette chevauche un trait.
 - Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
-- La fiche tient en une à deux pages : 12 à 20 éléments.
+- Le tri de la section 2 a été fait : aucune notion triviale, aucune redite, aucune conséquence immédiate d'une autre notion de la fiche.
+- Aucune "explication" ne répète son "texte" ; « essentiel » ne recopie aucun énoncé déjà présent.
+- La fiche tient en une à deux pages : 10 à 16 éléments, 18 au maximum.
 
 =======================================
 8. LEÇON À TRAITER
@@ -601,9 +618,22 @@ Interdits ici : demonstration et exercice. N'en produis aucun : ce niveau expliq
 
 Chaque définition et chaque propriété a exactement un exemple, de "priorite" 1, quand la notion s'illustre. Prends celui de la leçon s'il est bon ; sinon écris-en un meilleur, de type « exemple », et signale ce remplacement dans « points_incertitude » seulement si la leçon en avait un que tu as jugé faux.
 
-Si « Alléger » vaut oui et que la leçon est très longue, retire d'abord les répétitions, les remarques secondaires et les exemples redondants — jamais une condition d'application.
+LE TRI (À FAIRE AVANT D'ÉCRIRE)
+Une fiche n'est pas une recopie de la leçon : elle vaut par ce qu'elle a écarté autant que par ce qu'elle garde. Soumets chaque élément que tu comptes écrire aux quatre questions suivantes, et retire-le dès qu'une seule réponse est oui.
+1. Est-il trivial ? Un élève qui suit ce cours le sait déjà, ou le devine en lisant le nom de la notion. Exemples à retirer : une définition reprise telle quelle d'un chapitre antérieur, une notation qui ne fait que nommer un objet évident, un exemple où le calcul est immédiat et n'apprend rien.
+2. Est-il répétitif ? Un autre élément de la fiche le dit déjà, ou il n'en est qu'un cas particulier immédiat. Garde le plus général, une seule fois, et fusionne deux éléments que le cours avait séparés mais qui disent la même chose.
+3. Fait-il double emploi avec une autre rubrique ? Une remarque qui redit un piège, un exemple qui refait le calcul d'un autre exemple avec d'autres chiffres, une méthode qui n'est que la propriété réécrite à l'impératif.
+4. N'apporte-t-il rien au lecteur ? Il ne sert dans aucun exercice du chapitre et ne concerne aucun piège de ta fiche.
 
-Les pièges : 3 à 8, ceux qui coûtent vraiment des points.
+Ce tri ne touche jamais une hypothèse, une condition d'application, un cas particulier qui change le résultat, ni un piège. Si « Alléger » vaut oui et que la leçon est très longue, resserre encore sur les remarques secondaires et les exemples, jamais sur les énoncés.
+
+PAS DE REDITE
+- "explication" reformule, elle ne répète pas. Si elle reprend les mots de "texte" dans un autre ordre, elle n'apporte rien : réécris-la en mots simples, ou dis à quoi la notion sert et quand on l'emploie.
+- "titre" ne se répète pas dans le "texte" qu'il coiffe.
+- Un exemple n'est pas une paraphrase de la propriété : il porte des valeurs, un calcul mené jusqu'au bout, un résultat.
+- "essentiel" n'est pas un résumé de la fiche : ce sont les 4 à 6 réflexes qui doivent rester quand tout le reste est oublié. Il ne recopie aucun énoncé déjà présent dans les éléments.
+
+Les pièges : 3 à 8, ceux qui coûtent vraiment des points, et aucun qui ne soit qu'un rappel de l'énoncé.
 
 Schémas : partout où une image fait gagner du temps, sans dépasser un par notion. Voir « SCHÉMAS » en section 5.
 
@@ -721,6 +751,8 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - Toutes les formules sont entre [[ ]], dans la notation de la section 6.
 - Chaque "schema" suit la notation de la section 5 : expression de fonction en notation d'ordinateur, jamais entre [[ ]]. Aucun schéma dont une étiquette chevauche un trait.
 - Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
+- Le tri de la section 2 a été fait : aucune notion triviale, aucun élément qui en redit un autre, aucune remarque qui redit un piège.
+- Aucune "explication" ne répète son "texte" ; « essentiel » ne recopie aucun énoncé déjà présent.
 - La fiche tient en trois à cinq pages.
 
 =======================================
@@ -777,6 +809,21 @@ Ce qui est attendu en plus des autres niveaux :
 - des remarques qui portent sur les subtilités : contre-exemples, confusions classiques, liens avec d'autres notions.
 
 Si la leçon ne démontre pas une propriété importante, écris la démonstration toi-même : elle prend alors le type « demonstration » et son texte commence par « Démonstration ajoutée : ». Si tu ne sais pas la démontrer proprement, ne bricole pas : dis-le dans « points_incertitude ».
+
+LE TRI (À FAIRE AVANT D'ÉCRIRE)
+Cette fiche est longue par nécessité, jamais par négligence : sa longueur doit venir de ce qu'elle démontre et discute, pas de ce qu'elle répète. Ici le tri ne retire pas du contenu — il retire du remplissage. Soumets chaque élément aux quatre questions suivantes, et retire-le dès qu'une seule réponse est oui.
+1. Est-il trivial ? Un élève du niveau visé le sait déjà, ou le devine en lisant le nom de la notion : une définition reprise telle quelle d'un chapitre antérieur, une notation qui ne fait que nommer un objet évident.
+2. Redit-il un autre élément ? Il reformule une notion déjà énoncée, ou il n'en est qu'un cas particulier immédiat sans rien révéler de nouveau. Garde le plus général, une seule fois.
+3. N'ajoute-t-il rien à son voisin ? Un second exemple de "priorite" 2 qui refait le premier avec d'autres chiffres au lieu d'éclairer un cas limite, une remarque qui redit un piège ou une explication, une méthode qui n'est que la propriété réécrite à l'impératif.
+4. Est-il du remplissage ? Une phrase d'annonce (« nous allons maintenant voir »), un commentaire sur l'importance d'une notion, une transition qui ne dit rien du contenu.
+
+Ce tri ne retire jamais : une démonstration, une hypothèse, une condition d'application, un contre-exemple, un cas limite, un exercice, un piège. Ces éléments-là sont la raison d'être du niveau approfondi ; si la fiche est longue à cause d'eux, elle est longue à juste titre.
+
+PAS DE REDITE
+- "explication" ne reformule pas le "texte" avec les mêmes mots : elle le traduit en langage ordinaire, puis dit à quoi la notion sert et quand on l'emploie.
+- Une démonstration ne réénonce pas la propriété avant de la prouver : l'énoncé est déjà dans l'élément qu'elle vise par son champ "pour".
+- Un second exemple qui n'apporte rien de neuf n'est pas écrit : mieux vaut un seul exemple utile que deux dont l'un fait nombre.
+- "essentiel" n'est pas un résumé de la fiche : ce sont les 5 à 7 réflexes qui doivent rester quand tout le reste est oublié. Il ne recopie aucun énoncé déjà présent dans les éléments.
 
 Les pièges : 5 à 12, y compris les pièges de raisonnement (hypothèse oubliée, réciproque fausse, cas limite).
 
@@ -899,6 +946,8 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - Toutes les formules sont entre [[ ]], dans la notation de la section 6.
 - Chaque "schema" suit la notation de la section 5 : expression de fonction en notation d'ordinateur, jamais entre [[ ]]. Aucun schéma dont une étiquette chevauche un trait.
 - Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
+- Le tri de la section 2 a été fait : aucune notion triviale, aucun élément qui en redit un autre, aucun second exemple qui n'ajoute rien, aucune phrase d'annonce ni de remplissage.
+- Aucune "explication" ne répète son "texte" ; aucune démonstration ne réénonce la propriété qu'elle prouve ; « essentiel » ne recopie aucun énoncé déjà présent.
 
 =======================================
 8. LEÇON À TRAITER

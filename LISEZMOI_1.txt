@@ -32,6 +32,16 @@ Ce qui change d’un niveau à l’autre, c’est surtout la façon de rédiger 
 prompt impose ses longueurs, son ton et ses interdits, avec un exemple de ce qu’il
 faut écrire et de ce qu’il ne faut pas écrire.
 
+Les trois prompts contiennent aussi un tri, en section 2 : avant d’écrire, l’IA
+doit poser quatre questions à chaque notion (triviale ? répétitive ? conséquence
+immédiate d’une autre notion ? jamais utilisée ?) et la retirer dès qu’une réponse
+est oui. Ce tri ne touche jamais une hypothèse, une condition d’application, un cas
+particulier qui change le résultat, ni un piège. En approfondi il épargne en plus
+les démonstrations, les contre-exemples, les cas limites et les exercices : à ce
+niveau, il ne retire que du remplissage. S’y ajoute une règle « pas de redite » :
+l’explication ne reparaphrase pas l’énoncé et « l’essentiel » ne recopie pas la
+fiche.
+
 Chaque prompt fait écrire "profondeur": 1, 2 ou 3 dans le JSON, et le site se règle
 tout seul sur ce niveau quand tu charges la leçon.
 

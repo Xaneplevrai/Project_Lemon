@@ -1,4 +1,4 @@
-LEMON v2.0 — site de fiches de révision (tout en HTML)
+LEMON v2.2 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -64,12 +64,30 @@ Rubriques de forme, nouvelles en v2 :
   mnemo         un moyen mnémotechnique, rare
   vraifaux      auto-test éclair ; la réponse est floutée à l’écran, lisible au survol,
                 et imprimée en clair
+Rubriques ajoutées en v2.2, surtout pour la chimie :
+  equation      une équation chimique encadrée et centrée (notation chimique, sans [[ ]])
+  reperes       les ordres de grandeur à citer de mémoire, une valeur par case
+  seuils        un critère chiffré en bande graduée : r/R, Δχ… une zone de plus que
+                de bornes
+  carte_type    les mêmes champs répétés pour 2 à 4 cas, en cartes côte à côte
+  notation      la légende des signes du chapitre (⊕, lacune, AXnEm, σ*)
+  limite        ce qu’un modèle rend et ce qu’il n’explique pas, en vis-à-vis
 Le plan du chapitre (les sections en pastilles en haut de la fiche) est construit par
 le site ; il se retire dans « Plus d’options ».
 Ce que chaque niveau a le droit d’employer est écrit dans sa fiche d’identité :
-Express s’en tient à définition, propriété, méthode, formule clé, tableau, variations,
-vocabulaire ; Standard y ajoute les autres sauf démonstration et exercice ;
-Approfondi a tout.
+Express s’en tient à définition, propriété, méthode, formule clé, équation, repères,
+seuils, tableau, carte d’identité, variations et vocabulaire ; Standard y ajoute les
+autres (dont notation et limite) sauf démonstration et exercice ; Approfondi a tout.
+
+LES FORMULES CHIMIQUES
+----------------------
+Une formule chimique s’écrit ch(...) à l’intérieur des [[ ]] :
+  [[ch(H2SO4)]]  [[ch(SO4^2-)]]  [[ch(Ca(OH)2)]]  [[ch(Na+)]]  [[ch(H2O(l))]]
+  [[ch(2H2 + O2 -> 2H2O)]]   [[ch(A <=> B)]]   [[ch(A <-> B)]]
+Les indices se collent (H2O) ou se soulignent (M_aX_b), la charge se colle au symbole
+(Na+, Ca2+, SO4^2-), les états vont entre parenthèses : (s), (l), (g), (aq).
+Les symboles d’éléments restent droits. C-F est lu comme une liaison, Cl- comme une
+charge. Le champ "eq" d’une équation est déjà en notation chimique : ni [[ ]], ni ch.
 
 LE MÉMO
 -------
@@ -96,14 +114,29 @@ Trois moyens, du meilleur au dernier recours.
 1. La bibliothèque : des SVG écrits à la main, rangés sous un identifiant dans
    index.html (section « 4.1 Bibliothèque de schémas »), appelés par le champ "figure".
 
-2. La description : l’IA remplit le champ "schema", le site trace. Sept types :
-     courbe       repère, courbes, tangente, aire, asymptotes, suites
+2. La description : l’IA remplit le champ "schema", le site trace. Seize types :
+   Maths
+     courbe       repère, courbes, tangente, aire, asymptotes (nommées), points avec
+                  leurs pointillés, suites
      trigo        cercle trigonométrique, angles, projections
      axe          droite réelle, intervalles
+   Physique
      panneaux     repères empilés sur un même axe des temps
      forces       bilan des forces, système, projections, contrôle de l’équilibre
      trajectoire  trajectoire, vitesse et accélération calculées par le site, Frenet
+     ressort      masse et ressort, horizontal ou vertical, 1 à 3 états, allongement
+                  coté par le site, forces, axe du mouvement
      circuit      circuit électrique (voir ci-dessous)
+   Chimie
+     lewis        atome central, voisins, doublets, charges formelles, lacune
+     mesomerie    2 ou 3 formes reliées par ↔, flèches de transfert
+     vsepr        donne AXnEm, le site fait la géométrie en représentation de Cram
+     cases        cases quantiques, règle de Hund appliquée par le site
+     maille       CS, CC, CFC en perspective, sites T/O/C, cristaux ioniques, tangence
+     orbitales    diagramme d’OM : le site remplit, calcule l’indice de liaison et
+                  conclut diamagnétique ou paramagnétique
+     empilement   couches compactes ABAB ou ABCABC
+     phase        diagramme de phases, trois domaines, point triple et point critique
    Les étiquettes de tous les schémas sont écartées automatiquement quand elles se
    chevauchent.
 

@@ -219,6 +219,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
   --d:#3d5a8a;--p:#6b4f8f;--m:#4f7a5a;--rem:#6f6a62;--exe:#a0701f;--aj:#2f7a76;--dem:#60708a;
   --exo:#8a5a3a;--pie:#b0583a;--aut:#a8436b;--hor:#8a8f98;--es:#26334d;--co:#b8652f;--cv:#4f7a5a;--cb:#2563eb;
   --tab:#26334d;--var:#26334d;--voc:#26334d;--conf:#2f7a76;--fc:#6b4f8f;--err:#b0583a;--vf:#a8436b;--mne:#8a6d00;
+  --eqc:#2b6a86;--odg:#5f6b4f;--seu:#26334d;--cid:#26334d;--nta:#26334d;--lim:#8a6a4a;
   --mu:#6b7280;font:15.5px/1.68 ui-sans-serif,system-ui,sans-serif}
 .paper h1{font:700 30px/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.022em;margin:0 0 6px;color:#1c2230}
 .paper h2{display:flex;align-items:center;gap:11px;font:700 19.5px/1.3 ui-sans-serif,system-ui,sans-serif;
@@ -318,6 +319,66 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 .paper .vfl>div:hover .rep,.paper .vfl .rep:focus{filter:none;outline:none}
 .paper .vfl em{font-style:normal;font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:7px}
 .paper .vfl em.v{background:#e4f1e7;color:#2f5a3a}.paper .vfl em.f{background:#f6e3dc;color:#7d3522}
+.paper .eqc{color:var(--eqc)}.paper .odg{color:var(--odg)}.paper .seu{color:var(--seu)}
+.paper .cid{color:var(--cid)}.paper .nta{color:var(--nta)}.paper .lim{color:var(--lim)}
+
+/* ---- Équation chimique : encadrée, centrée ---- */
+.paper .eqcl{margin:14px auto;max-width:540px;text-align:center;border:1.5px solid var(--eqc);
+  border-radius:14px;padding:9px 16px 11px;background:#f2f8fb;break-inside:avoid}
+.paper .eqcl>span{display:block;font:700 10.5px/1.3 ui-sans-serif,system-ui,sans-serif;letter-spacing:.085em;
+  text-transform:uppercase;color:var(--eqc);margin-bottom:4px}
+.paper .eqcl .f{font-size:18px;color:#1c2230;padding:1px 0}
+.paper .eqcl small{display:block;color:var(--mu);font-size:12.5px;margin-top:3px}
+.paper math.ch,.paper .ch{white-space:nowrap}
+
+/* ---- Ordres de grandeur ---- */
+.paper .odgl{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:8px;margin-top:8px}
+.paper .odgl>div{border-left:3px solid var(--odg);padding:1px 0 1px 10px;break-inside:avoid}
+.paper .odgl .q{display:block;font:600 11px/1.3 ui-sans-serif,system-ui,sans-serif;letter-spacing:.055em;
+  text-transform:uppercase;color:var(--odg)}
+.paper .odgl b{display:block;font-size:16px;font-weight:650;color:#1c2230;line-height:1.3}
+.paper .odgl small{display:block;color:var(--mu);font-size:12px;line-height:1.35}
+
+/* ---- Critère chiffré : bande graduée ---- */
+.paper .seul{margin:8px 0 22px;position:relative}
+.paper .seul .gq{font-size:12.5px;color:var(--mu);margin-bottom:4px}
+.paper .seul .gq span{letter-spacing:.04em}
+.paper .seul .bd{display:flex;align-items:stretch;border:1px solid #d9d6cc;border-radius:10px;background:#fff}
+.paper .seul .z{flex:1 1 0;min-width:0;text-align:center;padding:8px 7px;font-size:13.5px;color:#1c2230;
+  display:grid;place-items:center;line-height:1.3}
+.paper .seul .z:nth-child(4n+1){background:#f7f6f1}
+.paper .seul .z:first-child{border-radius:9px 0 0 9px}.paper .seul .z:last-child{border-radius:0 9px 9px 0}
+.paper .seul .bn{position:relative;width:0;border-left:1px solid #b9b5a8}
+.paper .seul .bn i{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-style:normal;
+  font-size:12.5px;color:var(--seu);padding-top:3px;white-space:nowrap}
+
+/* ---- Limite du modèle ---- */
+.paper .liml{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e3e0d6;border-radius:12px;
+  overflow:hidden;margin-top:8px;background:#fff}
+.paper .liml>div{padding:10px 13px;color:#1c2230;font-size:15px}
+.paper .liml>div+div{border-left:1px solid #e3e0d6;background:#fbf7f2}
+.paper .liml b{display:block;font:700 10.5px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--lim);margin-bottom:3px}
+.paper .issue{margin:7px 0 0}
+.paper .issue b{font:700 10.5px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--lim);margin-right:5px}
+
+/* ---- Notation ---- */
+.paper .ntal{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:5px 16px;margin-top:8px}
+.paper .ntal>div{display:flex;align-items:center;gap:9px;font-size:14.5px;color:#1c2230;break-inside:avoid}
+.paper .ntal .sg{flex:0 0 auto;display:grid;place-items:center;min-width:28px;height:28px;padding:0 5px;
+  border:1px solid #d9d6cc;border-radius:8px;background:#faf9f5;font-size:15px;color:var(--nta)}
+
+/* ---- Carte d’identité ---- */
+.paper .cidl{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin-top:8px}
+.paper .cidl .c1{border:1px solid #e3e0d6;border-radius:12px;overflow:hidden;background:#fff;break-inside:avoid}
+.paper .cidl h4{margin:0;padding:6px 11px;background:#f4f2ea;color:var(--cid);
+  font:700 13px/1.3 ui-sans-serif,system-ui,sans-serif;border-bottom:1px solid #e3e0d6}
+.paper .cidl dl{margin:0;padding:7px 11px 9px}
+.paper .cidl dt{font:600 10.5px/1.3 ui-sans-serif,system-ui,sans-serif;letter-spacing:.055em;
+  text-transform:uppercase;color:var(--mu);margin-top:6px}
+.paper .cidl dt:first-child{margin-top:0}
+.paper .cidl dd{margin:0;font-size:14.5px;color:#1c2230;line-height:1.4}
 .paper .vfl small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
 /* moyen mnémotechnique */
 .paper .u.mne{border:0;background:#fff8d6}
@@ -327,7 +388,8 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 .paper .erreur{color:var(--pie);font-size:.92em}
 .paper .fx{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .paper .fx>div{flex:1 1 290px}
-.paper svg.f{flex:0 0 auto;width:min(240px,100%);height:auto;fill:none;stroke:currentColor;stroke-width:1.25}
+.paper svg.f{flex:0 0 auto;width:min(240px,100%);height:auto;fill:none;stroke:currentColor;stroke-width:1.25;
+  color:#1f242e}
 .paper svg.w{width:min(310px,100%)}
 .paper .pan{flex:0 0 auto;width:min(310px,100%)}
 .paper .pan svg.f{width:100%;display:block}
@@ -335,6 +397,9 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
   gap:6px;flex-wrap:wrap;width:min(330px,100%)}
 .paper .etapes svg.f{width:min(143px,43%)}
 .paper .etapes .lien{font-size:17px;color:var(--mu)}
+.paper .meso{flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2px;width:100%}
+.paper .meso svg.f{width:min(165px,44%)}
+.paper .meso .lien{flex:0 0 auto;font-size:17px;color:var(--mu);padding:0 1px}
 .paper svg text{fill:currentColor;stroke:none;font:11px ui-sans-serif,system-ui,sans-serif}
 .paper svg .n{fill:currentColor}.paper svg .co{stroke:var(--co)}.paper svg .cv{stroke:var(--cv)}
 .paper svg .cb{stroke:var(--cb)}
@@ -379,6 +444,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
         <button class="item" id="btnExempleM">Mathématiques · fonctions</button>
         <button class="item" id="btnExempleP">Physique · dynamique du point</button>
         <button class="item" id="btnExemple">Physique · circuits électriques</button>
+        <button class="item" id="btnExempleC">Chimie · architecture et cristallographie</button>
         <p class="sous">Mémo</p>
         <button class="item" id="btnExempleMemo">Mémo · dynamique du point</button>
       </div>
@@ -460,7 +526,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
       </div>
     </details>
 
-    <p class="version">Lemon v2.1 · 16 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
+    <p class="version">Lemon v2.2 · 16 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
@@ -570,6 +636,726 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 "points_incertitude":[]}
 </script>
 
+<script id="exempleChimie" type="application/json">
+{
+ "meta": {
+  "titre": "Architecture moléculaire et cristallographie (extrait)",
+  "matiere": "chimie",
+  "niveau": "CPS 1",
+  "source": "cours de chimie théorique, chapitres 3 et 4",
+  "profondeur": 3
+ },
+ "essentiel": [
+  "Un schéma de Lewis se construit à partir du nombre de paires [[ N_d = {1|2} (∑ n_(ev) − q) ]].",
+  "La géométrie se lit sur la formule [[ AX_nE_m ]] : les doublets repoussent plus que les liaisons.",
+  "Une molécule à liaisons polarisées peut être apolaire : les moments se compensent.",
+  "L’indice de liaison [[ l = {n − n^*|2} ]] mesure la force de la liaison.",
+  "Dans un cristal, tout se déduit de la maille : [[ Z ]], la coordinence, la compacité, [[ ρ ]]."
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "titre": "1. La liaison covalente : le modèle de Lewis",
+   "elements": [
+    {
+     "id": "e1",
+     "type": "definition",
+     "niveau": 1,
+     "titre": "Liaison covalente",
+     "texte": "Liaison résultant de la mise en commun d’une paire d’électrons de valence par deux atomes (Lewis, 1916). Si un seul atome apporte le doublet, la liaison est dite de coordination.",
+     "explication": "Autrement dit, deux atomes se partagent deux électrons, d’où qu’ils viennent."
+    },
+    {
+     "id": "e2",
+     "type": "formule_cle",
+     "niveau": 1,
+     "titre": "Nombre de paires de valence",
+     "f": "N_d = {1|2} (∑_(i=1)^(N) n_(ev)(i) − q)",
+     "note": "q est négatif pour un anion"
+    },
+    {
+     "id": "e3",
+     "type": "methode",
+     "niveau": 2,
+     "titre": "Construire un schéma de Lewis",
+     "etapes": [
+      "Compte les électrons de valence de chaque atome, puis applique la formule pour obtenir [[ N_d ]].",
+      "Place l’atome central (le moins électronégatif, jamais H) et relie-lui les autres par une liaison simple.",
+      "Complète les octets des atomes périphériques avec les doublets restants, puis l’atome central.",
+      "S’il manque des doublets au centre, forme des liaisons multiples avec les voisins.",
+      "Calcule chaque charge formelle [[ C_F = n_v − n_v^' ]] et vérifie que leur somme vaut la charge de l’édifice."
+     ],
+     "schema": {
+      "type": "lewis",
+      "nom": "NO_3^−",
+      "centre": {
+       "atome": "N",
+       "charge": "+"
+      },
+      "voisins": [
+       {
+        "atome": "O",
+        "liaison": 2,
+        "doublets": 2
+       },
+       {
+        "atome": "O",
+        "doublets": 3,
+        "charge": "-"
+       },
+       {
+        "atome": "O",
+        "doublets": 3,
+        "charge": "-"
+       }
+      ]
+     }
+    },
+    {
+     "id": "e4",
+     "type": "notation",
+     "niveau": 2,
+     "titre": "Lire un schéma de Lewis",
+     "entrees": [
+      {
+       "signe": "—",
+       "sens": "un doublet liant, soit deux électrons partagés"
+      },
+      {
+       "signe": "⊕ ⊖",
+       "sens": "charge formelle, pas la charge réelle"
+      },
+      {
+       "signe": "▭",
+       "sens": "lacune électronique : un acide de Lewis"
+      },
+      {
+       "signe": "↷",
+       "sens": "transfert d’un doublet (flèche courbe)"
+      },
+      {
+       "signe": "[[AX_nE_m]]",
+       "sens": "n liaisons et m doublets autour de A"
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "type": "exemple",
+     "niveau": 2,
+     "priorite": 1,
+     "pour": "e3",
+     "texte": "Ion nitrate [[ch(NO3-)]] : [[ n_(ev) = 5 + 3 × 6 = 23 ]] et [[ q = −1 ]], donc [[ N_d = {23 + 1|2} = 12 ]] paires. L’azote porte trois liaisons et aucun doublet libre : sa charge formelle vaut [[ 5 − 4 = +1 ]]. Deux oxygènes simplement liés portent [[ −1 ]] chacun, le troisième, doublement lié, est neutre. Somme : [[ +1 − 1 − 1 + 0 = −1 ]], la charge de l’ion."
+    },
+    {
+     "id": "e6",
+     "type": "erreur",
+     "niveau": 2,
+     "titre": "Charge formelle et électronégativité",
+     "faux": "dans [[ch(H3O+)]], la charge est sur un H, moins électronégatif",
+     "juste": "dans [[ch(H3O+)]], la charge formelle est sur O",
+     "texte": "La charge formelle est un décompte d’électrons, pas une mesure d’attraction : elle n’est pas corrélée à l’électronégativité."
+    },
+    {
+     "id": "e7",
+     "type": "propriete",
+     "niveau": 1,
+     "titre": "Hypervalence",
+     "texte": "À partir de la troisième période, un atome peut s’entourer de plus de huit électrons : les sous-couches [[ 3d ]], proches en énergie des [[ 3p ]], offrent jusqu’à [[ 1 + 3 + 5 = 9 ]] orbitales de valence.",
+     "explication": "Autrement dit, la règle de l’octet ne vaut plus dès la troisième ligne.",
+     "schema": {
+      "type": "cases",
+      "titre": "Soufre : état excité de SF₆",
+      "sous_couches": [
+       {
+        "nom": "3s",
+        "e": 1
+       },
+       {
+        "nom": "3p",
+        "e": 3
+       },
+       {
+        "nom": "3d",
+        "e": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "e8",
+     "type": "limite",
+     "niveau": 2,
+     "titre": "Modèle de Lewis",
+     "rend": "Le décompte des doublets, les charges formelles, la plupart des mécanismes réactionnels.",
+     "echoue": "Le paramagnétisme de [[ch(O2)]], que l’expérience impose et qu’aucun schéma ne fait apparaître ; les édifices du bloc d.",
+     "issue": "la théorie des orbitales moléculaires."
+    },
+    {
+     "id": "e9",
+     "type": "remarque",
+     "niveau": 2,
+     "titre": "Quand un seul schéma ne suffit pas",
+     "texte": "Quand plusieurs schémas de Lewis sont possibles, aucun ne décrit seul la molécule : l’édifice réel est l’hybride de résonance de ces formes mésomères. Dans [[ch(CO3^2-)]], les trois liaisons sont identiques, de longueur intermédiaire entre simple et double.",
+     "schema": {
+      "type": "mesomerie",
+      "formes": [
+       {
+        "centre": {
+         "atome": "C"
+        },
+        "voisins": [
+         {
+          "atome": "O",
+          "liaison": 2,
+          "doublets": 2
+         },
+         {
+          "atome": "O",
+          "doublets": 3,
+          "charge": "-"
+         },
+         {
+          "atome": "O",
+          "doublets": 3,
+          "charge": "-"
+         }
+        ],
+        "fleches": [
+         {
+          "de": "1",
+          "vers": "2"
+         }
+        ]
+       },
+       {
+        "centre": {
+         "atome": "C"
+        },
+        "voisins": [
+         {
+          "atome": "O",
+          "doublets": 3,
+          "charge": "-"
+         },
+         {
+          "atome": "O",
+          "liaison": 2,
+          "doublets": 2
+         },
+         {
+          "atome": "O",
+          "doublets": 3,
+          "charge": "-"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "titre": "2. Géométrie et polarité des molécules",
+   "elements": [
+    {
+     "id": "e10",
+     "type": "propriete",
+     "niveau": 1,
+     "titre": "Principe de la VSEPR",
+     "texte": "Les doublets de valence de l’atome central, liants et non liants, se placent de façon à minimiser leur répulsion mutuelle. Une liaison multiple compte pour une seule direction.",
+     "explication": "Autrement dit, les doublets s’écartent le plus possible les uns des autres.",
+     "schema": {
+      "type": "vsepr",
+      "formule": "AX3E1",
+      "centre": "N",
+      "ligands": "H",
+      "nom": "NH_3",
+      "angle": "107°"
+     }
+    },
+    {
+     "id": "e11",
+     "type": "tableau",
+     "niveau": 1,
+     "titre": "Des répulsions à la géométrie",
+     "colonnes": [
+      "",
+      "Figure de répulsion",
+      "Géométrie",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "[[AX_2]]",
+       "segment",
+       "linéaire",
+       "[[ch(CO2)]]"
+      ],
+      [
+       "[[AX_3]]",
+       "triangle",
+       "triangulaire plane",
+       "[[ch(BH3)]]"
+      ],
+      [
+       "[[AX_2E_1]]",
+       "triangle",
+       "coudée",
+       "[[ch(SO2)]]"
+      ],
+      [
+       "[[AX_4]]",
+       "tétraèdre",
+       "tétraédrique",
+       "[[ch(CH4)]]"
+      ],
+      [
+       "[[AX_3E_1]]",
+       "tétraèdre",
+       "pyramidale",
+       "[[ch(NH3)]]"
+      ],
+      [
+       "[[AX_2E_2]]",
+       "tétraèdre",
+       "coudée",
+       "[[ch(H2O)]]"
+      ],
+      [
+       "[[AX_6]]",
+       "octaèdre",
+       "octaédrique",
+       "[[ch(SF6)]]"
+      ]
+     ]
+    },
+    {
+     "id": "e12",
+     "type": "remarque",
+     "niveau": 2,
+     "titre": "Ce qui ferme un angle",
+     "texte": "Un doublet non liant repousse plus qu’un doublet liant : chaque doublet libre de plus ferme l’angle ([[ 109,5° ]] pour [[ch(CH4)]], [[ 107° ]] pour [[ch(NH3)]], [[ 104,5° ]] pour [[ch(H2O)]])."
+    },
+    {
+     "id": "e13",
+     "type": "seuils",
+     "niveau": 1,
+     "titre": "Nature de la liaison",
+     "grandeur": "[[ Δχ ]] entre les deux atomes",
+     "bornes": [
+      "0,4",
+      "1,7"
+     ],
+     "zones": [
+      "covalente non polarisée",
+      "covalente polarisée",
+      "ionique"
+     ],
+     "note": "Les bornes sont conventionnelles : près d’une borne, les deux descriptions se valent."
+    },
+    {
+     "id": "e14",
+     "type": "propriete",
+     "niveau": 1,
+     "titre": "Polarité d’une molécule",
+     "texte": "Le moment dipolaire permanent est la somme vectorielle des moments de liaison : [[ vec(µ) = ∑ vec(µ_i) ]], avec [[ µ = δ · e · d ]]. La molécule est apolaire si cette somme est nulle.",
+     "explication": "Autrement dit, des liaisons polarisées disposées symétriquement s’annulent."
+    },
+    {
+     "id": "e15",
+     "type": "exemple",
+     "niveau": 2,
+     "priorite": 1,
+     "pour": "e14",
+     "texte": "[[ch(CO2)]] est linéaire : les deux moments [[ vec(µ_(C→O)) ]] sont opposés et de même valeur, donc [[ µ = 0 ]] malgré [[ Δχ = 1,0 ]]. [[ch(H2O)]], coudée à [[ 104,5° ]], garde une résultante : [[ µ = 1,85 ]] D.",
+     "schema": {
+      "type": "vsepr",
+      "formule": "AX2E2",
+      "centre": "O",
+      "ligands": "H",
+      "nom": "H_2O",
+      "angle": "104,5°"
+     }
+    },
+    {
+     "id": "e16",
+     "type": "confondre",
+     "niveau": 2,
+     "titre": "Deux mots voisins",
+     "gauche": {
+      "titre": "Polarité",
+      "texte": "écart de charge permanent, dû à [[ Δχ ]]. [[ch(C-F)]] est la plus polaire."
+     },
+     "droite": {
+      "titre": "Polarisabilité",
+      "texte": "aptitude du nuage à se déformer, d’autant plus grande que l’atome est gros. [[ch(C-I)]] est la plus polarisable."
+     }
+    },
+    {
+     "id": "e17",
+     "type": "vraifaux",
+     "niveau": 2,
+     "titre": "Trois affirmations",
+     "items": [
+      {
+       "affirmation": "Une molécule dont toutes les liaisons sont polarisées est polaire.",
+       "reponse": false,
+       "pourquoi": "[[ch(CCl4)]] et [[ch(CO2)]] sont apolaires par symétrie."
+      },
+      {
+       "affirmation": "Dans la VSEPR, une double liaison compte pour deux directions.",
+       "reponse": false,
+       "pourquoi": "Elle occupe une seule région de l’espace."
+      },
+      {
+       "affirmation": "La liaison la plus polaire est aussi la plus polarisable.",
+       "reponse": false,
+       "pourquoi": "[[ch(C-F)]] est très polaire mais peu polarisable."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "titre": "3. Orbitales moléculaires",
+   "elements": [
+    {
+     "id": "e18",
+     "type": "definition",
+     "niveau": 1,
+     "titre": "Orbitale liante, orbitale antiliante",
+     "texte": "La combinaison de deux orbitales atomiques en phase donne une orbitale moléculaire liante, d’énergie inférieure à celle des orbitales de départ ; en opposition de phase, une orbitale antiliante, d’énergie supérieure.",
+     "explication": "Autrement dit, l’une soude les deux atomes, l’autre les écarte."
+    },
+    {
+     "id": "e19",
+     "type": "propriete",
+     "niveau": 1,
+     "titre": "Condition de recouvrement",
+     "texte": "Deux orbitales atomiques n’interagissent que si leur recouvrement [[ S = ∭ Ψ_1 Ψ_2 dτ ]] est non nul : il leur faut la même symétrie et des énergies proches ([[ ΔE < 13 ]] eV).",
+     "explication": "Autrement dit, sans symétrie commune ni voisinage d’énergie, rien ne se passe."
+    },
+    {
+     "id": "e20",
+     "type": "formule_cle",
+     "niveau": 1,
+     "titre": "Indice de liaison",
+     "f": "l = {n − n^*|2}",
+     "note": "n liants, n* antiliants"
+    },
+    {
+     "id": "e21",
+     "type": "exemple",
+     "niveau": 2,
+     "priorite": 1,
+     "pour": "e20",
+     "texte": "[[ch(O2)]] : les niveaux [[ 2s ]] et [[ 2p ]] sont assez éloignés pour ne pas interagir, le diagramme est non corrélé. Douze électrons de valence remplissent jusqu’aux [[ π^* ]], qui en reçoivent deux, un par orbitale. D’où [[ l = {8 − 4|2} = 2 ]] et deux électrons célibataires : la molécule est paramagnétique, ce que le schéma de Lewis ne montrait pas.",
+     "schema": {
+      "type": "orbitales",
+      "molecule": "O2"
+     }
+    },
+    {
+     "id": "e22",
+     "type": "exemple",
+     "niveau": 3,
+     "priorite": 2,
+     "pour": "e20",
+     "texte": "[[ch(N2)]] : les niveaux [[ 2s ]] et [[ 2p ]] sont proches, le diagramme est corrélé et [[ σ_z ]] passe au-dessus des [[ π ]]. Dix électrons donnent [[ l = {8 − 2|2} = 3 ]], tous appariés : la molécule est diamagnétique, et sa triple liaison explique son inertie.",
+     "schema": {
+      "type": "orbitales",
+      "molecule": "N2"
+     }
+    },
+    {
+     "id": "e23",
+     "type": "confondre",
+     "niveau": 2,
+     "titre": "Quel diagramme ?",
+     "gauche": {
+      "titre": "Corrélé",
+      "texte": "[[ch(Li2)]] à [[ch(N2)]] : [[ 2s ]] et [[ 2p ]] proches, [[ π ]] sous [[ σ_z ]]."
+     },
+     "droite": {
+      "titre": "Non corrélé",
+      "texte": "[[ch(O2)]] et [[ch(F2)]] : l’écart [[ 2s ]]–[[ 2p ]] croît avec [[ Z ]], [[ σ_z ]] passe sous [[ π ]]."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "titre": "4. Le cristal métallique",
+   "elements": [
+    {
+     "id": "e24",
+     "type": "definition",
+     "niveau": 1,
+     "titre": "Réseau, motif, maille",
+     "texte": "Un cristal est l’association d’un réseau, défini par une origine et trois vecteurs [[ vec(a), vec(b), vec(c) ]], et d’un motif, la plus petite entité chimique dont la répétition engendre le cristal. La maille élémentaire est le plus petit volume dont la translation pave tout l’espace.",
+     "explication": "Autrement dit, le réseau dit où, le motif dit quoi."
+    },
+    {
+     "id": "e25",
+     "type": "formule_cle",
+     "niveau": 1,
+     "titre": "Masse volumique d’un cristal",
+     "f": "ρ = {Z · M|N_A · V_(maille)}",
+     "note": "Z : motifs par maille"
+    },
+    {
+     "id": "e26",
+     "type": "carte_type",
+     "niveau": 1,
+     "titre": "Les trois mailles cubiques",
+     "champs": [
+      "Positions",
+      "Motifs [[ Z ]]",
+      "Coordinence",
+      "Tangence",
+      "Compacité"
+     ],
+     "cartes": [
+      {
+       "nom": "Cubique simple",
+       "valeurs": [
+        "8 sommets",
+        "1",
+        "6",
+        "selon l’arête, [[ a = 2R ]]",
+        "52 %"
+       ]
+      },
+      {
+       "nom": "Cubique centré",
+       "valeurs": [
+        "8 sommets + centre",
+        "2",
+        "8",
+        "grande diagonale, [[ a√3 = 4R ]]",
+        "68 %"
+       ]
+      },
+      {
+       "nom": "Faces centrées",
+       "valeurs": [
+        "8 sommets + 6 faces",
+        "4",
+        "12",
+        "diagonale de face, [[ a√2 = 4R ]]",
+        "74 %"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "e27",
+     "type": "propriete",
+     "niveau": 1,
+     "titre": "Dénombrer les motifs d’une maille",
+     "texte": "Un motif au sommet compte pour [[ {1|8} ]], sur une arête pour [[ {1|4} ]], sur une face pour [[ {1|2} ]], à l’intérieur pour [[ 1 ]] : [[ Z = {n_s|8} + {n_a|4} + {n_f|2} + n_i ]].",
+     "explication": "Autrement dit, chaque motif est partagé avec les mailles voisines.",
+     "schema": {
+      "type": "maille",
+      "reseau": "CFC",
+      "motif": "Cu",
+      "tangence": "face",
+      "relation": "a√2 = 4R"
+     }
+    },
+    {
+     "id": "e28",
+     "type": "reperes",
+     "niveau": 1,
+     "titre": "Ordres de grandeur",
+     "entrees": [
+      {
+       "quoi": "Liaison covalente",
+       "valeur": "100 à 1000 kJ·mol⁻¹",
+       "note": "la plus forte"
+      },
+      {
+       "quoi": "Liaison hydrogène",
+       "valeur": "20 à 50 kJ·mol⁻¹"
+      },
+      {
+       "quoi": "van der Waals",
+       "valeur": "10 à 20 kJ·mol⁻¹",
+       "note": "Keesom, Debye, London"
+      },
+      {
+       "quoi": "Distance de liaison",
+       "valeur": "100 à 200 pm"
+      },
+      {
+       "quoi": "Compacité",
+       "valeur": "74 % au mieux",
+       "note": "CFC et hexagonal compact"
+      },
+      {
+       "quoi": "Énergie réticulaire",
+       "valeur": "768 kJ·mol⁻¹",
+       "note": "pour [[ch(NaCl)]]"
+      }
+     ]
+    },
+    {
+     "id": "e29",
+     "type": "demonstration",
+     "niveau": 3,
+     "pour": "e26",
+     "titre": "La compacité du CFC",
+     "texte": "La maille contient [[ Z = 8 × {1|8} + 6 × {1|2} = 4 ]] atomes. Les sphères sont tangentes le long d’une diagonale de face, qui porte quatre rayons : [[ a√2 = 4R ]], soit [[ a = 2R√2 ]]. D’où [[ C = {4 × {4|3} π R^3|a^3} = {{16|3} π R^3|16√2 R^3} = {π|3√2} ≈ 0,74 ]]. Le calcul ne dépend pas de [[ R ]] : la compacité est la même pour tous les métaux CFC."
+    },
+    {
+     "id": "e30",
+     "type": "exercice",
+     "niveau": 3,
+     "titre": "Masse volumique de l’argent",
+     "texte": "L’argent cristallise dans le système cubique à faces centrées. On donne [[ R = 1,44 ]] Å et [[ M = 107,9 ]] g·mol⁻¹. Calculer sa masse volumique en g·cm⁻³.",
+     "solution": "La tangence sur la diagonale de face donne [[ a = 2R√2 = 2 × 1,44 × √2 = 4,07 ]] Å [[ = 4,07 × 10^(−8) ]] cm, d’où [[ V = a^3 = 6,76 × 10^(−23) ]] cm³. Avec [[ Z = 4 ]] : [[ ρ = {4 × 107,9|6,02 × 10^(23) × 6,76 × 10^(−23)} = 10,6 ]] g·cm⁻³. La valeur tabulée vaut [[ 10,5 ]] g·cm⁻³ : l’écart tient au modèle des sphères dures."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "titre": "5. Le cristal ionique",
+   "elements": [
+    {
+     "id": "e31",
+     "type": "propriete",
+     "niveau": 1,
+     "titre": "Comment se range un cristal ionique",
+     "texte": "Les anions, plus gros, forment le réseau hôte ; les cations occupent les sites interstitiels dont le rayon est juste inférieur au leur. Les rayons des sites valent [[ r_C = 0,732 R ]], [[ r_O = 0,414 R ]] et [[ r_T = 0,225 R ]].",
+     "explication": "Autrement dit, le petit se loge dans les trous laissés par le gros."
+    },
+    {
+     "id": "e32",
+     "type": "seuils",
+     "niveau": 1,
+     "titre": "Quelle structure-type ?",
+     "grandeur": "[[ r/R ]], cation sur anion",
+     "bornes": [
+      "0,225",
+      "0,414",
+      "0,732"
+     ],
+     "zones": [
+      "pas d’insertion stable",
+      "type ZnS, sites T",
+      "type NaCℓ, sites O",
+      "type CsCℓ, sites C"
+     ],
+     "note": "Le cation choisit le plus petit site où il entre sans déformer le réseau."
+    },
+    {
+     "id": "e33",
+     "type": "exemple",
+     "niveau": 2,
+     "priorite": 1,
+     "pour": "e32",
+     "texte": "[[ch(NaCl)]] : [[ r(ch(Na+)) = 97 ]] pm et [[ R(ch(Cl-)) = 181 ]] pm, donc [[ {r|R} = 0,54 ]], entre [[ 0,414 ]] et [[ 0,732 ]] : les [[ch(Cl-)]] forment un CFC et les [[ch(Na+)]] occupent tous les sites octaédriques. Coordinence [[ [6\\u2011 6] ]], et la tangence sur l’arête donne [[ a = 2(r + R) = 556 ]] pm.",
+     "schema": {
+      "type": "maille",
+      "reseau": "CFC",
+      "sites": "O",
+      "tangence": "arete",
+      "relation": "a = 2(r+R)",
+      "ions": {
+       "reseau": "Cℓ⁻",
+       "sites": "Na⁺"
+      }
+     }
+    },
+    {
+     "id": "e34",
+     "type": "equation",
+     "niveau": 1,
+     "titre": "Énergie réticulaire",
+     "eq": [
+      "M(s) -> M(g)",
+      "M_aX_b(s) -> aM^(b+)(g) + bX^(a-)(g)"
+     ],
+     "note": "énergie à fournir à 0 K"
+    },
+    {
+     "id": "e35",
+     "type": "ajout",
+     "niveau": 2,
+     "titre": "Pourquoi un cristal ionique casse",
+     "texte": "Un choc décale les plans d’une demi-période : des ions de même signe se retrouvent face à face et se repoussent. Le cristal clive au lieu de se déformer, là où un métal, dont la mer d’électrons est indifférente au décalage, se laisse étirer."
+    }
+   ]
+  }
+ ],
+ "pieges": [
+  {
+   "section": "s1",
+   "texte": "La charge formelle n’est pas la charge réelle, et ne suit pas l’électronégativité."
+  },
+  {
+   "section": "s1",
+   "texte": "Les éléments de la deuxième période ne dépassent jamais l’octet : pas d’hypervalence pour C, N, O, F."
+  },
+  {
+   "section": "s2",
+   "texte": "Liaisons polarisées n’entraîne pas molécule polaire : regarde d’abord la géométrie."
+  },
+  {
+   "section": "s2",
+   "texte": "Dans la VSEPR, une double ou triple liaison compte pour une seule direction."
+  },
+  {
+   "section": "s3",
+   "texte": "L’ordre des niveaux change entre [[ch(N2)]] et [[ch(O2)]] : vérifie le diagramme avant de remplir."
+  },
+  {
+   "section": "s4",
+   "texte": "Le cristal parfait n’existe pas : c’est un modèle, valable sur quelques dizaines de distances interatomiques."
+  },
+  {
+   "section": "s4",
+   "texte": "La compacité ne dépend ni du rayon ni du métal : elle ne dépend que du type de maille."
+  }
+ ],
+ "autotest": [
+  {
+   "section": "s1",
+   "question": "Combien de paires de valence pour [[ch(CO3^2-)]] ?",
+   "reponse": "[[ n_(ev) = 4 + 3 × 6 = 22 ]] et [[ q = −2 ]], donc [[ N_d = {22 + 2|2} = 12 ]] paires."
+  },
+  {
+   "section": "s2",
+   "question": "[[ch(SF6)]] est-elle polaire ?",
+   "reponse": "Non. Les six liaisons [[ch(S-F)]] sont très polarisées, mais la géométrie octaédrique les compense deux à deux."
+  },
+  {
+   "section": "s3",
+   "question": "Pourquoi [[ch(O2)]] est-elle attirée par un aimant, et pas [[ch(N2)]] ?",
+   "reponse": "[[ch(O2)]] a deux électrons célibataires dans ses orbitales [[ π^* ]] ; tous ceux de [[ch(N2)]] sont appariés."
+  },
+  {
+   "section": "s3",
+   "question": "Que vaut l’indice de liaison de [[ch(He2)]], et qu’en conclut-on ?",
+   "reponse": "[[ l = {2 − 2|2} = 0 ]] : la molécule n’existe pas, l’orbitale antiliante annule la liante."
+  },
+  {
+   "section": "s4",
+   "question": "Combien d’atomes appartiennent en propre à une maille cubique centrée ?",
+   "reponse": "[[ Z = 8 × {1|8} + 1 = 2 ]] : les huit sommets pour un, plus celui du centre."
+  },
+  {
+   "section": "s5",
+   "question": "Dans [[ch(NaCl)]], combien y a-t-il de sites octaédriques par maille, et combien sont occupés ?",
+   "reponse": "Quatre : un au centre et douze arêtes comptant chacune pour un quart. Tous sont occupés, d’où la formule [[ch(NaCl)]]."
+  }
+ ],
+ "points_incertitude": []
+}
+</script>
 <script id="exempleMemo" type="application/json">
 {"meta":{"titre":"Dynamique du point","matiere":"physique","niveau":"CPS 1","source":"cours de mécanique, chapitre 3","format":"memo"},
 "blocs":[
@@ -608,7 +1394,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 
 <!-- PROMPTS:DEBUT -->
 <script id="promptFiche" type="text/plain">
-## PROMPT LEMON — FICHE DE RÉVISION (v2.0)
+## PROMPT LEMON — FICHE DE RÉVISION (v2.2)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Ce fichier contient UN seul prompt pour les trois niveaux.
@@ -727,6 +1513,24 @@ Rubriques de forme (v2) — chacune remplace des paragraphes quand le contenu s'
   {"type":"mnemo","texte":"SOH CAH TOA : ..."}
 - vraifaux : un auto-test éclair, 2 à 5 affirmations. La réponse est cachée à l'écran.
   {"type":"vraifaux","items":[{"affirmation":"Le poids se mesure en kg.","reponse":false,"pourquoi":"C'est une force : en newtons."}]}
+- equation : une équation chimique ou une réaction, encadrée et centrée. Écrite en notation chimique (section 8), SANS [[ ]].
+  {"type":"equation","titre":"Énergie réticulaire","eq":["M(s) -> M(g)","M_aX_b(s) -> aM^(b+)(g) + bX^(a-)(g)"],"note":"facultative, 8 mots au plus"}
+  "eq" accepte une chaîne ou une liste de lignes (3 au plus). Réserve-la aux équations qu'on doit savoir écrire.
+- reperes : les ordres de grandeur à retenir, ceux qu'on doit pouvoir citer sans chercher. 3 à 6 entrées.
+  {"type":"reperes","titre":"Énergies de cohésion","entrees":[{"quoi":"Liaison covalente","valeur":"100 à 1000 kJ·mol⁻¹","note":"la plus forte"},{"quoi":"Liaison hydrogène","valeur":"20 à 50 kJ·mol⁻¹"}]}
+  "quoi" : 4 mots au plus. "valeur" : le nombre AVEC son unité. "note" : facultative, 5 mots au plus.
+- seuils : un critère chiffré qui décide d'un cas, tracé en bande graduée. Pour tout énoncé de la forme « si tel rapport est entre … et …, alors … ».
+  {"type":"seuils","grandeur":"[[r/R]] (cation sur anion)","bornes":["0,225","0,414","0,732"],"zones":["pas d'insertion","type ZnS","type NaCℓ","type CsCℓ"],"note":"facultative"}
+  Il y a toujours UNE zone de plus que de bornes, et les bornes vont en croissant. Les zones sont courtes : 5 mots au plus.
+- carte_type : les mêmes champs répétés pour 2 à 4 cas qu'on doit comparer ligne à ligne. Remplace un tableau quand les valeurs sont longues.
+  {"type":"carte_type","titre":"Les structures-types AB","champs":["Réseau des anions","Site du cation","Coordinence"],"cartes":[{"nom":"Type CsCℓ","valeurs":["cubique simple","cubique (tous)","[8-8]"]},{"nom":"Type NaCℓ","valeurs":["cubique faces centrées","octaédrique (tous)","[6-6]"]}]}
+  Chaque carte a exactement autant de "valeurs" que de "champs", dans le même ordre. 3 à 6 champs.
+- notation : la légende des signes du chapitre — pas des mots (c'est « vocabulaire »), des symboles et des conventions d'écriture.
+  {"type":"notation","titre":"Lire un schéma de Lewis","entrees":[{"signe":"⊕ ⊖","sens":"charge formelle, pas la charge réelle"},{"signe":"[[AX_nE_m]]","sens":"n liaisons, m doublets non liants"}]}
+  3 à 6 entrées. "sens" : 8 mots au plus.
+- limite : ce qu'un modèle rend, et ce qu'il n'explique pas. Une par modèle au plus, et seulement si la leçon pose la question.
+  {"type":"limite","titre":"Modèle de Lewis","rend":"Le décompte des doublets et les charges formelles.","echoue":"Le paramagnétisme de [[ch(O2)]].","issue":"la théorie des orbitales moléculaires."}
+  "issue" est facultative : ce vers quoi la leçon se tourne ensuite. 25 mots au plus par champ.
 
 Le site construit seul le plan du chapitre à partir des "titre" de sections : ne l'écris pas.
 
@@ -766,6 +1570,15 @@ SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'éléme
   "schema": {"type":"panneaux","x":[0,3],"nom_x":"t (s)","panneaux":[{"courbes":[{"f":"4.9t^2"}],"nom_y":"x (m)"},{"courbes":[{"f":"9.8t"}],"nom_y":"v (m/s)"}]}
   Deux à quatre repères qui partagent le même axe des temps.
 
+· Masse et ressort :
+  "schema": {"type":"ressort","sens":"horizontal","k":"k","masse":"m",
+             "etats":[{"nom":"à vide","l":1},{"nom":"écarté","l":1.4,"mesure":"x","forces":[{"nom":"vec(T)","angle":180,"l":1}]}],
+             "axe":{"nom":"x","origine":"O"}}
+  "sens" : "horizontal" (ressort fixé à un mur, états empilés) ou "vertical" (ressort pendu à un plafond, états côte à côte).
+  "etats" : 1 à 3 situations du MÊME ressort. "l" est la longueur RELATIVE à la longueur à vide : 1 à vide, 1,4 étiré, 0,6 comprimé (de 0,45 à 1,75). "mesure" nomme la cote entre la longueur à vide et la longueur actuelle ; le site trace le trait de repère et la double flèche.
+  "forces" se décrivent comme dans « forces » (angle en degrés, "l" relatif). "objet":"point" remplace le bloc par un point matériel.
+  "axe" dessine l'axe du mouvement, l'origine étant à la longueur à vide ; "origine_l" la déplace (1,3 pour une origine à la position d'équilibre).
+
 · Circuit électrique — décris sa STRUCTURE, le site le place :
   "schema": {"type":"circuit","source":{"c":"source_tension","nom":"E"},"courant":"I",
              "circuit":{"serie":[{"c":"resistance","nom":"R_1","valeur":"100 Ω"},
@@ -781,6 +1594,46 @@ SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'éléme
   Pour un circuit qui n'est ni série ni parallèle (pont de Wheatstone), et seulement dans ce cas, pose les composants sur une grille : "grille":[colonnes,lignes] et "composants":[{"de":[0,0],"a":[0,2],"c":"source_tension","nom":"E"}, …], coordonnées [colonne,ligne], ligne 0 en haut, chaque composant horizontal ou vertical. Annotations de grille : "noeuds", "masses", "courants", "tensions" ({"de":…,"a":…,"nom":…}), "maille" ({"sens":"horaire"}).
   Le site vérifie le circuit : un nœud en l'air, un schéma en morceaux ou l'absence de maille fermée sont signalés sous le schéma.
   Pour une équivalence ou une simplification pas à pas : "schema": {"type":"circuit","etapes":[ {…circuit 1…}, {…circuit 2…} ],"liens":["⇔"]}, chaque étape décrite comme ci-dessus.
+
+SCHÉMAS DE CHIMIE. Même principe : tu décris, le site trace.
+
+· Schéma de Lewis — un atome central, ses voisins, ses doublets :
+  "schema": {"type":"lewis","nom":"HNO_3","centre":{"atome":"N","charge":"+"},
+             "voisins":[{"atome":"O","liaison":2,"doublets":2},{"atome":"O","doublets":3,"charge":"-"},{"atome":"O","doublets":2,"suite":"H"}]}
+  "centre" : {"atome","doublets" (0 à 3),"charge" ("+" ou "-"),"lacune":true pour une case vide}. "voisins" : chacun a "atome", "liaison" (1, 2 ou 3 ; 1 par défaut), "doublets", "charge", et "suite" pour un atome de plus au bout (le H de O–H).
+  Le site place les directions, les points des doublets et les charges : ne donne aucune coordonnée. Compte tes électrons AVANT d'écrire : la somme des charges formelles vaut la charge de l'édifice.
+
+· Formes mésomères :
+  "schema": {"type":"mesomerie","formes":[{…même description qu'un lewis…},{…}]}
+  2 ou 3 formes, reliées par ↔. Pour montrer un déplacement de doublet, ajoute à une forme "fleches":[{"de":"1","vers":"2"}] : les numéros sont ceux des voisins dans l'ordre où tu les as écrits, "c" désigne le centre.
+
+· Géométrie VSEPR, en représentation de Cram :
+  "schema": {"type":"vsepr","formule":"AX3E1","centre":"N","ligands":"H","nom":"NH_3","angle":"107°"}
+  Donne seulement la formule AXnEm : le site connaît la figure de répulsion, place les liaisons, dessine le coin plein vers l'avant, les hachures vers l'arrière et les doublets, et écrit le nom de la géométrie. Formules reconnues : AX2E0, AX3E0, AX2E1, AX4E0, AX3E1, AX2E2, AX5E0, AX4E1, AX3E2, AX2E3, AX6E0, AX5E1, AX4E2.
+  "ligands" peut être une liste si les voisins diffèrent. "angle" est facultatif : il est tracé entre les deux premières liaisons.
+
+· Cases quantiques :
+  "schema": {"type":"cases","titre":"Soufre, état excité","sous_couches":[{"nom":"3s","e":1},{"nom":"3p","e":3},{"nom":"3d","e":2}]}
+  "e" est le nombre d'électrons de la sous-couche ; le nombre de cases se déduit de la lettre (s 1, p 3, d 5, f 7) ou s'impose par "cases". Le site applique la règle de Hund.
+
+· Maille cristalline, en perspective :
+  "schema": {"type":"maille","reseau":"CFC","motif":"Cu","tangence":"face","relation":"a√2 = 4R"}
+  "reseau" : "CS", "CC" ou "CFC". "sites" ajoute les sites interstitiels : "T" (tétraédriques), "O" (octaédriques) ou "C" (cubique) ; "sites_nombre":4 n'en occupe que quatre (sphalérite).
+  Pour un cristal ionique : "ions":{"reseau":"Cℓ⁻","sites":"Na⁺"} nomme les deux espèces dans la légende.
+  "tangence" trace la direction où les sphères se touchent : "arete", "face" (diagonale d'une face) ou "cube" (grande diagonale) ; "relation" écrit la relation le long de ce trait. "parametre":false retire la cote a.
+
+· Diagramme d'orbitales moléculaires :
+  "schema": {"type":"orbitales","molecule":"O2"}
+  Le site compte les électrons de valence, choisit l'ordre corrélé ou non corrélé, remplit les niveaux selon Hund, puis calcule l'indice de liaison et conclut diamagnétique ou paramagnétique. N'écris ni les niveaux ni la conclusion : vérifie seulement qu'elle correspond au cours.
+  Molécules diatomiques homonucléaires de H à Ne. "correle":true ou false force l'ordre ; "electrons" force le compte.
+
+· Empilement de couches compactes :
+  "schema": {"type":"empilement","sequence":"ABCABC","nom":"CFC","note":"compacité 74 %"}
+  "ABCABC" pour le cubique à faces centrées, "ABAB" pour l'hexagonal compact.
+
+· Diagramme de phases :
+  "schema": {"type":"phase","nom":"Eau","pente_fusion":"gauche"}
+  Trois domaines et trois courbes issues du point triple. "pente_fusion":"gauche" pour l'eau (la glace fond sous pression), "droite" sinon. "triple" et "critique" acceptent {"nom":"…","x":0.3,"y":0.35} pour déplacer et renommer les points ; "critique":false retire le point critique. "nom_solide", "nom_liquide", "nom_gaz" renomment les domaines.
 
 3) Le dessin, en dernier recours seulement. Si ni 1 ni 2 ne convient et que le schéma est vraiment nécessaire, dessine-le en SVG dans le champ "svg" : un seul élément <svg> avec un viewBox d'environ 200 sur 120 ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g ; aucun script, aucun attribut style, aucune image extérieure ; des textes de 11 unités, à distance des traits. Il sera affiché avec la mention « à vérifier ».
 
@@ -816,7 +1669,15 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - deux égalités côte à côte se séparent par « ; » : [[ v = g t ; z = {1|2} g t^2 ]]
 - symboles écrits directement : × · ± ≈ ≠ ≤ ≥ → ⇔ ∈ ∞ π Ω µ η ε Δ α β ℤ ℕ ℝ
 - les unités s'écrivent hors des [[ ]], juste après : [[ I = 2 ]] mA
-Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) ; les expressions des schémas sont en notation d'ordinateur (section 6).
+FORMULES CHIMIQUES. Une formule chimique s'écrit ch(...) à l'intérieur des [[ ]] : [[ch(H2SO4)]], [[ch(SO4^2-)]], [[ch(Ca(OH)2)]].
+- les indices s'écrivent collés : ch(H2O) donne H₂O ; un indice littéral prend un souligné : ch(M_aX_b).
+- la charge se colle au symbole : ch(Na+), ch(Cl-), ch(Ca2+), ou avec ^ : ch(SO4^2-), ch(M^(b+)).
+- l'état physique entre parenthèses : ch(H2O(l)), et aussi (s), (g), (aq).
+- les flèches : -> pour une réaction, <=> pour un équilibre, <-> entre deux formes mésomères.
+- le coefficient se met devant, séparé de rien : ch(2H2O -> 2H2 + O2) ; les signes + entre espèces prennent une espace de chaque côté.
+Les symboles d'éléments restent droits, c'est le site qui s'en charge. N'écris JAMAIS une formule chimique en texte nu : « NH_4Cℓ » hors de [[ ]] sera signalé comme une erreur.
+
+Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) ; le champ "eq" d'une equation est déjà en notation chimique (sans [[ ]] et sans ch) ; les expressions des schémas sont en notation d'ordinateur (section 6).
 
 =======================================
 9. VÉRIFIE AVANT DE RÉPONDRE
@@ -843,8 +1704,8 @@ Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) 
 
 Réglage propre : nombre de questions d'auto-test [0 à 5] (défaut : 3).
 
-Rubriques autorisées, et elles seules : definition, propriete, methode, formule_cle, tableau, variations, vocabulaire, ajout.
-Interdites : exemple, remarque, demonstration, exercice, confondre, erreur, mnemo, vraifaux.
+Rubriques autorisées, et elles seules : definition, propriete, methode, formule_cle, equation, reperes, seuils, tableau, carte_type, variations, vocabulaire, ajout.
+Interdites : exemple, remarque, notation, limite, demonstration, exercice, confondre, erreur, mnemo, vraifaux.
 Champ "niveau" : 1 pour tous les éléments, sans exception.
 
 Volume : 10 à 16 éléments, 18 au grand maximum (un tableau compte pour un). Ce nombre ne monte pas avec la longueur de la leçon : plus la leçon est longue, plus le tri se resserre. Le tri retire aussi les conséquences qu'on refait de tête en deux lignes. Un tableau qui remplace trois éléments fait gagner de la place : préfère-le.
@@ -867,9 +1728,9 @@ Longueurs :
 
 Réglages propres : alléger si la leçon est très longue [oui / non] (défaut : oui) ; nombre de questions d'auto-test [0 à 8] (défaut : 5).
 
-Rubriques autorisées, et elles seules : definition, propriete, methode, formule_cle, tableau, variations, vocabulaire, remarque, exemple, confondre, erreur, mnemo, vraifaux, ajout.
+Rubriques autorisées, et elles seules : toutes celles de la section 6, sauf demonstration et exercice.
 Interdites : demonstration et exercice. Ce niveau explique et fait manipuler, il ne démontre pas.
-Champ "niveau" : 1 pour definition, propriete, formule_cle, tableau, variations et vocabulaire ; 2 pour tout le reste.
+Champ "niveau" : 1 pour definition, propriete, formule_cle, equation, reperes, seuils, tableau, carte_type, variations et vocabulaire ; 2 pour tout le reste (notation et limite comprises).
 
 Volume : chaque définition et chaque propriété qui s'illustre a exactement UN exemple, de "priorite" 1 ; prends celui de la leçon s'il est bon, sinon écris-en un meilleur. Si « alléger » vaut oui et que la leçon est très longue, resserre sur les remarques secondaires et les exemples, jamais sur les énoncés.
 Pièges : 3 à 8. « essentiel » : 4 à 6 lignes. Schémas : partout où une image fait gagner du temps, sans dépasser un par notion. Un « vraifaux » par fiche au plus, en fin de section.
@@ -894,7 +1755,7 @@ Deux interdits : pas de phrase qui ne dit rien (« cette notion est importante �
 Réglages propres : programme ou concours visé (facultatif) ; démonstrations [toutes / seulement les propriétés importantes] (défaut : seulement les importantes) ; nombre d'exercices [0 à 5] (défaut : 3) ; nombre de questions d'auto-test [0 à 12] (défaut : 8).
 
 Rubriques autorisées : toutes celles de la section 6.
-Champ "niveau" : 1 pour definition, propriete, formule_cle, tableau, variations et vocabulaire ; 2 pour methode, remarque, exemple de priorité 1, confondre, erreur, mnemo, vraifaux et ajout ; 3 pour demonstration, exercice et exemple de priorité 2.
+Champ "niveau" : 1 pour definition, propriete, formule_cle, equation, reperes, seuils, tableau, carte_type, variations et vocabulaire ; 2 pour methode, remarque, notation, limite, exemple de priorité 1, confondre, erreur, mnemo, vraifaux et ajout ; 3 pour demonstration, exercice et exemple de priorité 2.
 
 Attendu en plus des autres niveaux :
 - une demonstration pour chaque propriété importante (champ "pour"). Si la leçon ne la démontre pas, écris-la, en commençant par « Démonstration ajoutée : » ; si tu ne sais pas la démontrer proprement, dis-le dans « points_incertitude » ;
@@ -1027,6 +1888,7 @@ Notation, la même partout :
 - racine : √(expression)
 - somme : ∑
 - vecteur : vec(F), vec(F_(ext))
+- formule chimique : ch(...) — ch(H2SO4), ch(SO4^2-), ch(Ca(OH)2), ch(Na+), ch(H2O(l)), ch(2H2 + O2 -> 2H2O)
 - symboles : utilise directement × · ≤ ≥ ≠ ≈ → ∞ α β θ ω Δ π
 N'écris jamais une formule avec une barre oblique pour une fraction (a/b) : écris {a|b}.
 
@@ -1154,7 +2016,9 @@ let compteurSchema=0;
 /* Étiquettes de schéma : R_1, U_(AB), a_t, 10^3 → vrais indices et exposants.
    Les [[ ]] n’ont pas cours ici : un schéma n’est pas une formule. */
 function texteSvg(s){
-  const t=String(s);let out="",i=0;
+  /* vec(P) → P surmonté d’une flèche : la flèche est posée au-dessus, en retrait */
+  const t=String(s).replace(/vec\(([^()]{1,12})\)/g,(m,x)=>"\u0001"+x+"\u0002");
+  let out="",i=0;
   while(i<t.length){
     const c=t[i];
     if((c==="_"||c==="^")&&i+1<t.length){
@@ -1165,6 +2029,12 @@ function texteSvg(s){
       out+=`<tspan font-size="78%" dy="${dy}">${esc(frag)}</tspan><tspan dy="${-dy}"></tspan>`;
       continue;
     }
+    if(c==="\u0001"){const j=t.indexOf("\u0002",i);const mot=t.slice(i+1,j<0?t.length:j);
+      i=(j<0?t.length:j+1);
+      const dx=-(mot.length*0.56+0.62)*0.5;      /* la flèche se centre sur le mot */
+      out+=esc(mot)+`<tspan dy="-5.4" dx="${(dx*11).toFixed(1)}" font-size="72%">→</tspan>`
+          +`<tspan dy="5.4" dx="${(-dx*11*0.1).toFixed(1)}"></tspan>`;
+      continue;}
     out+=esc(c);i++;
   }
   return out;
@@ -1263,8 +2133,10 @@ function schemaCourbe(d){
   }
   /* asymptotes */
   for(const as of (d.asymptotes||[])){
-    if(as.v!==undefined)o.push(`<path class="ax tir" d="M${px(+as.v).toFixed(1)} ${mh} V${H-mb}"/>`);
-    if(as.h!==undefined)o.push(`<path class="ax tir" d="M${mg} ${py(+as.h).toFixed(1)} H${W-md}"/>`);
+    if(as.v!==undefined){o.push(`<path class="ax tir" d="M${px(+as.v).toFixed(1)} ${mh} V${H-mb}"/>`);
+      if(as.nom)o.push(`<text class="lb" x="${(px(+as.v)+5).toFixed(1)}" y="${mh+11}" style="${HALO}">${texteSvg(as.nom)}</text>`);}
+    if(as.h!==undefined){o.push(`<path class="ax tir" d="M${mg} ${py(+as.h).toFixed(1)} H${W-md}"/>`);
+      if(as.nom)o.push(`<text class="lb" x="${W-md-3}" y="${(py(+as.h)-5).toFixed(1)}" text-anchor="end" style="${HALO}">${texteSvg(as.nom)}</text>`);}
   }
   /* courbes */
   courbes.forEach((c,n)=>{
@@ -1308,8 +2180,10 @@ function schemaCourbe(d){
   for(const pt of (d.points||[])){
     const x=+pt.x,y=pt.y!==undefined?+pt.y:courbes[0].fn(x);
     if(!Number.isFinite(y))continue;
-    o.push(`<circle class="pt" cx="${px(dansX(x)).toFixed(1)}" cy="${py(dansY(y)).toFixed(1)}" r="2.6"/>`);
-    if(pt.nom)o.push(`<text class="lb" x="${(px(dansX(x))+6).toFixed(1)}" y="${(py(dansY(y))-5).toFixed(1)}">${texteSvg(pt.nom)}</text>`);
+    const PX=px(dansX(x)),PY=py(dansY(y));
+    if(pt.pointilles)o.push(`<path class="ax tir" d="M${PX.toFixed(1)} ${PY.toFixed(1)} V${ay.toFixed(1)} M${PX.toFixed(1)} ${PY.toFixed(1)} H${ax.toFixed(1)}" stroke-width=".9"/>`);
+    o.push(`<circle class="pt" cx="${PX.toFixed(1)}" cy="${PY.toFixed(1)}" r="2.6"/>`);
+    if(pt.nom)o.push(`<text class="lb" x="${(PX+6).toFixed(1)}" y="${(PY-5).toFixed(1)}" style="${HALO}">${texteSvg(pt.nom)}</text>`);
   }
   const quoi=courbes.map(c=>c.nom||c.f).join(", ");
   return cadre(W,H,o.join(""),d.description||("Repère et courbe de "+quoi));
@@ -1941,9 +2815,548 @@ function schemaCircuit(d){
   return avecReserve(r.svg,r.reserve);
 }
 
+/* --- Ressort : masse accrochée, à vide, étirée ou comprimée --- */
+/* Le pas des spires suit la longueur : un ressort étiré se voit étiré. */
+function spires(x0,y0,x1,y1,amp,n){
+  const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+  const amorce=Math.min(11,L*0.14),util=L-2*amorce,pas=util/(2*n);
+  let p=`M${x0.toFixed(1)} ${y0.toFixed(1)} L${(x0+ux*amorce).toFixed(1)} ${(y0+uy*amorce).toFixed(1)}`;
+  for(let k=0;k<2*n;k++){
+    const d=amorce+pas*(k+1),e=(k%2?-1:1)*amp;
+    p+=` L${(x0+ux*d+nx*e).toFixed(1)} ${(y0+uy*d+ny*e).toFixed(1)}`;
+  }
+  p+=` L${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  return `<path d="${p}" stroke-width="1.3"/>`;
+}
+/* Cote à deux pointes, entre deux abscisses (ou deux ordonnées) */
+function cote(x1,y1,x2,y2,nom,cl){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,o=[];
+  o.push(`<path class="${cl||"ax"}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width=".9"/>`,
+         pointe(x1,y1,-ux,-uy,cl||"ax"),pointe(x2,y2,ux,uy,cl||"ax"));
+  if(nom)o.push(txSvg((x1+x2)/2+(Math.abs(uy)>0.5?13:0),(y1+y2)/2+(Math.abs(uy)>0.5?3.5:-6),nom,
+                      {cl:"lb",taille:10.5,style:HALO}));
+  return o.join("");
+}
+function schemaRessort(d){
+  const vertical=String(d.sens||"horizontal").startsWith("v");
+  const etats=(d.etats&&d.etats.length?d.etats:[{}]).slice(0,3);
+  const lg=e=>Math.min(Math.max(e.l===undefined?1:+e.l,0.45),1.75);
+  const o=[];
+  const objet=(x,y,nom)=>{
+    const w=d.objet==="point"?0:36,h=24;
+    if(!w)return ptSvg(x,y,4)+(nom?txSvg(x,y-11,nom,{taille:11}):"");
+    return `<rect x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w}" height="${h}" rx="3" stroke-width="1.5"/>`
+      +(nom?txSvg(x,y+4.4,nom,{taille:12}):"");
+  };
+  const forces=(x,y,liste,W,H)=>{
+    const fs=(liste||[]).filter(f=>f&&f.angle!==undefined);
+    if(!fs.length)return "";
+    const mx=Math.max(...fs.map(f=>Math.abs(+f.l||1)));
+    return fs.map((f,k)=>fleche(x,y,+f.angle,Math.abs(+f.l||1)/mx*41,
+      f.couleur||COULEURS[k%COULEURS.length],f.nom,{cote:true,max:[W,H]})).join("");
+  };
+
+  if(!vertical){
+    const W=330,L0=96,hb=86,xm=28;
+    const H=16+etats.length*hb+(d.axe?34:0);
+    etats.forEach((e,i)=>{
+      const cy=42+i*hb,L=L0*lg(e),xb=xm+L+22;
+      o.push(`<path class="ax" d="M${xm} ${cy-26} V${cy+26}" stroke-width="1.3"/>`,
+             hachures(xm,cy-26,xm,cy+26,-1,0,5));
+      o.push(spires(xm,cy,xm+L,cy,9,7));
+      o.push(`<path d="M${(xm+L).toFixed(1)} ${cy} H${(xb-18).toFixed(1)}" stroke-width="1.3"/>`);
+      o.push(objet(xb,cy,d.masse||""));
+      if(e.nom)o.push(txSvg(W-10,cy-30,e.nom,{cl:"lb",taille:11,ancre:"end"}));
+      if(i===0&&d.k)o.push(txSvg(xm+L/2,cy-17,d.k,{cl:"lb",taille:11,style:HALO}));
+      /* allongement par rapport à la longueur à vide */
+      if(Math.abs(lg(e)-1)>0.01){
+        o.push(`<path class="ax tir" d="M${(xm+L0).toFixed(1)} ${cy-22} V${cy+34}" stroke-width=".9"/>`);
+        o.push(cote(xm+L0,cy+30,xm+L,cy+30,e.mesure||""));
+      }
+      o.push(forces(xb,cy,e.forces,W,H));
+    });
+    if(d.axe){
+      const a=d.axe===true?{}:d.axe,y=H-24;
+      o.push(fleche(xm,y,0,W-xm-14,"ax",a.nom||"x",{fin:true,ecart:7,max:[W,H]}));
+      const xo=xm+L0*(a.origine_l===undefined?1:+a.origine_l);
+      o.push(`<path class="ax" d="M${xo.toFixed(1)} ${y-4} V${y+4}" stroke-width="1"/>`,
+             txSvg(xo,y+14,a.origine||"O",{cl:"lb",taille:10.5}));
+    }
+    return cadre(W,H,o.join(""),d.description||"Masse et ressort");
+  }
+
+  const col=Math.max(108,Math.min(150,330/etats.length)),W=col*etats.length,H=252,y0=26,L0=96;
+  etats.forEach((e,i)=>{
+    const cx=col*(i+0.5),L=L0*lg(e),yb=y0+L+20;
+    o.push(`<path class="ax" d="M${cx-30} ${y0} H${cx+30}" stroke-width="1.3"/>`,
+           hachures(cx-30,y0,cx+30,y0,0,-1,5));
+    o.push(spires(cx,y0,cx,y0+L,9,7));
+    o.push(`<path d="M${cx} ${(y0+L).toFixed(1)} V${(yb-12).toFixed(1)}" stroke-width="1.3"/>`);
+    o.push(objet(cx,yb,d.masse||""));
+    if(e.nom)o.push(txSvg(cx,H-7,e.nom,{cl:"lb",taille:11,style:HALO}));
+    if(i===0&&d.k)o.push(txSvg(cx-22,y0+L/2,d.k,{cl:"lb",taille:11,ancre:"end",style:HALO}));
+    if(Math.abs(lg(e)-1)>0.01){
+      o.push(`<path class="ax tir" d="M${cx-10} ${(y0+L0).toFixed(1)} H${(cx+42).toFixed(1)}" stroke-width=".9"/>`);
+      o.push(cote(cx+34,y0+L0,cx+34,y0+L,e.mesure||""));
+    }
+    o.push(forces(cx,yb,e.forces,W,H));
+  });
+  if(d.axe){
+    const a=d.axe===true?{}:d.axe,x=10;
+    o.push(fleche(x,y0+6,-90,H-y0-28,"ax",a.nom||"x",{fin:true,ecart:8,max:[W,H]}));
+    const yo=y0+L0*(a.origine_l===undefined?1:+a.origine_l);
+    o.push(`<path class="ax" d="M${x-4} ${yo.toFixed(1)} H${x+4}" stroke-width="1"/>`,
+           txSvg(x+12,yo+3.5,a.origine||"O",{cl:"lb",taille:10.5,ancre:"start"}));
+  }
+  return cadre(W,H,o.join(""),d.description||"Masse et ressort",
+               `width:min(${Math.round(W*1.05)}px,100%)`);
+}
+
+/* ======================= SCHÉMAS DE CHIMIE =======================
+   Tous se déduisent d’une description courte : le site place et dessine. */
+
+const HALO="paint-order:stroke;stroke:#fff;stroke-width:3.2px;stroke-linejoin:round";
+const ptSvg=(x,y,r)=>`<circle class="pt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r||1.7}"/>`;
+const txSvg=(x,y,t,o)=>{o=o||{};
+  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${o.ancre||"middle"}"`
+    +` font-size="${o.taille||12.5}"${o.cl?` class="${o.cl}"`:""}`
+    +`${o.style?` style="${o.style}"`:""}>${texteSvg(t)}</text>`;};
+/* Doublet non liant : deux points, posés en travers de leur direction */
+function doublet(x,y,ang,d){
+  const ux=Math.cos(ang*DEG),uy=-Math.sin(ang*DEG),nx=-uy,ny=ux,e=2.9;
+  const cx=x+ux*(d||15),cy=y+uy*(d||15);
+  return ptSvg(cx+nx*e,cy+ny*e)+ptSvg(cx-nx*e,cy-ny*e);
+}
+/* Charge formelle : ⊕ ou ⊖ posé à côté de l’atome */
+function chargeSvg(x,y,c){
+  const t=String(c).trim();if(!t)return "";
+  const signe=/^-|−/.test(t)?"−":"+";
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.4" stroke-width="1"/>`
+    +txSvg(x,y+3.3,signe,{taille:9.5});
+}
+/* Liaison simple, double ou triple entre deux points */
+function liaison(x1,y1,x2,y2,ordre,cl){
+  const L=Math.hypot(x2-x1,y2-y1)||1,nx=-(y2-y1)/L,ny=(x2-x1)/L,o=[];
+  const n=Math.min(Math.max(+ordre||1,1),3),e=2.6;
+  for(let k=0;k<n;k++){
+    const d=(k-(n-1)/2)*e;
+    o.push(`<path class="${cl||""}" d="M${(x1+nx*d).toFixed(1)} ${(y1+ny*d).toFixed(1)}`
+      +` L${(x2+nx*d).toFixed(1)} ${(y2+ny*d).toFixed(1)}" stroke-width="1.35"/>`);
+  }
+  return o.join("");
+}
+
+/* --- 1. Schéma de Lewis : un atome central, ses voisins, ses doublets --- */
+function placesLewis(nv,nd){
+  const n=nv+nd;if(!n)return{voisins:[],doublets:[]};
+  const pas=360/n,depart=(n%2===0)?0:90;
+  const slots=[];for(let k=0;k<n;k++)slots.push((depart+k*pas+360)%360);
+  /* les doublets montent, les voisins gardent l’horizontale quand ils sont plusieurs */
+  let libres=slots.map((a,i)=>i);
+  let candidats=libres.filter(i=>!(nv>=2&&(Math.abs(slots[i])<1||Math.abs(slots[i]-180)<1)));
+  if(candidats.length<nd)candidats=libres.slice();
+  const versHaut=x=>Math.abs(((slots[x]-90+180+360)%360)-180);   /* 0 = vers le haut */
+  candidats.sort((a,b)=>versHaut(a)-versHaut(b));
+  const pourD=candidats.slice(0,nd);
+  const pourV=libres.filter(i=>!pourD.includes(i));
+  return{voisins:pourV.map(i=>slots[i]),doublets:pourD.map(i=>slots[i])};
+}
+function unLewis(d,W,H){
+  const o=[],cx=W/2,cy=H/2,R=Math.min(W,H)*0.27;
+  const c=typeof d.centre==="string"?{atome:d.centre}:(d.centre||{});
+  const vs=(d.voisins||[]).filter(Boolean);
+  if(!c.atome)throw new Error("« centre » manquant dans le schéma de Lewis");
+  const nd=Math.max(0,+c.doublets||0);
+  const pl=placesLewis(vs.length,nd+(c.lacune?1:0));
+  const angV=pl.voisins,angD=pl.doublets.slice(0,nd);
+  const angL=c.lacune?pl.doublets[nd]:null;
+  const rayon=a=>{const u=Math.abs(Math.cos(a*DEG));return 9+4*u;};  /* place pour le texte */
+
+  vs.forEach((v,k)=>{
+    const a=angV[k]===undefined?0:angV[k];
+    const ux=Math.cos(a*DEG),uy=-Math.sin(a*DEG);
+    const x1=cx+ux*rayon(a),y1=cy+uy*rayon(a),x2=cx+ux*(R-11),y2=cy+uy*(R-11);
+    o.push(liaison(x1,y1,x2,y2,v.liaison||1));
+    const ax=cx+ux*R,ay=cy+uy*R;
+    o.push(txSvg(ax,ay+4.2,v.atome||"X"));
+    if(v.charge){const b=(a+90)*DEG;        /* du côté laissé libre par les doublets */
+      o.push(chargeSvg(ax+Math.cos(b)*19,ay-Math.sin(b)*19,v.charge));}
+    /* doublets du voisin : répartis du côté opposé à la liaison */
+    const ndv=Math.max(0,+v.doublets||0);
+    for(let i=0;i<Math.min(ndv,3);i++)o.push(doublet(ax,ay,a-i*62,13.5));
+    if(v.suite){                                   /* un atome de plus au bout (O–H) */
+      const b=a+(v.angle_suite===undefined?-55:+v.angle_suite);
+      const vx=Math.cos(b*DEG),vy=-Math.sin(b*DEG);
+      o.push(liaison(ax+vx*11,ay+vy*11,ax+vx*23,ay+vy*23,1),
+             txSvg(ax+vx*32,ay+vy*32+4.2,v.suite));
+    }
+  });
+  angD.forEach(a=>o.push(doublet(cx,cy,a,16)));
+  if(angL!==null&&angL!==undefined){
+    const ux=Math.cos(angL*DEG),uy=-Math.sin(angL*DEG);
+    o.push(`<rect x="${(cx+ux*17-5).toFixed(1)}" y="${(cy+uy*17-3.6).toFixed(1)}" width="10" height="7.2" rx="1.4" stroke-width="1.1"/>`);
+  }
+  o.push(txSvg(cx,cy+4.6,c.atome,{taille:13.5}));
+  if(c.charge)o.push(chargeSvg(cx+13,cy-13,c.charge));
+  if(d.nom)o.push(txSvg(W/2,H-6,d.nom,{cl:"lb",taille:11}));
+  /* flèches courbes de transfert, pour la mésomérie */
+  (d.fleches||[]).forEach(f=>{
+    const pos=q=>{
+      const t=String(q||"").trim();
+      if(t==="c"||t==="centre")return[cx,cy-R*0.42];
+      const i=parseInt(t,10)-1,a=angV[i];
+      if(isNaN(i)||a===undefined)return[cx,cy];
+      return[cx+Math.cos(a*DEG)*R*0.6,cy-Math.sin(a*DEG)*R*0.6];
+    };
+    const[x1,y1]=pos(f.de),[x2,y2]=pos(f.vers);
+    const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
+    const qx=mx-dy/L*16,qy=my+dx/L*16;
+    o.push(`<path class="co" d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="1.1"/>`);
+    const tx=x2-qx,ty=y2-qy,T=Math.hypot(tx,ty)||1;
+    o.push(pointe(x2,y2,tx/T,ty/T,"co"));
+  });
+  return o.join("");
+}
+function schemaLewis(d){
+  const W=300,H=d.hauteur?+d.hauteur:230;
+  return cadre(W,H,unLewis(d,W,H),d.description||("Schéma de Lewis"+(d.nom?" de "+d.nom:"")));
+}
+/* --- 2. Formes mésomères côte à côte --- */
+function schemaMesomerie(d){
+  const formes=(d.formes||[]).slice(0,3);
+  if(formes.length<2)throw new Error("la mésomérie demande au moins deux « formes »");
+  const parts=[];
+  formes.forEach((f,k)=>{
+    if(k)parts.push(`<span class="lien">↔</span>`);
+    parts.push(cadre(240,200,unLewis(f,240,200),f.description||"forme mésomère"));
+  });
+  return `<div class="meso">${parts.join("")}</div>`;
+}
+
+/* --- 3. Géométrie VSEPR, en représentation de Cram --- */
+const VSEPR={
+  "AX2E0":[[0,"p"],[180,"p"]],
+  "AX3E0":[[90,"p"],[210,"p"],[330,"p"]],
+  "AX2E1":[[150,"p"],[30,"p"],[270,"e"]],
+  "AX4E0":[[145,"p"],[35,"p"],[250,"r"],[310,"v"]],
+  "AX3E1":[[200,"p"],[340,"p"],[278,"v"],[90,"e"]],
+  "AX2E2":[[215,"p"],[325,"p"],[118,"e"],[62,"e"]],
+  "AX5E0":[[90,"p"],[270,"p"],[0,"p"],[157,"r"],[203,"v"]],
+  "AX4E1":[[90,"p"],[270,"p"],[157,"r"],[203,"v"],[0,"e"]],
+  "AX3E2":[[90,"p"],[270,"p"],[0,"p"],[157,"e"],[203,"e"]],
+  "AX2E3":[[90,"p"],[270,"p"],[0,"e"],[157,"e"],[203,"e"]],
+  "AX6E0":[[90,"p"],[270,"p"],[0,"p"],[180,"p"],[325,"v"],[145,"r"]],
+  "AX5E1":[[90,"p"],[0,"p"],[180,"p"],[325,"v"],[145,"r"],[270,"e"]],
+  "AX4E2":[[0,"p"],[180,"p"],[325,"v"],[145,"r"],[90,"e"],[270,"e"]]
+};
+const NOM_VSEPR={"AX2E0":"linéaire","AX3E0":"triangulaire plane","AX2E1":"coudée",
+  "AX4E0":"tétraédrique","AX3E1":"pyramidale à base triangulaire","AX2E2":"coudée",
+  "AX5E0":"bipyramidale à base triangulaire","AX4E1":"tétraédrique irrégulière (papillon)",
+  "AX3E2":"en T","AX2E3":"linéaire","AX6E0":"octaédrique","AX5E1":"pyramidale à base carrée",
+  "AX4E2":"carrée plane"};
+/* liaison vers l’avant : un coin plein ; vers l’arrière : des hachures */
+function coin(x1,y1,x2,y2){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,e=3.6;
+  return `<polygon style="fill:currentColor;stroke:none" points="${x1.toFixed(1)} ${y1.toFixed(1)} `
+    +`${(x2+nx*e).toFixed(1)} ${(y2+ny*e).toFixed(1)} ${(x2-nx*e).toFixed(1)} ${(y2-ny*e).toFixed(1)}"/>`;
+}
+function hachure(x1,y1,x2,y2){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,n=5,o=[];
+  for(let k=1;k<=n;k++){
+    const u=k/(n+0.2),e=1.2+3.1*u,x=x1+dx*u,y=y1+dy*u;
+    o.push(`<path d="M${(x+nx*e).toFixed(1)} ${(y+ny*e).toFixed(1)} L${(x-nx*e).toFixed(1)} ${(y-ny*e).toFixed(1)}" stroke-width="1.2"/>`);
+  }
+  return o.join("");
+}
+function schemaVsepr(d){
+  const W=300,H=230,o=[],cx=W/2,cy=H/2-6,R=64;
+  const cle=String(d.formule||"").replace(/\s/g,"").toUpperCase();
+  const g=VSEPR[cle];
+  if(!g)throw new Error("formule VSEPR inconnue : "+(d.formule||"(vide)"));
+  const lig=d.ligands===undefined?"X":d.ligands;
+  const noms=Array.isArray(lig)?lig:null;
+  let k=0;const dirs=[];
+  for(const[a,mode] of g){
+    const ux=Math.cos(a*DEG),uy=-Math.sin(a*DEG);
+    const x1=cx+ux*13,y1=cy+uy*13,x2=cx+ux*(R-12),y2=cy+uy*(R-12);
+    if(mode==="e"){o.push(doublet(cx,cy,a,22));continue;}
+    dirs.push(a);
+    if(mode==="v")o.push(coin(x1,y1,x2,y2));
+    else if(mode==="r")o.push(hachure(x1,y1,x2,y2));
+    else o.push(liaison(x1,y1,x2,y2,1));
+    o.push(txSvg(cx+ux*R,cy+uy*R+4.2,noms?(noms[k]||"X"):lig));
+    k++;
+  }
+  o.push(txSvg(cx,cy+4.6,d.centre||"A",{taille:13.5}));
+  if(d.charge)o.push(chargeSvg(cx+14,cy-14,d.charge));
+  /* angle entre les deux premières liaisons tracées */
+  if(d.angle&&dirs.length>=2){
+    const r=28,a1=dirs[0],a2=dirs[1];
+    const p=(a)=>[cx+Math.cos(a*DEG)*r,cy-Math.sin(a*DEG)*r];
+    let e=((a2-a1)%360+360)%360,d1=a1,d2=a2;
+    if(e>180){e=360-e;d1=a2;d2=a1;}
+    const[x1,y1]=p(d1),[x2,y2]=p(d2);
+    o.push(`<path class="ax" d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width=".9"/>`);
+    const am=d1+e/2;
+    o.push(txSvg(cx+Math.cos(am*DEG)*(r+14),cy-Math.sin(am*DEG)*(r+14)+3.5,d.angle,{cl:"lb",taille:10.5,style:HALO}));
+  }
+  const sous=[cle,NOM_VSEPR[cle]].filter(Boolean).join(" · ");
+  o.push(txSvg(W/2,H-6,d.nom?d.nom+" — "+sous:sous,{cl:"lb",taille:10.5}));
+  return cadre(W,H,o.join(""),d.description||("Géométrie "+sous));
+}
+
+/* --- 4. Cases quantiques --- */
+const NB_CASES={s:1,p:3,d:5,f:7};
+function schemaCases(d){
+  const groupes=(d.sous_couches||[]).filter(Boolean);
+  if(!groupes.length)throw new Error("« sous_couches » manquant");
+  const c=22,ec=4,ecg=20,o=[];
+  let total=0;groupes.forEach(g=>{total+=(+g.cases||NB_CASES[String(g.nom||"").slice(-1)]||1);});
+  const W=Math.max(180,total*(c+ec)+groupes.length*ecg+30),H=d.titre?84:68;
+  let x=(W-(total*(c+ec)-ec+(groupes.length-1)*ecg))/2;
+  const y=d.titre?40:28;
+  groupes.forEach(g=>{
+    const nb=+g.cases||NB_CASES[String(g.nom||"").slice(-1)]||1;
+    let e=Math.max(0,Math.min(+g.e||0,2*nb));
+    const occ=new Array(nb).fill(0);
+    for(let k=0;k<nb&&e>0;k++){occ[k]=1;e--;}          /* règle de Hund */
+    for(let k=0;k<nb&&e>0;k++){occ[k]=2;e--;}
+    const x0=x;
+    for(let k=0;k<nb;k++){
+      o.push(`<rect x="${x.toFixed(1)}" y="${y}" width="${c}" height="${c}" rx="2" stroke-width="1.2"/>`);
+      if(occ[k]>=1)o.push(txSvg(x+c/2-(occ[k]===2?4.6:0),y+c-5.5,"↑",{taille:13}));
+      if(occ[k]===2)o.push(txSvg(x+c/2+4.6,y+c-5.5,"↓",{taille:13}));
+      x+=c+ec;
+    }
+    o.push(txSvg(x0+(nb*(c+ec)-ec)/2,y+c+14,g.nom||"",{cl:"lb",taille:11}));
+    x+=ecg-ec;
+  });
+  if(d.titre)o.push(txSvg(W/2,20,d.titre,{taille:12}));
+  return cadre(W,H,o.join(""),d.description||"Cases quantiques",`width:min(${Math.round(W*1.05)}px,100%)`);
+}
+
+/* --- 5. Maille cristalline, en perspective cavalière --- */
+const RESEAUX={
+  CS:[[0,0,0]],
+  CC:[[0,0,0],[.5,.5,.5]],
+  CFC:[[0,0,0],[.5,.5,0],[.5,0,.5],[0,.5,.5]]
+};
+function noeudsMaille(reseau){
+  const base=RESEAUX[reseau];if(!base)throw new Error("réseau inconnu : "+reseau);
+  const pts=[],vu=new Set();
+  const ajout=(x,y,z)=>{const c=[x,y,z].map(v=>+v.toFixed(3)).join("|");
+    if(!vu.has(c)&&x>=-0.001&&x<=1.001&&y>=-0.001&&y<=1.001&&z>=-0.001&&z<=1.001){vu.add(c);pts.push([x,y,z]);}};
+  for(const[a,b,c] of base)
+    for(const dx of [0,1])for(const dy of [0,1])for(const dz of [0,1])
+      ajout(a+dx>1?a:a+dx,b+dy>1?b:b+dy,c+dz>1?c:c+dz);
+  /* les faces et le centre ne se répètent pas : on repart des positions propres */
+  if(reseau==="CFC"){
+    const p=[];const v2=new Set();
+    const add=(x,y,z)=>{const c=[x,y,z].join("|");if(!v2.has(c)){v2.add(c);p.push([x,y,z]);}};
+    for(const dx of [0,1])for(const dy of [0,1])for(const dz of [0,1])add(dx,dy,dz);
+    add(.5,.5,0);add(.5,.5,1);add(.5,0,.5);add(.5,1,.5);add(0,.5,.5);add(1,.5,.5);
+    return p;
+  }
+  if(reseau==="CC"){
+    const p=[];for(const dx of [0,1])for(const dy of [0,1])for(const dz of [0,1])p.push([dx,dy,dz]);
+    p.push([.5,.5,.5]);return p;
+  }
+  const p=[];for(const dx of [0,1])for(const dy of [0,1])for(const dz of [0,1])p.push([dx,dy,dz]);
+  return p;
+}
+const SITES={
+  T:[[.25,.25,.25],[.75,.25,.25],[.25,.75,.25],[.75,.75,.25],
+     [.25,.25,.75],[.75,.25,.75],[.25,.75,.75],[.75,.75,.75]],
+  O:[[.5,.5,.5],[.5,0,0],[.5,1,0],[.5,0,1],[.5,1,1],[0,.5,0],[1,.5,0],[0,.5,1],[1,.5,1],
+     [0,0,.5],[1,0,.5],[0,1,.5],[1,1,.5]],
+  C:[[.5,.5,.5]]
+};
+function schemaMaille(d){
+  const W=300,H=250,a=150,k=0.46,th=34*DEG,o=[];
+  const reseau=String(d.reseau||"CFC").toUpperCase().replace(/\s/g,"");
+  const ox=58,oy=H-52;
+  const proj=(x,y,z)=>[ox+x*a+z*a*k*Math.cos(th),oy-y*a-z*a*k*Math.sin(th)];
+  const prof=(x,y,z)=>z*2+y*0.4-x*0.1;
+  /* les douze arêtes */
+  const coins=[];for(const z of[0,1])for(const y of[0,1])for(const x of[0,1])coins.push([x,y,z]);
+  const aretes=[];
+  coins.forEach((p,i)=>coins.forEach((q,j)=>{
+    if(j<=i)return;
+    const dd=Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])+Math.abs(p[2]-q[2]);
+    if(Math.abs(dd-1)<1e-6)aretes.push([p,q]);}));
+  aretes.forEach(([p,q])=>{
+    const[x1,y1]=proj(...p),[x2,y2]=proj(...q);
+    const cache=(p[2]===0&&q[2]===0)&&!(p[1]===0&&q[1]===0)&&!(p[0]===0&&q[0]===0);
+    o.push(`<path class="ax${cache?" tir":""}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width=".9"/>`);
+  });
+  /* tangence demandée : la direction où les sphères se touchent */
+  const TANG={arete:[[0,0,1],[1,0,1]],face:[[0,0,1],[1,1,1]],cube:[[0,0,0],[1,1,1]]};
+  if(d.tangence&&TANG[d.tangence]){
+    const[p,q]=TANG[d.tangence];const[x1,y1]=proj(...p),[x2,y2]=proj(...q);
+    o.push(`<path class="co" d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="1.3"/>`);
+    if(d.relation)o.push(txSvg((x1+x2)/2+8,(y1+y2)/2-7,d.relation,{cl:"lb",taille:10.5,style:"fill:var(--co);"+HALO}));
+  }
+  /* sphères : les plus lointaines d’abord */
+  const boules=[];
+  noeudsMaille(reseau).forEach(p=>boules.push({p,r:10,cl:"a"}));
+  const dsites=d.sites?String(d.sites).toUpperCase():"";
+  let lieux=SITES[dsites]||[];
+  if(d.sites_nombre&&+d.sites_nombre<lieux.length){
+    const n=+d.sites_nombre;
+    /* un sur deux : on garde ceux dont les coordonnées s’alternent (tétraèdre) */
+    const alt=lieux.filter((p,i)=>[0,3,5,6].includes(i));
+    lieux=(n===4&&alt.length===4)?alt:lieux.slice(0,n);
+  }
+  lieux.forEach(p=>boules.push({p,r:6,cl:"b"}));
+  boules.sort((u,v)=>prof(...u.p)-prof(...v.p));
+  boules.forEach(b=>{
+    const[x,y]=proj(...b.p);
+    o.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b.r}" stroke-width="1.2"`
+      +` style="fill:${b.cl==="a"?"#dce6f5":"#f6e6d5"};stroke:${b.cl==="a"?"var(--cb)":"var(--co)"}"/>`);
+  });
+  /* paramètre de maille */
+  if(d.parametre!==false){
+    const[x1,y1]=proj(0,0,1),[x2,y2]=proj(1,0,1);
+    o.push(`<path class="ax" d="M${x1.toFixed(1)} ${(y1+15).toFixed(1)} H${x2.toFixed(1)}" stroke-width=".8"/>`,
+           pointe(x1,y1+15,-1,0,"ax"),pointe(x2,y2+15,1,0,"ax"),
+           txSvg((x1+x2)/2,y1+28,d.nom_parametre||"a",{cl:"lb",taille:11}));
+  }
+  const leg=[];
+  if(d.motif||d.ions)leg.push(`<tspan style="fill:var(--cb)">●</tspan> ${esc(d.motif||(d.ions&&d.ions.reseau)||"")}`);
+  if(dsites&&(d.ions&&d.ions.sites||d.motif_sites))
+    leg.push(`<tspan style="fill:var(--co)">●</tspan> ${esc((d.ions&&d.ions.sites)||d.motif_sites)} (sites ${esc(dsites)})`);
+  if(leg.length)o.push(`<text x="${W/2}" y="${H-6}" text-anchor="middle" class="lb" font-size="10.5">${leg.join("   ")}</text>`);
+  return cadre(W,H,o.join(""),d.description||("Maille "+reseau));
+}
+
+/* --- 6. Diagramme d’orbitales moléculaires --- */
+const VALENCE={H:1,He:2,Li:1,Be:2,B:3,C:4,N:5,O:6,F:7,Ne:8};
+function schemaOrbitales(d){
+  const W=330,H=268,o=[];
+  const mol=String(d.molecule||"").replace(/[\s₂2]/g,"")||"O";
+  const el=mol.charAt(0).toUpperCase()+mol.slice(1).toLowerCase();
+  if(VALENCE[el]===undefined&&d.electrons===undefined)
+    throw new Error("molécule inconnue : "+(d.molecule||"")+" — donne « electrons »");
+  const ne=d.electrons!==undefined?+d.electrons:2*VALENCE[el];
+  const correle=d.correle!==undefined?!!d.correle:(VALENCE[el]<=5);
+  /* niveaux du bas vers le haut : nom, places, liant(+1) ou antiliant(−1) */
+  const niveaux=correle
+    ?[["σ_s",2,1],["σ_s^*",2,-1],["π_x π_y",4,1],["σ_z",2,1],["π_x^* π_y^*",4,-1],["σ_z^*",2,-1]]
+    :[["σ_s",2,1],["σ_s^*",2,-1],["σ_z",2,1],["π_x π_y",4,1],["π_x^* π_y^*",4,-1],["σ_z^*",2,-1]];
+  let reste=ne,n=0,na=0;
+  const rempli=niveaux.map(([nom,places,sg])=>{
+    const q=Math.min(places,reste);reste-=q;
+    if(sg>0)n+=q;else na+=q;
+    return{nom,places,q,sg};
+  });
+  const bas=H-44,haut=36,pas=(bas-haut)/(niveaux.length-1);
+  const xc=W/2,lo=46,lw=26;
+  /* niveaux atomiques, à gauche et à droite */
+  const y2s=bas+6,y2p=haut+pas*1.4;
+  [[lo,-1],[W-lo,1]].forEach(([x,s])=>{
+    o.push(`<path class="ax" d="M${x-lw/2} ${y2s} h${lw}" stroke-width="1.3"/>`,
+           txSvg(x+s*(lw/2+10),y2s+4,"2s",{cl:"lb",taille:10.5,ancre:s<0?"end":"start"}));
+    const lp=9,ep=2,tot=3*lp+2*ep;
+    for(let k=0;k<3;k++)
+      o.push(`<path class="ax" d="M${(x-tot/2+k*(lp+ep)).toFixed(1)} ${y2p} h${lp}" stroke-width="1.3"/>`);
+    o.push(txSvg(x+s*(tot/2+9),y2p+4,"2p",{cl:"lb",taille:10.5,ancre:s<0?"end":"start"}));
+  });
+  /* niveaux moléculaires */
+  rempli.forEach((niv,i)=>{
+    const y=bas-i*pas,large=niv.places===4;
+    const seg=large?[[xc-34,xc-6],[xc+6,xc+34]]:[[xc-19,xc+19]];
+    seg.forEach(([x1,x2])=>o.push(`<path d="M${x1} ${y} H${x2}" stroke-width="1.5"/>`));
+    o.push(txSvg(xc+(large?52:36),y+4,niv.nom,{cl:"lb",taille:10.5,ancre:"start"}));
+    /* électrons : Hund sur les niveaux dégénérés */
+    const parcases=large?[0,0]:[0];
+    let q=niv.q,cases=large?2:1;
+    for(let k=0;k<cases&&q>0;k++){parcases[k]++;q--;}
+    for(let k=0;k<cases&&q>0;k++){parcases[k]++;q--;}
+    parcases.forEach((nb,k)=>{
+      const[x1,x2]=seg[k],xm=(x1+x2)/2;
+      if(nb>=1)o.push(txSvg(xm-(nb===2?4.6:0),y-3,"↑",{taille:12.5}));
+      if(nb===2)o.push(txSvg(xm+4.6,y-3,"↓",{taille:12.5}));
+    });
+    /* traits de correspondance vers les OA */
+    const ya=i<2?y2s:y2p;
+    [[lo+lw/2,xc-(large?34:19)],[W-lo-lw/2,xc+(large?34:19)]].forEach(([xa,xm])=>
+      o.push(`<path class="gr tir" d="M${xa} ${ya} L${xm} ${y}" stroke-width=".7"/>`));
+  });
+  const indice=(n-na)/2;
+  const para=rempli.some(niv=>niv.places===4?(niv.q%4!==0):(niv.q===1));
+  o.push(txSvg(W/2,16,(d.nom||mol+"₂")+(correle?" — diagramme corrélé":" — diagramme non corrélé"),{taille:11.5}));
+  o.push(txSvg(W/2,H-6,`indice de liaison ${fmtNb(indice)} · ${para?"paramagnétique":"diamagnétique"}`,
+               {cl:"lb",taille:10.5}));
+  return cadre(W,H,o.join(""),d.description||"Diagramme d’orbitales moléculaires");
+}
+
+/* --- 7. Empilement de couches compactes --- */
+function schemaEmpilement(d){
+  const W=300,H=215,o=[];
+  const seq=String(d.sequence||"ABCABC").toUpperCase().replace(/[^ABC]/g,"");
+  const couches=[...new Set(seq.split(""))].slice(0,3);
+  const r=19,dx=2*r,dy=r*Math.sqrt(3);
+  const TEINTES={A:["#dce6f5","var(--cb)"],B:["#f6e6d5","var(--co)"],C:["#dfeee2","var(--cv)"]};
+  const DEC={A:[0,0],B:[r,dy/3],C:[0,2*dy/3]};
+  const cx=W/2-18,cy=H/2-12;
+  couches.forEach(nom=>{
+    const[fond,trait]=TEINTES[nom]||TEINTES.A,[ex,ey]=DEC[nom]||[0,0];
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+      const x=cx+ex+i*dx+(j%2?r:0),y=cy+ey+j*dy;
+      if(Math.hypot(x-cx-ex,y-cy-ey)>70)continue;
+      o.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" stroke-width="1.2"`
+        +` style="fill:${fond};fill-opacity:.72;stroke:${trait}"/>`);
+    }
+  });
+  /* légende */
+  couches.forEach((nom,k)=>{
+    const y=46+k*26,x=W-74;
+    const[fond,trait]=TEINTES[nom]||TEINTES.A;
+    o.push(`<circle cx="${x}" cy="${y-4}" r="8" stroke-width="1.2" style="fill:${fond};stroke:${trait}"/>`,
+           txSvg(x+15,y,"couche "+nom,{cl:"lb",taille:10.5,ancre:"start"}));
+  });
+  o.push(txSvg(W/2,18,d.nom?d.nom+" — "+seq:seq,{taille:12}));
+  if(d.note)o.push(txSvg(W/2,H-8,d.note,{cl:"lb",taille:10.5}));
+  return cadre(W,H,o.join(""),d.description||("Empilement "+seq));
+}
+
+/* --- 8. Diagramme de phases --- */
+function schemaPhase(d){
+  const W=320,H=235,mg=40,md=18,mh=20,mb=34,o=[];
+  const x0=mg,x1=W-md,y0=H-mb,y1=mh;
+  o.push(`<path class="ax" d="M${x0} ${y0} H${x1}"/>`,`<path class="ax" d="M${x0} ${y0} V${y1}"/>`,
+         pointe(x1,y0,1,0,"ax"),pointe(x0,y1,0,-1,"ax"),
+         txSvg(x1,y0+20,d.axe_x||"T",{cl:"lb",taille:11}),
+         txSvg(x0-12,y1+4,d.axe_y||"P",{cl:"lb",taille:11}));
+  const px=u=>x0+(x1-x0)*u,py=v=>y0-(y0-y1)*v;
+  const T=d.triple||{},C=d.critique||{};
+  const tu=T.x===undefined?0.33:+T.x,tv=T.y===undefined?0.3:+T.y;
+  const cu=C.x===undefined?0.82:+C.x,cv=C.y===undefined?0.78:+C.y;
+  const gauche=String(d.pente_fusion||"droite")==="gauche";
+  const Tx=px(tu),Ty=py(tv),Cx=px(cu),Cy=py(cv);
+  /* sublimation, vaporisation, fusion */
+  o.push(`<path d="M${px(0.04).toFixed(1)} ${py(0.02).toFixed(1)} Q${px(tu*0.7).toFixed(1)} ${py(tv*0.45).toFixed(1)} ${Tx.toFixed(1)} ${Ty.toFixed(1)}" stroke-width="1.4"/>`);
+  o.push(`<path d="M${Tx.toFixed(1)} ${Ty.toFixed(1)} Q${px((tu+cu)/2).toFixed(1)} ${py(tv+(cv-tv)*0.25).toFixed(1)} ${Cx.toFixed(1)} ${Cy.toFixed(1)}" stroke-width="1.4"/>`);
+  const fx=px(tu+(gauche?-0.11:0.11));
+  o.push(`<path d="M${Tx.toFixed(1)} ${Ty.toFixed(1)} Q${((Tx+fx)/2).toFixed(1)} ${py(tv+(1-tv)*0.5).toFixed(1)} ${fx.toFixed(1)} ${py(0.97).toFixed(1)}" stroke-width="1.4"/>`);
+  /* points remarquables */
+  o.push(ptSvg(Tx,Ty,3.4),txSvg(Tx-9,Ty+14,T.nom||"point triple",{cl:"lb",taille:10,ancre:"end",style:HALO}));
+  if(d.critique!==false)o.push(ptSvg(Cx,Cy,3.4),
+    txSvg(Cx-6,Cy+13,C.nom||"point critique",{cl:"lb",taille:10,ancre:"end",style:HALO}));
+  /* domaines */
+  o.push(txSvg(px(gauche?0.12:0.14),py(0.78),d.nom_solide||"SOLIDE",{taille:11.5}),
+         txSvg(px(gauche?0.52:0.58),py(0.82),d.nom_liquide||"LIQUIDE",{taille:11.5}),
+         txSvg(px(0.72),py(0.17),d.nom_gaz||"GAZ",{taille:11.5}));
+  if(d.nom)o.push(txSvg(W/2,14,d.nom,{taille:12}));
+  return cadre(W,H,o.join(""),d.description||"Diagramme de phases");
+}
+
 const GENERATEURS={courbe:schemaCourbe,trigo:schemaTrigo,axe:schemaAxe,
                    forces:schemaForces,trajectoire:schemaTrajectoire,
-                   panneaux:schemaPanneaux,circuit:schemaCircuit};
+                   panneaux:schemaPanneaux,circuit:schemaCircuit,
+                   lewis:schemaLewis,mesomerie:schemaMesomerie,vsepr:schemaVsepr,
+                   cases:schemaCases,maille:schemaMaille,orbitales:schemaOrbitales,
+                   empilement:schemaEmpilement,phase:schemaPhase,ressort:schemaRessort};
 
 function genererSchema(d){
   try{
@@ -1997,23 +3410,30 @@ function svgDeLIA(source){
 }
 
 /* ---------- 4.2 Types d’éléments et code couleur ---------- */
-const TYPES   = ["definition","propriete","methode","formule_cle","tableau","variations","vocabulaire",
-                 "remarque","exemple","confondre","erreur","mnemo","vraifaux","demonstration","exercice","ajout"];
+const TYPES   = ["definition","propriete","methode","formule_cle","equation","reperes","seuils",
+                 "tableau","carte_type","variations","vocabulaire","notation","remarque","limite",
+                 "exemple","confondre","erreur","mnemo","vraifaux","demonstration","exercice","ajout"];
 const LABELS  = {definition:"Définition",propriete:"Propriété",methode:"Méthode",remarque:"Remarque",
                  exemple:"Exemple",demonstration:"Démonstration",exercice:"Exercice",ajout:"Ajout",
                  formule_cle:"Formule clé",tableau:"Tableau",variations:"Variations",vocabulaire:"Vocabulaire",
-                 confondre:"À ne pas confondre",erreur:"Erreur fréquente",mnemo:"Pour retenir",vraifaux:"Vrai ou faux"};
+                 confondre:"À ne pas confondre",erreur:"Erreur fréquente",mnemo:"Pour retenir",vraifaux:"Vrai ou faux",
+                 equation:"Équation",reperes:"Ordres de grandeur",seuils:"Critère chiffré",
+                 carte_type:"Carte d’identité",notation:"Notation",limite:"Limite du modèle"};
 const CLASSES = {definition:"d",propriete:"p",methode:"m",remarque:"rem",exemple:"exe",
                  demonstration:"dem",exercice:"exo",ajout:"aj",formule_cle:"fc",tableau:"tab",variations:"var",
-                 vocabulaire:"voc",confondre:"conf",erreur:"err",mnemo:"mne",vraifaux:"vf"};
+                 vocabulaire:"voc",confondre:"conf",erreur:"err",mnemo:"mne",vraifaux:"vf",
+                 equation:"eqc",reperes:"odg",seuils:"seu",carte_type:"cid",notation:"nta",limite:"lim"};
 /* rubriques v2 : chacune a sa propre forme et ses propres champs */
-const RUBRIQUES=new Set(["formule_cle","tableau","variations","vocabulaire","confondre","erreur","mnemo","vraifaux"]);
+const RUBRIQUES=new Set(["formule_cle","tableau","variations","vocabulaire","confondre","erreur","mnemo","vraifaux",
+                         "equation","reperes","seuils","carte_type","notation","limite"]);
 const PLEINS  = new Set(["definition","propriete","methode"]);   // seuls types avec un fond
 const PLURIELS= {remarque:"remarques",methode:"méthodes",demonstration:"démonstrations",exercice:"exercices",
                  exemple:"exemples",pieges:"pièges",autotest:"auto-test",definition:"définitions",
                  propriete:"propriétés",ajout:"ajouts",formule_cle:"formules clés",tableau:"tableaux",
                  variations:"tableaux de variations",vocabulaire:"vocabulaire",confondre:"comparaisons",
-                 erreur:"erreurs fréquentes",mnemo:"moyens mnémotechniques",vraifaux:"vrai ou faux"};
+                 erreur:"erreurs fréquentes",mnemo:"moyens mnémotechniques",vraifaux:"vrai ou faux",
+                 equation:"équations",reperes:"ordres de grandeur",seuils:"critères chiffrés",
+                 carte_type:"cartes d’identité",notation:"notations",limite:"limites de modèle"};
 const NOM_NIV = {1:"Express",2:"Standard",3:"Approfondi"};
 const DESC_NIV= {1:"Écrit au plus court : l’indispensable et les pièges. Pour la veille au soir.",
                  2:"Rédigé court : énoncés expliqués et un exemple par notion.",
@@ -2134,6 +3554,12 @@ class MathParser{
       else dedans=this.peek()?this.avecScripts():"";
       return `<msqrt>${dedans}</msqrt>`;
     }
+    if(c==="c"&&this.s.startsWith("ch(",this.i)){         /* ch(H2SO4) → formule chimique */
+      this.i+=3;let prof=1,j=this.i;
+      while(j<this.s.length&&prof){prof+=this.s[j]==="("?1:this.s[j]===")"?-1:0;j++;}
+      const dedans=this.s.slice(this.i,j-1);this.i=j;
+      return `<mrow class="ch">${chimie(dedans)}</mrow>`;
+    }
     if(c==="v"&&this.s.startsWith("vec(",this.i)){        /* vec(F) → F surmonté d’une flèche */
       this.i+=4;const dedans=this.rangee(")");this.attendu(")");
       return `<mover accent="true"><mrow>${dedans}</mrow><mo stretchy="false">→</mo></mover>`;
@@ -2148,7 +3574,9 @@ class MathParser{
     if(estLettre(c)){
       RE_WORD.lastIndex=this.i;const m=RE_WORD.exec(this.s);const mot=m?m[0]:c;
       if(FUNCS.has(mot)){this.i+=mot.length;return `<mi>${mot}</mi>`;}
-      this.i++;return `<mi>${esc(c)}</mi>`;
+      this.i++;
+      /* le signe « micro » des unités devient la lettre grecque dans une formule */
+      return `<mi>${esc(c==="\u00B5"?"\u03BC":c)}</mi>`;
     }
     this.i++;
     if("()[]|".indexOf(c)>=0)return `<mo stretchy="false">${esc(c)}</mo>`;
@@ -2157,6 +3585,87 @@ class MathParser{
     return `<mo>${esc(c)}</mo>`;
   }
 }
+/* ---------- 4.3b Notation chimique : ch(...) dans une formule ----------
+   H2SO4 · SO4^2- · Ca(OH)2 · Na+ · Cl- · 2H2O(l) · M(s) -> M(g) · A <=> B · A <-> B
+   Les symboles restent droits, les charges se posent après l’indice.        */
+const ETATS = {"s":"s","l":"ℓ","ℓ":"ℓ","g":"g","aq":"aq"};
+function chimie(src){
+  const s=String(src),n=s.length;const out=[];
+  let i=0,espace=true;
+  const maj=c=>/[A-Z]/.test(c||""), min=c=>/[a-zℓ]/.test(c||""), num=c=>/[0-9]/.test(c||"");
+  const sym=t=>`<mi mathvariant="normal">${esc(t)}</mi>`;
+  const op=(t,e)=>`<mo${e?` lspace="${e}" rspace="${e}"`:' lspace="0" rspace="0"'}>${esc(t)}</mo>`;
+  const vide="<mrow></mrow>";
+  const signe=c=>c==="-"?"−":c;
+  /* un + ou un − colle au symbole : c’est une charge, sauf s’il relie deux atomes (C-F) */
+  const estCharge=j=>("+-−".indexOf(s[j])>=0)&&!/\p{L}/u.test(s[j+1]||"");
+  function exposant(){                       /* après ^ : (2-), 2-, +, 3, b+ */
+    if(s[i]==="("){const j=s.indexOf(")",i);const t=s.slice(i+1,j<0?n:j);i=j<0?n:j+1;
+                   return t.replace(/-/g,"−");}
+    let t="";
+    if(/\p{L}/u.test(s[i]||""))t+=s[i++];else while(num(s[i]))t+=s[i++];
+    if(s[i]==="+"||s[i]==="-"||s[i]==="−"){t+=signe(s[i]);i++;}
+    return t;
+  }
+  function base(){                           /* symbole, groupe, état ou coefficient */
+    const c=s[i];
+    if(c==="("){
+      let prof=1,j=i+1;
+      while(j<n&&prof){prof+=s[j]==="("?1:s[j]===")"?-1:0;j++;}
+      const dedans=s.slice(i+1,j-1);i=j;
+      const e=ETATS[dedans.trim()];
+      if(e)return{etat:`<mtext>&#8202;(${e})</mtext>`};
+      return{html:`<mrow>${op("(")}${chimie(dedans)}${op(")")}</mrow>`};
+    }
+    if(maj(c)){let t=c;i++;while(min(s[i]))t+=s[i++];return{html:sym(t)};}
+    if(num(c)){let t="";while(num(s[i]))t+=s[i++];return{html:`<mn>${t}</mn>`};}
+    i++;return{html:/\p{L}/u.test(c)?`<mi>${esc(c)}</mi>`:op(c)};
+  }
+  let garde=0;
+  while(i<n&&garde++<2000){
+    const c=s[i];
+    if(/\s/.test(c)){i++;espace=true;continue;}
+    if(s.startsWith("<=>",i)||s.startsWith("<->",i)){
+      out.push(op(s[1+i]==="="?"⇌":"↔",".35em"));i+=3;espace=true;continue;}
+    if(s.startsWith("->",i)){out.push(op("→",".35em"));i+=2;espace=true;continue;}
+    if(c==="→"||c==="⇌"||c==="↔"){out.push(op(c,".35em"));i++;espace=true;continue;}
+    if(c==="="){out.push(op("=",".3em"));i++;espace=true;continue;}
+    if((c==="+"||c==="-"||c==="−")&&espace){out.push(op(signe(c),".3em"));i++;continue;}
+    if(c==="·"||c==="*"){out.push(op("·",".12em"));i++;espace=true;continue;}
+    espace=false;
+    const b=base();
+    if(b.etat){out.push(b.etat);continue;}
+    /* indice : chiffres collés (H2O), _4, _a, _(ext) — sauf charge (Ca2+) */
+    let bas="",haut="";
+    if(s[i]==="_"){
+      i++;
+      if(s[i]==="("){const j=s.indexOf(")",i);const t=s.slice(i+1,j<0?n:j);i=j<0?n:j+1;
+                     bas=/^\d+$/.test(t)?`<mn>${esc(t)}</mn>`:`<mi>${esc(t)}</mi>`;}
+      else if(num(s[i])){let t="";while(num(s[i]))t+=s[i++];bas=`<mn>${t}</mn>`;}
+      else if(s[i]){bas=`<mi>${esc(s[i])}</mi>`;i++;}
+    }else{
+      let j=i;while(num(s[j]))j++;
+      if(j>i&&estCharge(j)){haut=`<mn>${esc(s.slice(i,j)+signe(s[j]))}</mn>`;i=j+1;}
+      else if(j>i){bas=`<mn>${s.slice(i,j)}</mn>`;i=j;}
+    }
+    if(!haut){
+      if(s[i]==="^"){i++;const t=exposant();if(t)haut=`<mn>${esc(t)}</mn>`;}
+      else if(estCharge(i)){haut=`<mn>${signe(s[i])}</mn>`;i++;}
+      else if(s[i]==="-"||s[i]==="−"){out.push(b.html);i++;      /* C-F : un trait de liaison */
+        out.push(`<mo lspace="0.08em" rspace="0.08em">–</mo>`);continue;}
+    }
+    if(bas&&haut)out.push(`<msub>${b.html}${bas}</msub><msup>${vide}${haut}</msup>`);
+    else if(bas)out.push(`<msub>${b.html}${bas}</msub>`);
+    else if(haut)out.push(`<msup>${b.html}${haut}</msup>`);
+    else out.push(b.html);
+  }
+  return out.join("");
+}
+function formuleChimique(src){
+  try{return `<math class="ch">${chimie(src)}</math>`;}
+  catch(e){return `<code class="erreur">${esc(src)}</code>`;}
+}
+
 function convertirFormule(src){
   try{return `<math>${new MathParser(src).rangee("")}</math>`;}
   catch(e){return `<code class="erreur">${esc(src)}</code>`;}
@@ -2336,6 +3845,41 @@ function validerRubrique(e){
     case "mnemo":
       if(!e.texte)mq("texte");
       break;
+    case "equation":
+      if(!e.eq&&!tab(e.eqs).length)mq("eq");
+      for(const q of [].concat(e.eq||[],e.eqs||[]))
+        if(/\[\[|\]\]/.test(String(q)))err.push(`${qui} : « eq » s’écrit en notation chimique, sans [[ ]].`);
+      break;
+    case "reperes":
+      if(!tab(e.entrees).length)mq("entrees");
+      tab(e.entrees).forEach((x,i)=>{if(!x||!x.quoi||!x.valeur)
+        err.push(`${qui} : le repère ${i+1} demande « quoi » et « valeur ».`);});
+      break;
+    case "seuils":{
+      const b=tab(e.bornes),z=tab(e.zones);
+      if(!b.length)mq("bornes");
+      if(z.length!==b.length+1)err.push(`${qui} : ${b.length} bornes appellent ${b.length+1} « zones » (une de plus).`);
+      if(!e.grandeur)mq("grandeur");
+      break;}
+    case "carte_type":{
+      const ch=tab(e.champs),ca=tab(e.cartes);
+      if(ch.length<2)err.push(`${qui} : une carte d’identité a au moins deux « champs ».`);
+      if(ca.length<2)err.push(`${qui} : il faut au moins deux « cartes » à comparer.`);
+      ca.forEach((c,i)=>{
+        if(!c||!c.nom)err.push(`${qui} : la carte ${i+1} n’a pas de « nom ».`);
+        else if(tab(c.valeurs).length!==ch.length)
+          err.push(`${qui} : la carte « ${c.nom} » a ${tab(c.valeurs).length} valeurs pour ${ch.length} champs.`);});
+      break;}
+    case "notation":
+      if(!tab(e.entrees).length)mq("entrees");
+      tab(e.entrees).forEach((x,i)=>{if(!x||!x.signe||!x.sens)
+        err.push(`${qui} : la notation ${i+1} demande « signe » et « sens ».`);});
+      break;
+    case "limite":
+      if(!e.titre)mq("titre");
+      if(!e.rend)mq("rend");
+      if(!e.echoue)mq("echoue");
+      break;
   }
   return err;
 }
@@ -2346,6 +3890,10 @@ function textesRubrique(e){
   if(e.gauche)t.push(e.gauche.titre||"",e.gauche.texte||"");if(e.droite)t.push(e.droite.titre||"",e.droite.texte||"");
   t.push(e.faux||"",e.juste||"",e.note||"");
   tab(e.items).forEach(x=>x&&t.push(x.affirmation||"",x.pourquoi||""));
+  tab(e.entrees).forEach(x=>x&&t.push(x.quoi||"",x.valeur||"",x.sens||""));
+  tab(e.zones).forEach(z=>t.push(z));t.push(e.grandeur||"",e.rend||"",e.echoue||"",e.issue||"");
+  tab(e.champs).forEach(c=>t.push(c));
+  tab(e.cartes).forEach(c=>c&&t.push(c.nom||"",...tab(c.valeurs)));
   return t.map(String);
 }
 
@@ -2438,8 +3986,49 @@ function rendreVariations(e){
     +ligne("lv",`<i>${nf}</i>(<i>x</i>)`,val,i=>`<td><span class="fl">${sg[i]==="+"?"↗":"↘"}</span></td>`)
     +`</table></div>`;
 }
+/* Ordres de grandeur : une valeur par case, l’unité comprise. */
+function rendreReperes(e){
+  return `<div class="odgl">`+tab(e.entrees).map(x=>
+    `<div><span class="q">${cel(x.quoi)}</span><b>${cel(x.valeur)}</b>`
+    +`${x.note?`<small>${cel(x.note)}</small>`:""}</div>`).join("")+`</div>`;
+}
+/* Critère chiffré : une bande graduée, les bornes posées sur les séparations. */
+function rendreSeuils(e){
+  const b=tab(e.bornes),z=tab(e.zones),parts=[];
+  z.forEach((zz,i)=>{
+    if(i)parts.push(`<span class="bn"><i>${cel(b[i-1])}</i></span>`);
+    parts.push(`<span class="z">${cel(zz)}</span>`);
+  });
+  return `<div class="seul"><div class="gq">${texteHtml(e.grandeur||"")} <span>croissant →</span></div>`
+    +`<div class="bd">${parts.join("")}</div></div>`
+    +(e.note?`<p>${texteHtml(e.note)}</p>`:"");
+}
+/* Limite du modèle : ce qu’il rend, ce qu’il laisse de côté. */
+function rendreLimite(e){
+  return `<div class="liml"><div><b>Ce qu’il rend</b>${cel(e.rend)}</div>`
+    +`<div><b>Ce qu’il n’explique pas</b>${cel(e.echoue)}</div></div>`
+    +(e.issue?`<p class="issue"><b>D’où</b> ${texteHtml(e.issue)}</p>`:"");
+}
+/* Notation : le signe dans sa case, son sens à côté. */
+function rendreNotation(e){
+  return `<div class="ntal">`+tab(e.entrees).map(x=>
+    `<div><span class="sg">${cel(x.signe)}</span><span>${cel(x.sens)}</span></div>`).join("")+`</div>`;
+}
+/* Carte d’identité : les mêmes champs, répétés d’un cas à l’autre. */
+function rendreCarteType(e){
+  const ch=tab(e.champs);
+  return `<div class="cidl">`+tab(e.cartes).map(c=>
+    `<div class="c1"><h4>${cel(c.nom)}</h4><dl>`
+    +ch.map((nom,i)=>`<dt>${cel(nom)}</dt><dd>${cel(tab(c.valeurs)[i])}</dd>`).join("")
+    +`</dl></div>`).join("")+`</div>`;
+}
 function rendreRubrique(e){
   switch(e.type){
+    case "reperes":return rendreReperes(e);
+    case "seuils":return rendreSeuils(e);
+    case "limite":return rendreLimite(e);
+    case "notation":return rendreNotation(e);
+    case "carte_type":return rendreCarteType(e)+(e.texte?`<p>${texteHtml(e.texte)}</p>`:"");
     case "tableau":return rendreTableau(e)+(e.texte?`<p>${texteHtml(e.texte)}</p>`:"");
     case "vocabulaire":return rendreVocabulaire(e);
     case "variations":return (e.texte?`<p>${texteHtml(e.texte)}</p>`:"")+rendreVariations(e);
@@ -2457,6 +4046,12 @@ function rendreRubrique(e){
 
 function element(e,r,suggestions){
   if(!LABELS[e.type])return "";
+  if(e.type==="equation"){
+    const lignes=[].concat(e.eq||[],e.eqs||[]).filter(Boolean);
+    return `<div class="eqcl"><span>Équation${e.titre?" · "+texteHtml(e.titre):""}</span>`
+      +lignes.map(q=>`<div class="f">${formuleChimique(String(q))}</div>`).join("")
+      +`${e.note?`<small>${texteHtml(e.note)}</small>`:""}</div>`;
+  }
   if(e.type==="formule_cle")
     return `<div class="fcle"><span>Formule clé${e.titre?" · "+texteHtml(e.titre):""}</span>`
       +`<div class="f">${convertirFormule(String(e.f||""))}</div>${e.note?`<small>${texteHtml(e.note)}</small>`:""}</div>`;
@@ -2663,6 +4258,7 @@ function majBiblio(){
 $("#btnExemple").addEventListener("click",()=>lireTexte($("#exemple").textContent));
 $("#btnExempleM").addEventListener("click",()=>lireTexte($("#exempleMaths").textContent));
 $("#btnExempleP").addEventListener("click",()=>lireTexte($("#exempleMeca").textContent));
+$("#btnExempleC").addEventListener("click",()=>lireTexte($("#exempleChimie").textContent));
 $("#btnExempleMemo").addEventListener("click",()=>lireTexte($("#exempleMemo").textContent));
 $("#btnExemple2").addEventListener("click",()=>lireTexte($("#exempleMaths").textContent));
 $("#btnLire").addEventListener("click",()=>lireTexte($("#json").value));

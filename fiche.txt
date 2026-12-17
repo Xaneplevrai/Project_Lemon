@@ -1,4 +1,4 @@
-## PROMPT LEMON — FICHE DE RÉVISION (v2.0)
+## PROMPT LEMON — FICHE DE RÉVISION (v2.2)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Ce fichier contient UN seul prompt pour les trois niveaux.
@@ -117,6 +117,24 @@ Rubriques de forme (v2) — chacune remplace des paragraphes quand le contenu s'
   {"type":"mnemo","texte":"SOH CAH TOA : ..."}
 - vraifaux : un auto-test éclair, 2 à 5 affirmations. La réponse est cachée à l'écran.
   {"type":"vraifaux","items":[{"affirmation":"Le poids se mesure en kg.","reponse":false,"pourquoi":"C'est une force : en newtons."}]}
+- equation : une équation chimique ou une réaction, encadrée et centrée. Écrite en notation chimique (section 8), SANS [[ ]].
+  {"type":"equation","titre":"Énergie réticulaire","eq":["M(s) -> M(g)","M_aX_b(s) -> aM^(b+)(g) + bX^(a-)(g)"],"note":"facultative, 8 mots au plus"}
+  "eq" accepte une chaîne ou une liste de lignes (3 au plus). Réserve-la aux équations qu'on doit savoir écrire.
+- reperes : les ordres de grandeur à retenir, ceux qu'on doit pouvoir citer sans chercher. 3 à 6 entrées.
+  {"type":"reperes","titre":"Énergies de cohésion","entrees":[{"quoi":"Liaison covalente","valeur":"100 à 1000 kJ·mol⁻¹","note":"la plus forte"},{"quoi":"Liaison hydrogène","valeur":"20 à 50 kJ·mol⁻¹"}]}
+  "quoi" : 4 mots au plus. "valeur" : le nombre AVEC son unité. "note" : facultative, 5 mots au plus.
+- seuils : un critère chiffré qui décide d'un cas, tracé en bande graduée. Pour tout énoncé de la forme « si tel rapport est entre … et …, alors … ».
+  {"type":"seuils","grandeur":"[[r/R]] (cation sur anion)","bornes":["0,225","0,414","0,732"],"zones":["pas d'insertion","type ZnS","type NaCℓ","type CsCℓ"],"note":"facultative"}
+  Il y a toujours UNE zone de plus que de bornes, et les bornes vont en croissant. Les zones sont courtes : 5 mots au plus.
+- carte_type : les mêmes champs répétés pour 2 à 4 cas qu'on doit comparer ligne à ligne. Remplace un tableau quand les valeurs sont longues.
+  {"type":"carte_type","titre":"Les structures-types AB","champs":["Réseau des anions","Site du cation","Coordinence"],"cartes":[{"nom":"Type CsCℓ","valeurs":["cubique simple","cubique (tous)","[8-8]"]},{"nom":"Type NaCℓ","valeurs":["cubique faces centrées","octaédrique (tous)","[6-6]"]}]}
+  Chaque carte a exactement autant de "valeurs" que de "champs", dans le même ordre. 3 à 6 champs.
+- notation : la légende des signes du chapitre — pas des mots (c'est « vocabulaire »), des symboles et des conventions d'écriture.
+  {"type":"notation","titre":"Lire un schéma de Lewis","entrees":[{"signe":"⊕ ⊖","sens":"charge formelle, pas la charge réelle"},{"signe":"[[AX_nE_m]]","sens":"n liaisons, m doublets non liants"}]}
+  3 à 6 entrées. "sens" : 8 mots au plus.
+- limite : ce qu'un modèle rend, et ce qu'il n'explique pas. Une par modèle au plus, et seulement si la leçon pose la question.
+  {"type":"limite","titre":"Modèle de Lewis","rend":"Le décompte des doublets et les charges formelles.","echoue":"Le paramagnétisme de [[ch(O2)]].","issue":"la théorie des orbitales moléculaires."}
+  "issue" est facultative : ce vers quoi la leçon se tourne ensuite. 25 mots au plus par champ.
 
 Le site construit seul le plan du chapitre à partir des "titre" de sections : ne l'écris pas.
 
@@ -156,6 +174,15 @@ SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'éléme
   "schema": {"type":"panneaux","x":[0,3],"nom_x":"t (s)","panneaux":[{"courbes":[{"f":"4.9t^2"}],"nom_y":"x (m)"},{"courbes":[{"f":"9.8t"}],"nom_y":"v (m/s)"}]}
   Deux à quatre repères qui partagent le même axe des temps.
 
+· Masse et ressort :
+  "schema": {"type":"ressort","sens":"horizontal","k":"k","masse":"m",
+             "etats":[{"nom":"à vide","l":1},{"nom":"écarté","l":1.4,"mesure":"x","forces":[{"nom":"vec(T)","angle":180,"l":1}]}],
+             "axe":{"nom":"x","origine":"O"}}
+  "sens" : "horizontal" (ressort fixé à un mur, états empilés) ou "vertical" (ressort pendu à un plafond, états côte à côte).
+  "etats" : 1 à 3 situations du MÊME ressort. "l" est la longueur RELATIVE à la longueur à vide : 1 à vide, 1,4 étiré, 0,6 comprimé (de 0,45 à 1,75). "mesure" nomme la cote entre la longueur à vide et la longueur actuelle ; le site trace le trait de repère et la double flèche.
+  "forces" se décrivent comme dans « forces » (angle en degrés, "l" relatif). "objet":"point" remplace le bloc par un point matériel.
+  "axe" dessine l'axe du mouvement, l'origine étant à la longueur à vide ; "origine_l" la déplace (1,3 pour une origine à la position d'équilibre).
+
 · Circuit électrique — décris sa STRUCTURE, le site le place :
   "schema": {"type":"circuit","source":{"c":"source_tension","nom":"E"},"courant":"I",
              "circuit":{"serie":[{"c":"resistance","nom":"R_1","valeur":"100 Ω"},
@@ -171,6 +198,46 @@ SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'éléme
   Pour un circuit qui n'est ni série ni parallèle (pont de Wheatstone), et seulement dans ce cas, pose les composants sur une grille : "grille":[colonnes,lignes] et "composants":[{"de":[0,0],"a":[0,2],"c":"source_tension","nom":"E"}, …], coordonnées [colonne,ligne], ligne 0 en haut, chaque composant horizontal ou vertical. Annotations de grille : "noeuds", "masses", "courants", "tensions" ({"de":…,"a":…,"nom":…}), "maille" ({"sens":"horaire"}).
   Le site vérifie le circuit : un nœud en l'air, un schéma en morceaux ou l'absence de maille fermée sont signalés sous le schéma.
   Pour une équivalence ou une simplification pas à pas : "schema": {"type":"circuit","etapes":[ {…circuit 1…}, {…circuit 2…} ],"liens":["⇔"]}, chaque étape décrite comme ci-dessus.
+
+SCHÉMAS DE CHIMIE. Même principe : tu décris, le site trace.
+
+· Schéma de Lewis — un atome central, ses voisins, ses doublets :
+  "schema": {"type":"lewis","nom":"HNO_3","centre":{"atome":"N","charge":"+"},
+             "voisins":[{"atome":"O","liaison":2,"doublets":2},{"atome":"O","doublets":3,"charge":"-"},{"atome":"O","doublets":2,"suite":"H"}]}
+  "centre" : {"atome","doublets" (0 à 3),"charge" ("+" ou "-"),"lacune":true pour une case vide}. "voisins" : chacun a "atome", "liaison" (1, 2 ou 3 ; 1 par défaut), "doublets", "charge", et "suite" pour un atome de plus au bout (le H de O–H).
+  Le site place les directions, les points des doublets et les charges : ne donne aucune coordonnée. Compte tes électrons AVANT d'écrire : la somme des charges formelles vaut la charge de l'édifice.
+
+· Formes mésomères :
+  "schema": {"type":"mesomerie","formes":[{…même description qu'un lewis…},{…}]}
+  2 ou 3 formes, reliées par ↔. Pour montrer un déplacement de doublet, ajoute à une forme "fleches":[{"de":"1","vers":"2"}] : les numéros sont ceux des voisins dans l'ordre où tu les as écrits, "c" désigne le centre.
+
+· Géométrie VSEPR, en représentation de Cram :
+  "schema": {"type":"vsepr","formule":"AX3E1","centre":"N","ligands":"H","nom":"NH_3","angle":"107°"}
+  Donne seulement la formule AXnEm : le site connaît la figure de répulsion, place les liaisons, dessine le coin plein vers l'avant, les hachures vers l'arrière et les doublets, et écrit le nom de la géométrie. Formules reconnues : AX2E0, AX3E0, AX2E1, AX4E0, AX3E1, AX2E2, AX5E0, AX4E1, AX3E2, AX2E3, AX6E0, AX5E1, AX4E2.
+  "ligands" peut être une liste si les voisins diffèrent. "angle" est facultatif : il est tracé entre les deux premières liaisons.
+
+· Cases quantiques :
+  "schema": {"type":"cases","titre":"Soufre, état excité","sous_couches":[{"nom":"3s","e":1},{"nom":"3p","e":3},{"nom":"3d","e":2}]}
+  "e" est le nombre d'électrons de la sous-couche ; le nombre de cases se déduit de la lettre (s 1, p 3, d 5, f 7) ou s'impose par "cases". Le site applique la règle de Hund.
+
+· Maille cristalline, en perspective :
+  "schema": {"type":"maille","reseau":"CFC","motif":"Cu","tangence":"face","relation":"a√2 = 4R"}
+  "reseau" : "CS", "CC" ou "CFC". "sites" ajoute les sites interstitiels : "T" (tétraédriques), "O" (octaédriques) ou "C" (cubique) ; "sites_nombre":4 n'en occupe que quatre (sphalérite).
+  Pour un cristal ionique : "ions":{"reseau":"Cℓ⁻","sites":"Na⁺"} nomme les deux espèces dans la légende.
+  "tangence" trace la direction où les sphères se touchent : "arete", "face" (diagonale d'une face) ou "cube" (grande diagonale) ; "relation" écrit la relation le long de ce trait. "parametre":false retire la cote a.
+
+· Diagramme d'orbitales moléculaires :
+  "schema": {"type":"orbitales","molecule":"O2"}
+  Le site compte les électrons de valence, choisit l'ordre corrélé ou non corrélé, remplit les niveaux selon Hund, puis calcule l'indice de liaison et conclut diamagnétique ou paramagnétique. N'écris ni les niveaux ni la conclusion : vérifie seulement qu'elle correspond au cours.
+  Molécules diatomiques homonucléaires de H à Ne. "correle":true ou false force l'ordre ; "electrons" force le compte.
+
+· Empilement de couches compactes :
+  "schema": {"type":"empilement","sequence":"ABCABC","nom":"CFC","note":"compacité 74 %"}
+  "ABCABC" pour le cubique à faces centrées, "ABAB" pour l'hexagonal compact.
+
+· Diagramme de phases :
+  "schema": {"type":"phase","nom":"Eau","pente_fusion":"gauche"}
+  Trois domaines et trois courbes issues du point triple. "pente_fusion":"gauche" pour l'eau (la glace fond sous pression), "droite" sinon. "triple" et "critique" acceptent {"nom":"…","x":0.3,"y":0.35} pour déplacer et renommer les points ; "critique":false retire le point critique. "nom_solide", "nom_liquide", "nom_gaz" renomment les domaines.
 
 3) Le dessin, en dernier recours seulement. Si ni 1 ni 2 ne convient et que le schéma est vraiment nécessaire, dessine-le en SVG dans le champ "svg" : un seul élément <svg> avec un viewBox d'environ 200 sur 120 ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g ; aucun script, aucun attribut style, aucune image extérieure ; des textes de 11 unités, à distance des traits. Il sera affiché avec la mention « à vérifier ».
 
@@ -206,7 +273,15 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - deux égalités côte à côte se séparent par « ; » : [[ v = g t ; z = {1|2} g t^2 ]]
 - symboles écrits directement : × · ± ≈ ≠ ≤ ≥ → ⇔ ∈ ∞ π Ω µ η ε Δ α β ℤ ℕ ℝ
 - les unités s'écrivent hors des [[ ]], juste après : [[ I = 2 ]] mA
-Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) ; les expressions des schémas sont en notation d'ordinateur (section 6).
+FORMULES CHIMIQUES. Une formule chimique s'écrit ch(...) à l'intérieur des [[ ]] : [[ch(H2SO4)]], [[ch(SO4^2-)]], [[ch(Ca(OH)2)]].
+- les indices s'écrivent collés : ch(H2O) donne H₂O ; un indice littéral prend un souligné : ch(M_aX_b).
+- la charge se colle au symbole : ch(Na+), ch(Cl-), ch(Ca2+), ou avec ^ : ch(SO4^2-), ch(M^(b+)).
+- l'état physique entre parenthèses : ch(H2O(l)), et aussi (s), (g), (aq).
+- les flèches : -> pour une réaction, <=> pour un équilibre, <-> entre deux formes mésomères.
+- le coefficient se met devant, séparé de rien : ch(2H2O -> 2H2 + O2) ; les signes + entre espèces prennent une espace de chaque côté.
+Les symboles d'éléments restent droits, c'est le site qui s'en charge. N'écris JAMAIS une formule chimique en texte nu : « NH_4Cℓ » hors de [[ ]] sera signalé comme une erreur.
+
+Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) ; le champ "eq" d'une equation est déjà en notation chimique (sans [[ ]] et sans ch) ; les expressions des schémas sont en notation d'ordinateur (section 6).
 
 =======================================
 9. VÉRIFIE AVANT DE RÉPONDRE
@@ -233,8 +308,8 @@ Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) 
 
 Réglage propre : nombre de questions d'auto-test [0 à 5] (défaut : 3).
 
-Rubriques autorisées, et elles seules : definition, propriete, methode, formule_cle, tableau, variations, vocabulaire, ajout.
-Interdites : exemple, remarque, demonstration, exercice, confondre, erreur, mnemo, vraifaux.
+Rubriques autorisées, et elles seules : definition, propriete, methode, formule_cle, equation, reperes, seuils, tableau, carte_type, variations, vocabulaire, ajout.
+Interdites : exemple, remarque, notation, limite, demonstration, exercice, confondre, erreur, mnemo, vraifaux.
 Champ "niveau" : 1 pour tous les éléments, sans exception.
 
 Volume : 10 à 16 éléments, 18 au grand maximum (un tableau compte pour un). Ce nombre ne monte pas avec la longueur de la leçon : plus la leçon est longue, plus le tri se resserre. Le tri retire aussi les conséquences qu'on refait de tête en deux lignes. Un tableau qui remplace trois éléments fait gagner de la place : préfère-le.
@@ -257,9 +332,9 @@ Longueurs :
 
 Réglages propres : alléger si la leçon est très longue [oui / non] (défaut : oui) ; nombre de questions d'auto-test [0 à 8] (défaut : 5).
 
-Rubriques autorisées, et elles seules : definition, propriete, methode, formule_cle, tableau, variations, vocabulaire, remarque, exemple, confondre, erreur, mnemo, vraifaux, ajout.
+Rubriques autorisées, et elles seules : toutes celles de la section 6, sauf demonstration et exercice.
 Interdites : demonstration et exercice. Ce niveau explique et fait manipuler, il ne démontre pas.
-Champ "niveau" : 1 pour definition, propriete, formule_cle, tableau, variations et vocabulaire ; 2 pour tout le reste.
+Champ "niveau" : 1 pour definition, propriete, formule_cle, equation, reperes, seuils, tableau, carte_type, variations et vocabulaire ; 2 pour tout le reste (notation et limite comprises).
 
 Volume : chaque définition et chaque propriété qui s'illustre a exactement UN exemple, de "priorite" 1 ; prends celui de la leçon s'il est bon, sinon écris-en un meilleur. Si « alléger » vaut oui et que la leçon est très longue, resserre sur les remarques secondaires et les exemples, jamais sur les énoncés.
 Pièges : 3 à 8. « essentiel » : 4 à 6 lignes. Schémas : partout où une image fait gagner du temps, sans dépasser un par notion. Un « vraifaux » par fiche au plus, en fin de section.
@@ -284,7 +359,7 @@ Deux interdits : pas de phrase qui ne dit rien (« cette notion est importante �
 Réglages propres : programme ou concours visé (facultatif) ; démonstrations [toutes / seulement les propriétés importantes] (défaut : seulement les importantes) ; nombre d'exercices [0 à 5] (défaut : 3) ; nombre de questions d'auto-test [0 à 12] (défaut : 8).
 
 Rubriques autorisées : toutes celles de la section 6.
-Champ "niveau" : 1 pour definition, propriete, formule_cle, tableau, variations et vocabulaire ; 2 pour methode, remarque, exemple de priorité 1, confondre, erreur, mnemo, vraifaux et ajout ; 3 pour demonstration, exercice et exemple de priorité 2.
+Champ "niveau" : 1 pour definition, propriete, formule_cle, equation, reperes, seuils, tableau, carte_type, variations et vocabulaire ; 2 pour methode, remarque, notation, limite, exemple de priorité 1, confondre, erreur, mnemo, vraifaux et ajout ; 3 pour demonstration, exercice et exemple de priorité 2.
 
 Attendu en plus des autres niveaux :
 - une demonstration pour chaque propriété importante (champ "pour"). Si la leçon ne la démontre pas, écris-la, en commençant par « Démonstration ajoutée : » ; si tu ne sais pas la démontrer proprement, dis-le dans « points_incertitude » ;

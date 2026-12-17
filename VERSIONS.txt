@@ -1,3 +1,74 @@
+v2.2 — 16 décembre 2026
+=======================
+La chimie entre dans Lemon : six rubriques, huit schémas, une notation.
+Côté physique : le ressort devient un vrai schéma.
+
+SIX NOUVELLES RUBRIQUES
+- equation : une équation chimique encadrée et centrée, en notation chimique.
+- reperes : les ordres de grandeur à citer de mémoire, une valeur par case.
+- seuils : un critère chiffré tracé en bande graduée (r/R, Δχ), avec ses bornes
+  posées sur les séparations.
+- carte_type : les mêmes champs répétés pour deux à quatre cas, en cartes côte à
+  côte — plus lisible qu'un tableau quand les valeurs sont longues.
+- notation : la légende des signes du chapitre (⊕, lacune, AXnEm, σ*).
+- limite : ce qu'un modèle rend, et ce qu'il n'explique pas, en vis-à-vis.
+Toutes sont vérifiées comme les autres : champ manquant, nombre de zones faux,
+carte dont les valeurs ne correspondent plus aux champs.
+
+HUIT SCHÉMAS DE CHIMIE, calculés par le site à partir d'une description
+- lewis : atome central, voisins, liaisons simples à triples, doublets, charges
+  formelles, lacune, et un atome de plus au bout (le H de O–H). Le site place
+  tout seul les directions et les points.
+- mesomerie : deux ou trois formes reliées par ↔, avec flèches courbes de
+  transfert si on les demande.
+- vsepr : il suffit de donner AXnEm. Le site connaît les treize géométries, trace
+  la représentation de Cram (coin plein, hachures), les doublets et l'angle.
+- cases : cases quantiques avec la règle de Hund appliquée par le site.
+- maille : CS, CC ou CFC en perspective, sites T, O ou C, cristaux ioniques à deux
+  espèces, direction de tangence et relation entre a et R, cote du paramètre.
+- orbitales : le site compte les électrons de valence, choisit l'ordre corrélé ou
+  non, remplit les niveaux, puis calcule l'indice de liaison et conclut
+  diamagnétique ou paramagnétique.
+- empilement : couches compactes ABAB ou ABCABC.
+- phase : trois domaines et trois courbes issues du point triple, pente de fusion
+  à gauche pour l'eau.
+
+PHYSIQUE : LE RESSORT
+- Nouveau schéma « ressort », horizontal (fixé à un mur) ou vertical (pendu à un
+  plafond), avec un à trois états du même ressort. Le pas des spires suit la
+  longueur : un ressort étiré se voit étiré.
+- L'allongement se cote tout seul par rapport à la longueur à vide, avec son trait
+  de repère. Les forces se décrivent comme dans « forces ». L'axe du mouvement
+  peut avoir son origine à la longueur à vide ou à la position d'équilibre.
+- Jusqu'ici, « ressort » n'était qu'un support du schéma de forces, dessiné d'un
+  seul trait : il manquait vraiment.
+
+NOTATION CHIMIQUE
+- ch(...) à l'intérieur des [[ ]] : ch(H2SO4), ch(SO4^2-), ch(Ca(OH)2), ch(Na+),
+  ch(H2O(l)), ch(2H2 + O2 -> 2H2O).
+- Indices collés ou soulignés, charges collées au symbole, états (s) (ℓ) (g) (aq),
+  flèches -> pour une réaction, <=> pour un équilibre, <-> pour la mésomérie.
+- Les symboles d'éléments restent droits ; C-F est lu comme une liaison, Cl- comme
+  une charge. Le signe micro µ devient la lettre grecque dans une formule.
+
+CORRECTIONS
+- Un schéma gardait la couleur de son encadré : les diagrammes placés dans un
+  exemple viraient à l'or. Ils reprennent l'encre de la fiche.
+- vec(P) dans l'étiquette d'un schéma dessine enfin la flèche au-dessus.
+- Un point remarquable d'une courbe peut appeler ses pointillés jusqu'aux axes, et
+  une asymptote porter son nom.
+
+AILLEURS
+- Nouvel exemple : « Chimie · architecture et cristallographie », cinq sections,
+  dix schémas, et exemple-fiche-chimie.pdf à côté des autres.
+- Le prompt de fiche documente tout cela ; les niveaux ont été revus (equation,
+  reperes, seuils et carte_type dès Express ; notation et limite à partir de
+  Standard).
+- 319 vérifications automatiques passent (206 auparavant).
+Fichiers modifiés : index.html, prompts/fiche.txt, prompts/memo.txt, VERSIONS.txt,
+LISEZMOI.txt, les PDF d'exemple. Nouveau : exemple-fiche-chimie.pdf.
+
+
 v2.1 — 16 décembre 2026
 -----------------------
 - Le site est toujours clair : il ne suit plus le mode sombre de l'ordinateur, qui

@@ -1,3 +1,61 @@
+v2.3 — 17 décembre 2026
+=======================
+L'informatique entre dans Lemon : une rubrique « code », deux schémas, et cinq
+fiches rangées dans leur propre menu.
+
+LA RUBRIQUE CODE
+- Nouvelle rubrique "code", pour un programme, un pseudo-code ou une session de
+  console. Trois langages : "python", "pseudo" (Tant que, Si, Sinon, retourner, ←)
+  et "console" (session >>> avec ses réponses).
+- Le site colore tout seul : mots-clés, noms de fonctions, chaînes, nombres,
+  commentaires, invites. L'IA n'écrit aucune balise, juste le code.
+- L'étiquette du bloc nomme le langage plutôt que de répéter « code ».
+- "lignes":true numérote, "sortie" montre un appel et son résultat, "note"
+  commente. Les lignes trop longues se replient sans jamais être coupées.
+- Le code échappe au contrôle des formules : un nom comme recherche_dicho n'est
+  plus pris pour une formule mal écrite. Au plus 26 lignes et 64 caractères par
+  ligne, vérifiés par le site.
+
+CODE DANS UNE PHRASE
+- Les accents graves affichent un bout de code en chasse fixe au fil du texte :
+  la fonction `len(L)`, le test `t[milieu] < e`. C'est aussi ce qui dit au site
+  de ne pas lire ce nom comme une formule.
+
+DEUX SCHÉMAS D'INFORMATIQUE
+- bits : un mot binaire découpé en zones nommées, pour l'octet, le complément à
+  deux et la norme IEEE 754. MSB et LSB sont posés tout seuls, chaque zone peut
+  afficher ce qu'elle vaut.
+- cellules : un tableau indexé. Sans étapes, il montre les indices, les indices
+  négatifs, une tranche et des pointeurs. Avec "etapes", chaque ligne est un tour
+  de dichotomie : les cases écartées grisent, la case du milieu ressort, et la
+  comparaison s'écrit à droite.
+
+CINQ FICHES D'INFORMATIQUE
+Un nouveau menu « Informatique », à côté d'« Exemples », range cinq fiches
+complètes, construites à partir des chapitres du cours :
+  1 · Découverte de Python
+  2 · Les types séquentiels
+  3 · Représentation des nombres
+  4 · Introduction à la complexité
+  5 · L'algorithme de dichotomie
+Elles sont dans index.html : elles ne dépendent pas du navigateur, contrairement
+à « Mes leçons ». Leurs PDF sont livrés à côté (info-1 à info-5).
+En tout : 159 éléments, 29 blocs de code, 13 schémas.
+
+CORRECTIONS
+- Sur un écran étroit, un long bout de code en ligne ou une longue formule
+  poussaient la page vers la droite. Le code se replie, la formule défile chez
+  elle : plus aucun débordement horizontal, sur aucune fiche.
+
+AILLEURS
+- Le prompt documente la rubrique code, les deux schémas, les accents graves et
+  une section « si la leçon est de l'informatique ».
+- Niveaux : "code" est autorisé dès Express, où il compte pour un élément.
+- 412 vérifications automatiques passent (331 auparavant).
+Fichiers modifiés : index.html, prompts/fiche.txt, VERSIONS.txt, LISEZMOI.txt.
+Nouveaux : info-1-python.pdf à info-5-dichotomie.pdf.
+
+
 v2.2.1 — 17 décembre 2026
 -------------------------
 - Vrai ou faux : la couleur de la pastille se devinait à travers le flou, vert pour

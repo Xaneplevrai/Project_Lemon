@@ -1,4 +1,4 @@
-## PROMPT LEMON — FICHE DE RÉVISION (v2.2)
+## PROMPT LEMON — FICHE DE RÉVISION (v2.3)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Ce fichier contient UN seul prompt pour les trois niveaux.
@@ -132,6 +132,12 @@ Rubriques de forme (v2) — chacune remplace des paragraphes quand le contenu s'
 - notation : la légende des signes du chapitre — pas des mots (c'est « vocabulaire »), des symboles et des conventions d'écriture.
   {"type":"notation","titre":"Lire un schéma de Lewis","entrees":[{"signe":"⊕ ⊖","sens":"charge formelle, pas la charge réelle"},{"signe":"[[AX_nE_m]]","sens":"n liaisons, m doublets non liants"}]}
   3 à 6 entrées. "sens" : 8 mots au plus.
+- code : un programme, un pseudo-code ou une session de console. C'est LA rubrique de l'informatique : une fiche d'algorithmique sans code ne sert à rien.
+  {"type":"code","langage":"python","titre":"recherche_dicho(t, e)","lignes":true,"code":"def recherche_dicho(t, e):\n    mini, maxi = 0, len(t) - 1\n    ...","sortie":">>> recherche_dicho([1, 2, 5], 5)\nTrue","note":"facultative"}
+  "langage" vaut "python" (par défaut), "pseudo" (pseudo-code en français : Tant que, Si, Sinon, retourner, ←) ou "console" (session >>> avec ses réponses). Le site colore tout seul : n'ajoute aucune balise.
+  "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation fait partie du code (4 espaces par niveau en Python).
+  "titre" nomme la fonction avec sa signature, "sortie" montre un appel et son résultat, "lignes":true numérote (utile si le texte renvoie à une ligne précise).
+  Au plus 26 lignes et 64 caractères par ligne : une fiche montre la fonction qui compte, pas un fichier entier. Commente seulement ce qui ne se devine pas.
 - limite : ce qu'un modèle rend, et ce qu'il n'explique pas. Une par modèle au plus, et seulement si la leçon pose la question.
   {"type":"limite","titre":"Modèle de Lewis","rend":"Le décompte des doublets et les charges formelles.","echoue":"Le paramagnétisme de [[ch(O2)]].","issue":"la théorie des orbitales moléculaires."}
   "issue" est facultative : ce vers quoi la leçon se tourne ensuite. 25 mots au plus par champ.
@@ -239,6 +245,21 @@ SCHÉMAS DE CHIMIE. Même principe : tu décris, le site trace.
   "schema": {"type":"phase","nom":"Eau","pente_fusion":"gauche"}
   Trois domaines et trois courbes issues du point triple. "pente_fusion":"gauche" pour l'eau (la glace fond sous pression), "droite" sinon. "triple" et "critique" acceptent {"nom":"…","x":0.3,"y":0.35} pour déplacer et renommer les points ; "critique":false retire le point critique. "nom_solide", "nom_liquide", "nom_gaz" renomment les domaines.
 
+SCHÉMAS D'INFORMATIQUE.
+
+· Mot binaire découpé en zones (octet, complément à deux, IEEE 754) :
+  "schema": {"type":"bits","nom":"13,625 en IEEE 754","mot":"01000001010110110110000000000000",
+             "zones":[{"n":1,"nom":"signe","valeur":"+"},{"n":8,"nom":"exposant","valeur":"127 + 3"},{"n":23,"nom":"mantisse"}]}
+  "mot" ne contient que des 0 et des 1 (64 au plus) ; les "n" des zones doivent les couvrir exactement. "valeur" écrit sous une zone ce qu'elle vaut. MSB et LSB sont posés tout seuls dès 8 bits ; "poids":false les retire.
+
+· Tableau indexé — indices, tranches, et surtout étapes d'une dichotomie :
+  "schema": {"type":"cellules","nom":"t","valeurs":[1,2,5,9,10,14,17,24,41],"indices":true,
+             "etapes":[{"de":0,"a":8,"milieu":4,"note":"10 > 5"},{"de":0,"a":3,"milieu":1,"note":"2 < 5"}]}
+  Chaque étape est une ligne du même tableau : les cases hors de [de, a] grisent, la case "milieu" ressort, "note" s'écrit à droite. 6 étapes au plus, 20 cases au plus.
+  Sans "etapes" : une seule ligne, avec "marques":[{"i":5,"nom":"s[5]"}] pour pointer une case et "zone":{"de":1,"a":2,"nom":"s[1:3]"} pour montrer une tranche. "negatifs":true ajoute les indices négatifs, "indices":false les retire.
+
+Pour comparer des complexités, sers-toi de "courbe" : {"type":"courbe","x":[1,30],"courbes":[{"f":"x","nom":"O(n)"},{"f":"x*x/10","nom":"O(n²)"},{"f":"log(x)/log(2)","nom":"O(log n)"}]}.
+
 3) Le dessin, en dernier recours seulement. Si ni 1 ni 2 ne convient et que le schéma est vraiment nécessaire, dessine-le en SVG dans le champ "svg" : un seul élément <svg> avec un viewBox d'environ 200 sur 120 ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g ; aucun script, aucun attribut style, aucune image extérieure ; des textes de 11 unités, à distance des traits. Il sera affiché avec la mention « à vérifier ».
 
 Si aucun des trois ne convient mais qu'un schéma aiderait, ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
@@ -261,6 +282,15 @@ Si aucun des trois ne convient mais qu'un schéma aiderait, ajoute à la racine 
 - Le nombre de lignes de « essentiel », de « pieges » et de questions d'« autotest » est fixé par la section 3.
 
 =======================================
+7 bis. SI LA LEÇON EST DE L'INFORMATIQUE
+- "matiere" vaut "informatique".
+- Toute notion qui s'écrit en code s'écrit en code : une methode décrit la démarche, une rubrique "code" donne le programme. Ne décris pas en douze lignes de prose ce qu'une fonction de huit lignes dit mieux.
+- Le pseudo-code du cours se garde en "langage":"pseudo" ; sa traduction Python se met dans un deuxième bloc, en "langage":"python". Les deux côte à côte valent mieux qu'un long commentaire.
+- Les résultats surprenants de la console (flottants, copies de listes, booléens paresseux) se montrent en "langage":"console" : c'est plus convaincant qu'une phrase.
+- La complexité se dit avec la notation [[ O(n) ]], [[ O(log_2 n) ]], [[ O(n^2) ]] : c'est une formule, donc des [[ ]]. Un "tableau" qui donne, pour chaque algorithme, son coût et son ordre de grandeur vaut mieux qu'un paragraphe.
+- Les messages d'erreur fréquents (IndexError, list index out of range) sont des "erreur" : le faux, le juste, et pourquoi.
+- Ne recopie pas les questions d'exercice du cours : ce qui compte, c'est la fonction qui y répond et l'idée qui la fait marcher.
+
 8. FORMULES
 =======================================
 Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jamais de barre oblique pour une fraction) :
@@ -273,6 +303,9 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - deux égalités côte à côte se séparent par « ; » : [[ v = g t ; z = {1|2} g t^2 ]]
 - symboles écrits directement : × · ± ≈ ≠ ≤ ≥ → ⇔ ∈ ∞ π Ω µ η ε Δ α β ℤ ℕ ℝ
 - les unités s'écrivent hors des [[ ]], juste après : [[ I = 2 ]] mA
+CODE DANS UNE PHRASE. Un nom de fonction, de variable ou un bout d'expression se met entre accents graves : la fonction `len(L)`, le test `t[milieu] < e`, la méthode `append`. Le site l'affiche en chasse fixe.
+C'est obligatoire : sans les accents graves, un nom comme recherche_dicho est pris pour une formule mal écrite et signalé comme une erreur. N'écris jamais de code dans des [[ ]] : [[ ]] est pour les mathématiques, les accents graves pour le code.
+
 FORMULES CHIMIQUES. Une formule chimique s'écrit ch(...) à l'intérieur des [[ ]] : [[ch(H2SO4)]], [[ch(SO4^2-)]], [[ch(Ca(OH)2)]].
 - les indices s'écrivent collés : ch(H2O) donne H₂O ; un indice littéral prend un souligné : ch(M_aX_b).
 - la charge se colle au symbole : ch(Na+), ch(Cl-), ch(Ca2+), ou avec ^ : ch(SO4^2-), ch(M^(b+)).
@@ -308,8 +341,9 @@ Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) 
 
 Réglage propre : nombre de questions d'auto-test [0 à 5] (défaut : 3).
 
-Rubriques autorisées, et elles seules : definition, propriete, methode, formule_cle, equation, reperes, seuils, tableau, carte_type, variations, vocabulaire, ajout.
+Rubriques autorisées, et elles seules : definition, propriete, methode, formule_cle, equation, code, reperes, seuils, tableau, carte_type, variations, vocabulaire, ajout.
 Interdites : exemple, remarque, notation, limite, demonstration, exercice, confondre, erreur, mnemo, vraifaux.
+En informatique, un bloc "code" compte pour un élément : garde-en 2 ou 3 au plus, les plus utiles.
 Champ "niveau" : 1 pour tous les éléments, sans exception.
 
 Volume : 10 à 16 éléments, 18 au grand maximum (un tableau compte pour un). Ce nombre ne monte pas avec la longueur de la leçon : plus la leçon est longue, plus le tri se resserre. Le tri retire aussi les conséquences qu'on refait de tête en deux lignes. Un tableau qui remplace trois éléments fait gagner de la place : préfère-le.
@@ -334,7 +368,7 @@ Réglages propres : alléger si la leçon est très longue [oui / non] (défaut 
 
 Rubriques autorisées, et elles seules : toutes celles de la section 6, sauf demonstration et exercice.
 Interdites : demonstration et exercice. Ce niveau explique et fait manipuler, il ne démontre pas.
-Champ "niveau" : 1 pour definition, propriete, formule_cle, equation, reperes, seuils, tableau, carte_type, variations et vocabulaire ; 2 pour tout le reste (notation et limite comprises).
+Champ "niveau" : 1 pour definition, propriete, formule_cle, equation, code, reperes, seuils, tableau, carte_type, variations et vocabulaire ; 2 pour tout le reste (notation et limite comprises).
 
 Volume : chaque définition et chaque propriété qui s'illustre a exactement UN exemple, de "priorite" 1 ; prends celui de la leçon s'il est bon, sinon écris-en un meilleur. Si « alléger » vaut oui et que la leçon est très longue, resserre sur les remarques secondaires et les exemples, jamais sur les énoncés.
 Pièges : 3 à 8. « essentiel » : 4 à 6 lignes. Schémas : partout où une image fait gagner du temps, sans dépasser un par notion. Un « vraifaux » par fiche au plus, en fin de section.
@@ -359,7 +393,7 @@ Deux interdits : pas de phrase qui ne dit rien (« cette notion est importante �
 Réglages propres : programme ou concours visé (facultatif) ; démonstrations [toutes / seulement les propriétés importantes] (défaut : seulement les importantes) ; nombre d'exercices [0 à 5] (défaut : 3) ; nombre de questions d'auto-test [0 à 12] (défaut : 8).
 
 Rubriques autorisées : toutes celles de la section 6.
-Champ "niveau" : 1 pour definition, propriete, formule_cle, equation, reperes, seuils, tableau, carte_type, variations et vocabulaire ; 2 pour methode, remarque, notation, limite, exemple de priorité 1, confondre, erreur, mnemo, vraifaux et ajout ; 3 pour demonstration, exercice et exemple de priorité 2.
+Champ "niveau" : 1 pour definition, propriete, formule_cle, equation, code, reperes, seuils, tableau, carte_type, variations et vocabulaire ; 2 pour methode, remarque, notation, limite, exemple de priorité 1, confondre, erreur, mnemo, vraifaux et ajout ; 3 pour demonstration, exercice et exemple de priorité 2.
 
 Attendu en plus des autres niveaux :
 - une demonstration pour chaque propriété importante (champ "pour"). Si la leçon ne la démontre pas, écris-la, en commençant par « Démonstration ajoutée : » ; si tu ne sais pas la démontrer proprement, dis-le dans « points_incertitude » ;

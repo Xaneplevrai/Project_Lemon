@@ -1,4 +1,4 @@
-LEMON v2.2.1 — site de fiches de révision (tout en HTML)
+LEMON v2.3 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -73,12 +73,33 @@ Rubriques ajoutées en v2.2, surtout pour la chimie :
   carte_type    les mêmes champs répétés pour 2 à 4 cas, en cartes côte à côte
   notation      la légende des signes du chapitre (⊕, lacune, AXnEm, σ*)
   limite        ce qu’un modèle rend et ce qu’il n’explique pas, en vis-à-vis
+  code          un programme : "python", "pseudo" (pseudo-code français) ou "console"
+                (session >>>). Le site colore seul ; "lignes" numérote, "sortie"
+                montre un appel et son résultat
 Le plan du chapitre (les sections en pastilles en haut de la fiche) est construit par
 le site ; il se retire dans « Plus d’options ».
 Ce que chaque niveau a le droit d’employer est écrit dans sa fiche d’identité :
-Express s’en tient à définition, propriété, méthode, formule clé, équation, repères,
-seuils, tableau, carte d’identité, variations et vocabulaire ; Standard y ajoute les
+Express s’en tient à définition, propriété, méthode, formule clé, équation, code,
+repères, seuils, tableau, carte d’identité, variations et vocabulaire ; Standard y ajoute les
 autres (dont notation et limite) sauf démonstration et exercice ; Approfondi a tout.
+
+LE CODE DANS UNE PHRASE
+-----------------------
+Un nom de fonction ou un bout d’expression se met entre accents graves : la fonction
+`len(L)`, le test `t[milieu] < e`. Le site l’affiche en chasse fixe, et surtout il
+cesse de le lire comme une formule mal écrite. Les [[ ]] sont pour les mathématiques,
+les accents graves pour le code.
+
+LA SECTION INFORMATIQUE
+-----------------------
+Le menu « Informatique » de l’en-tête range cinq fiches complètes : Découverte de
+Python, Les types séquentiels, Représentation des nombres, Introduction à la
+complexité, L’algorithme de dichotomie. Elles sont écrites dans index.html, donc
+elles suivent le fichier : contrairement à « Mes leçons », elles ne dépendent pas
+du navigateur et se retrouvent sur n’importe quel appareil.
+Pour en ajouter une, colle son JSON dans un bloc
+    <script id="ficheInfo6" type="application/json">…</script>
+et branche un bouton dans le menu, sur le modèle des cinq autres.
 
 LES FORMULES CHIMIQUES
 ----------------------
@@ -128,6 +149,10 @@ Trois moyens, du meilleur au dernier recours.
      ressort      masse et ressort, horizontal ou vertical, 1 à 3 états, allongement
                   coté par le site, forces, axe du mouvement
      circuit      circuit électrique (voir ci-dessous)
+   Informatique
+     bits         mot binaire découpé en zones (octet, complément à deux, IEEE 754)
+     cellules     tableau indexé : indices, indices négatifs, tranche, pointeurs, et
+                  surtout les étapes successives d’une dichotomie
    Chimie
      lewis        atome central, voisins, doublets, charges formelles, lacune
      mesomerie    2 ou 3 formes reliées par ↔, flèches de transfert

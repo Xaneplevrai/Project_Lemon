@@ -104,6 +104,7 @@ Notation, la même partout :
 - racine : √(expression)
 - somme : ∑
 - vecteur : vec(F), vec(F_(ext))
+Dans un texte (jamais dans une formule), ** ** met en gras ce qu'il faut retenir : au plus dix mots, au plus trois passages, jamais la phrase entière.
 - formule chimique : ch(...) — ch(H2SO4), ch(SO4^2-), ch(Ca(OH)2), ch(Na+), ch(H2O(l)), ch(2H2 + O2 -> 2H2O)
 - symboles : utilise directement × · ≤ ≥ ≠ ≈ → ∞ α β θ ω Δ π
 N'écris jamais une formule avec une barre oblique pour une fraction (a/b) : écris {a|b}.

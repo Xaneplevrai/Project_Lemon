@@ -1,3 +1,51 @@
+v2.5.1 — 17 décembre 2026
+-------------------------
+- Le gras était surligné de citron : trop voyant sur une fiche déjà colorée. Il
+  est maintenant du gras ordinaire, simplement plus appuyé et plus foncé que le
+  texte autour. Rien d'autre ne change : les mêmes ** **, les mêmes garde-fous,
+  les mêmes passages dans les fiches.
+Fichiers modifiés : index.html, VERSIONS.txt, LISEZMOI.txt, les PDF.
+
+
+v2.5 — 17 décembre 2026
+=======================
+Le gras : ce qu'il faut retenir ressort du paragraphe.
+
+CE QUI CHANGE
+- Dans un texte, ** ** met un passage en gras, souligné d'un trait de surligneur
+  citron. À l'écran comme à l'impression.
+- Le gras peut envelopper une formule [[ ]] ou un bout de code entre accents
+  graves : **la borne `j` est exclue**, **[[ f(a) × f(b) < 0 ]]**.
+- Il ne se déclenche jamais à l'intérieur d'un code : « 2 ** 3 ** 2 » écrit entre
+  accents graves reste une puissance Python, pas du gras.
+
+TROIS GARDE-FOUS, VÉRIFIÉS PAR LE SITE
+- Dix mots au plus par passage : au-delà, le site le signale.
+- Trois passages au plus dans un même texte.
+- Un ** non refermé est signalé plutôt que laissé à l'écran.
+Si tout est en gras, rien ne l'est : ces limites sont là pour ça.
+
+LES FICHES EXISTANTES SONT PASSÉES AU GRAS
+Les cinq fiches d'informatique et l'exemple de chimie ont été relus : l'essentiel,
+les pièges, les définitions et les propriétés portent maintenant le gras sur ce
+qui compte. Entre 17 et 33 passages par fiche, jamais une phrase entière.
+
+LE PROMPT
+- Une section « LE GRAS » dit quoi mettre en gras : le mot défini et la condition
+  qui le fait tenir, l'hypothèse et la conclusion d'une propriété, le geste
+  décisif d'une étape, le mot qui change tout dans un piège. Et ce qu'il ne faut
+  pas mettre : une explication « Autrement dit… », déjà courte, n'en a pas besoin.
+- Le prompt du mémo le mentionne aussi.
+
+SOUS LE CAPOT
+- La lecture d'un texte de fiche a été refaite : une seule passe de gauche à
+  droite reconnaît les formules, le code et le gras, au lieu de trois passes
+  emboîtées. C'est ce qui permet au gras d'envelopper les deux autres.
+- 493 vérifications automatiques passent (454 auparavant).
+Fichiers modifiés : index.html, prompts/fiche.txt, prompts/memo.txt, VERSIONS.txt,
+LISEZMOI.txt, les PDF d'exemple et les cinq PDF d'informatique.
+
+
 v2.4 — 17 décembre 2026
 =======================
 Une bibliothèque de fiches déjà faites, rangée par matière.

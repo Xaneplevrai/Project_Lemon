@@ -1,4 +1,4 @@
-LEMON v2.4 — site de fiches de révision (tout en HTML)
+LEMON v2.5.1 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -82,6 +82,17 @@ Ce que chaque niveau a le droit d’employer est écrit dans sa fiche d’identi
 Express s’en tient à définition, propriété, méthode, formule clé, équation, code,
 repères, seuils, tableau, carte d’identité, variations et vocabulaire ; Standard y ajoute les
 autres (dont notation et limite) sauf démonstration et exercice ; Approfondi a tout.
+
+LE GRAS
+-------
+Dans un texte, ** ** met en gras ce qu’il faut retenir : **la borne de droite est
+exclue**. C’est du gras ordinaire, plus appuyé et plus foncé que le texte autour.
+Le gras peut envelopper une formule ou du code : **la borne `j` est exclue**. En
+revanche il ne se déclenche jamais à l’intérieur d’un code, donc `2 ** 3 ** 2` reste
+une puissance Python.
+Trois limites, vérifiées par le site : dix mots au plus par passage, trois passages
+au plus par texte, et un ** non refermé est signalé. Si tout est en gras, rien ne
+l’est.
 
 LE CODE DANS UNE PHRASE
 -----------------------

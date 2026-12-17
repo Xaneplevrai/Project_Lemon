@@ -1,4 +1,4 @@
-## PROMPT LEMON — FICHE DE RÉVISION (v2.3)
+## PROMPT LEMON — FICHE DE RÉVISION (v2.5)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Ce fichier contient UN seul prompt pour les trois niveaux.
@@ -303,6 +303,20 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - deux égalités côte à côte se séparent par « ; » : [[ v = g t ; z = {1|2} g t^2 ]]
 - symboles écrits directement : × · ± ≈ ≠ ≤ ≥ → ⇔ ∈ ∞ π Ω µ η ε Δ α β ℤ ℕ ℝ
 - les unités s'écrivent hors des [[ ]], juste après : [[ I = 2 ]] mA
+LE GRAS. Encadre de ** ** ce qu'il faut retenir à l'intérieur d'un texte : **tableau trié**, **la borne de droite est exclue**. Le site le fait ressortir.
+C'est une obligation, pas une option : un texte de plus de deux lignes sans aucun gras est un texte où le lecteur ne sait pas quoi regarder.
+Ce qui se met en gras :
+- dans une definition, le mot défini à sa première apparition, et la condition sans laquelle la définition tombe ;
+- dans une propriete, l'hypothèse qui doit être vérifiée et la conclusion qu'on en tire ;
+- dans une methode, le geste décisif de l'étape, pas toute l'étape ;
+- dans un piege, une erreur ou une remarque, le mot qui change tout ;
+- dans une explication « Autrement dit… », rien : elle est déjà la version courte.
+Trois règles de mesure, vérifiées par le site :
+- au plus DIX mots par passage en gras, et vise plutôt deux ou trois ;
+- au plus TROIS passages en gras dans un même texte ;
+- jamais une phrase entière, jamais un titre entier. Si tout est en gras, rien ne l'est.
+Le gras se met dans le texte courant, jamais dans une formule [[ ]] ni dans du code entre accents graves : il n'y ferait rien.
+
 CODE DANS UNE PHRASE. Un nom de fonction, de variable ou un bout d'expression se met entre accents graves : la fonction `len(L)`, le test `t[milieu] < e`, la méthode `append`. Le site l'affiche en chasse fixe.
 C'est obligatoire : sans les accents graves, un nom comme recherche_dicho est pris pour une formule mal écrite et signalé comme une erreur. N'écris jamais de code dans des [[ ]] : [[ ]] est pour les mathématiques, les accents graves pour le code.
 

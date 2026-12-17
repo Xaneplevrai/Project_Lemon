@@ -1,4 +1,4 @@
-LEMON v2.3 — site de fiches de révision (tout en HTML)
+LEMON v2.4 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -90,16 +90,38 @@ Un nom de fonction ou un bout d’expression se met entre accents graves : la fo
 cesse de le lire comme une formule mal écrite. Les [[ ]] sont pour les mathématiques,
 les accents graves pour le code.
 
-LA SECTION INFORMATIQUE
------------------------
-Le menu « Informatique » de l’en-tête range cinq fiches complètes : Découverte de
-Python, Les types séquentiels, Représentation des nombres, Introduction à la
-complexité, L’algorithme de dichotomie. Elles sont écrites dans index.html, donc
-elles suivent le fichier : contrairement à « Mes leçons », elles ne dépendent pas
-du navigateur et se retrouvent sur n’importe quel appareil.
-Pour en ajouter une, colle son JSON dans un bloc
-    <script id="ficheInfo6" type="application/json">…</script>
-et branche un bouton dans le menu, sur le modèle des cinq autres.
+LA BIBLIOTHÈQUE
+---------------
+Le bouton « Bibliothèque », dans l’en-tête et sur l’écran d’accueil, ouvre les fiches
+déjà faites, rangées par matière : mathématiques, physique, chimie, informatique.
+Seule l’informatique est garnie pour l’instant (les cinq chapitres du cours) ; les
+autres matières attendent leurs premières fiches.
+Chaque carte annonce ce qu’elle contient — sections, programmes, schémas — et ces
+comptes sont calculés par le site, pas écrits à la main. Une recherche filtre sur le
+titre et le chapitre, des puces filtrent par matière.
+
+Ces fiches sont écrites dans index.html, donc elles suivent le fichier : contrairement
+à « Mes leçons », elles ne dépendent pas du navigateur et se retrouvent sur n’importe
+quel appareil.
+
+POUR AJOUTER UNE FICHE À LA BIBLIOTHÈQUE
+----------------------------------------
+Un seul bloc à coller dans index.html, à côté des autres :
+
+    <script id="ficheInfo6" type="application/json" class="fiche-biblio"
+            data-numero="6" data-chapitre="Chapitre 6">
+    { … le JSON de la fiche … }
+    </script>
+
+C’est tout : pas de bouton à brancher, pas de liste à tenir à jour. La matière vient
+de "meta.matiere" (maths, physique, chimie, informatique), le titre de "meta.titre",
+et les comptes sont relus à chaque ouverture. "data-numero" et "data-chapitre" sont
+facultatifs : sans eux, la carte se contente du titre.
+
+Trois endroits différents, à ne pas confondre :
+  Bibliothèque  les fiches déjà faites, écrites dans index.html, partout avec toi
+  Mes leçons    celles que tu enregistres toi-même, gardées dans ce navigateur
+  Exemples      les démonstrations de ce que le site sait faire
 
 LES FORMULES CHIMIQUES
 ----------------------

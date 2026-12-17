@@ -1,3 +1,40 @@
+v2.4 — 17 décembre 2026
+=======================
+Une bibliothèque de fiches déjà faites, rangée par matière.
+
+LA BIBLIOTHÈQUE
+- Un bouton « Bibliothèque » dans l'en-tête, et un second sur l'écran d'accueil,
+  ouvrent un panneau qui range les fiches prêtes à ouvrir.
+- Quatre matières : mathématiques, physique, chimie, informatique. Seule
+  l'informatique est garnie pour l'instant, avec ses cinq chapitres ; les trois
+  autres sont annoncées en une ligne, « ces matières attendent leurs premières
+  fiches », au lieu d'occuper un bloc vide chacune.
+- Chaque fiche est une carte : son numéro, son titre, son chapitre, et ce qu'elle
+  contient — 5 sections · 8 programmes · 1 schéma. Ces comptes sont calculés par
+  le site en lisant la fiche : il n'y a aucun chiffre à tenir à jour.
+- Une recherche filtre sur le titre et le chapitre ; des puces filtrent par
+  matière, et celles qui n'ont encore aucune fiche ne sont pas cliquables.
+- La fiche ouverte est repérée dans la liste. Échap, la croix ou un clic à côté
+  referment le panneau. Sur téléphone, il s'affiche en plein écran, sur une colonne.
+
+AJOUTER UNE FICHE, PLUS TARD
+- Une fiche s'inscrit en collant UN bloc dans index.html :
+    <script id="…" type="application/json" class="fiche-biblio"
+            data-numero="6" data-chapitre="Chapitre 6">{ … }</script>
+  La matière et le titre sont lus dans "meta" : il n'y a pas de seconde liste à
+  tenir à jour, ni de bouton à brancher. La matière se déduit de "meta.matiere",
+  qu'elle soit écrite « maths », « mathématiques », « physique », « chimie » ou
+  « informatique ».
+- Le menu « Informatique » de la v2.3, qui listait les cinq fiches en dur,
+  disparaît : la bibliothèque le remplace.
+
+AILLEURS
+- « Mes leçons » (gardées dans le navigateur) et « Exemples » (les démonstrations
+  du site) ne bougent pas : ce sont trois choses différentes.
+- 454 vérifications automatiques passent (412 auparavant).
+Fichiers modifiés : index.html, VERSIONS.txt, LISEZMOI.txt, les PDF d'exemple.
+
+
 v2.3 — 17 décembre 2026
 =======================
 L'informatique entre dans Lemon : une rubrique « code », deux schémas, et cinq

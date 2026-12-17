@@ -178,7 +178,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
   .paper{max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
   .k,.u,.fig,.fcle,.duo,.corr{break-inside:avoid}
   h2{break-after:avoid}
-  .paper .vfl .rep{filter:none}
+  .paper .vfl .rep{filter:none;--vf-v:#e4f1e7;--vf-vt:#2f5a3a;--vf-f:#f6e3dc;--vf-ft:#7d3522}
   .paper .plan a{border-color:#d9d6cc}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -315,10 +315,10 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 .paper .vfl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;
   border-bottom:1px dashed #e3e0d6;color:#1c2230;font-size:15px}
 .paper .vfl>div:last-child{border-bottom:0}
-.paper .vfl .rep{flex:0 0 auto;text-align:right;max-width:46%;filter:blur(4.5px);transition:filter .15s;cursor:help}
-.paper .vfl>div:hover .rep,.paper .vfl .rep:focus{filter:none;outline:none}
+.paper .vfl .rep{flex:0 0 auto;text-align:right;max-width:46%;filter:blur(5px) grayscale(1);transition:filter .15s;cursor:help}
+.paper .vfl>div:hover .rep,.paper .vfl .rep:focus{filter:none;outline:none;--vf-v:#e4f1e7;--vf-vt:#2f5a3a;--vf-f:#f6e3dc;--vf-ft:#7d3522}
 .paper .vfl em{font-style:normal;font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:7px}
-.paper .vfl em.v{background:#e4f1e7;color:#2f5a3a}.paper .vfl em.f{background:#f6e3dc;color:#7d3522}
+.paper .vfl em.v{background:var(--vf-v,#ebe9e2);color:var(--vf-vt,#56534c)}.paper .vfl em.f{background:var(--vf-f,#ebe9e2);color:var(--vf-ft,#56534c)}
 .paper .eqc{color:var(--eqc)}.paper .odg{color:var(--odg)}.paper .seu{color:var(--seu)}
 .paper .cid{color:var(--cid)}.paper .nta{color:var(--nta)}.paper .lim{color:var(--lim)}
 
@@ -416,6 +416,12 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
   padding:9px 12px;margin:10px 0;font-size:13px;color:var(--mu)}
 .paper .pied{margin-top:34px;padding-top:11px;border-top:1px solid #ecebe6;
   font-size:11.5px;color:var(--mu);display:flex;justify-content:space-between;gap:12px}
+
+/* Sur papier, la réponse d’un vrai/faux se lit : nette et colorée.
+   Cette règle doit rester la dernière de la feuille pour l’emporter. */
+@media print{
+  .paper .vfl .rep{filter:none;--vf-v:#e4f1e7;--vf-vt:#2f5a3a;--vf-f:#f6e3dc;--vf-ft:#7d3522}
+}
 </style>
 </head>
 <body>
@@ -526,7 +532,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
       </div>
     </details>
 
-    <p class="version">Lemon v2.2 · 16 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
+    <p class="version">Lemon v2.2.1 · 17 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
@@ -4298,7 +4304,7 @@ $("#btnHtml").addEventListener("click",()=>{
 <style>:root{--co:#b8652f;--cv:#4f7a5a}body{margin:0;background:#fff}
 .paper{max-width:820px;margin:0 auto;padding:40px 46px}
 @media print{@page{size:A4;margin:14mm 14mm 16mm}.paper{max-width:none;padding:0}
-.k,.u,.fig,.fcle,.duo,.corr{break-inside:avoid}h2{break-after:avoid}.paper .vfl .rep{filter:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.k,.u,.fig,.fcle,.duo,.corr{break-inside:avoid}h2{break-after:avoid}.paper .vfl .rep{filter:none;--vf-v:#e4f1e7;--vf-vt:#2f5a3a;--vf-f:#f6e3dc;--vf-ft:#7d3522}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 ${css}</style></head><body>${defs}<article class="${esc(fiche.className)}">${fiche.innerHTML}</article></body></html>`;
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([doc],{type:"text/html;charset=utf-8"}));

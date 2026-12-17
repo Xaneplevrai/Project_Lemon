@@ -1,4 +1,4 @@
-LEMON v2.2 — site de fiches de révision (tout en HTML)
+LEMON v2.2.1 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -62,8 +62,9 @@ Rubriques de forme, nouvelles en v2 :
   confondre     deux notions voisines en vis-à-vis
   erreur        une erreur de copie typique, et la version juste
   mnemo         un moyen mnémotechnique, rare
-  vraifaux      auto-test éclair ; la réponse est floutée à l’écran, lisible au survol,
-                et imprimée en clair
+  vraifaux      auto-test éclair ; la réponse est floutée et décolorée à l’écran (les
+                pastilles sont grises et de même largeur, rien ne se devine), lisible
+                au survol, et imprimée en clair avec ses couleurs
 Rubriques ajoutées en v2.2, surtout pour la chimie :
   equation      une équation chimique encadrée et centrée (notation chimique, sans [[ ]])
   reperes       les ordres de grandeur à citer de mémoire, une valeur par case

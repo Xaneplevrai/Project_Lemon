@@ -1,3 +1,15 @@
+v2.2.1 — 17 décembre 2026
+-------------------------
+- Vrai ou faux : la couleur de la pastille se devinait à travers le flou, vert pour
+  vrai, rouge pour faux. Tant que la réponse est cachée, les deux pastilles sont
+  grises et de même largeur ; la couleur ne revient qu'au survol. Le flou enlève
+  aussi la teinte, au cas où la leçon glisserait de la couleur dans l'explication.
+- Au passage : à l'impression, les réponses restaient floutées, alors qu'elles
+  doivent être lisibles sur le papier. La feuille de style de la fiche portait la
+  règle d'écran après celle d'impression, qui ne s'appliquait donc jamais.
+Fichiers modifiés : index.html, VERSIONS.txt, LISEZMOI.txt, les PDF d'exemple.
+
+
 v2.2 — 16 décembre 2026
 =======================
 La chimie entre dans Lemon : six rubriques, huit schémas, une notation.

@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """Recopie les prompts de prompts/ dans index.html.
 
-prompts/fiche.txt (le prompt unique des fiches : un tronc commun et trois fiches
-d'identité de niveau) et prompts/memo.txt sont la version qui fait foi : tu les
-modifies, tu lances ce script, et le site sert la nouvelle version. C'est le site
-qui assemble le prompt de fiche au moment de le copier, selon le niveau choisi.
+Depuis la v2.6, le prompt de fiche n'est plus un fichier unique : il est assemblé
+par le site à partir de trois morceaux.
+
+    tronc-complet.txt   les règles générales, pour une IA puissante
+    tronc-leger.txt     les mêmes, réécrites court, pour une IA plus faible
+    matiere-*.txt       ce qui est propre à chaque matière, en deux versions
+
+Le tronc contient {{MATIERE}} (où le module de la matière vient s'insérer),
+{{IDENTITE}} (le bloc du niveau), {{NIVEAU}}, {{PROFONDEUR}} et {{NOM_MATIERE}}.
+Ces fichiers sont la version qui fait foi : tu les modifies, tu lances ce script,
+et le site sert la nouvelle version.
 
     python integrer_prompts.py
 """
@@ -14,34 +21,65 @@ from pathlib import Path
 
 ICI = Path(__file__).parent
 PAGE = ICI / "index.html"
-FICHIERS = [("Fiche", "fiche.txt"), ("Memo", "memo.txt")]
-MARQUES = ["@@@ NIVEAU 1 @@@", "@@@ NIVEAU 2 @@@", "@@@ NIVEAU 3 @@@", "@@@ FIN @@@"]
+
+TRONCS = [("TroncComplet", "tronc-complet.txt"), ("TroncLeger", "tronc-leger.txt")]
+MATIERES = [("Maths", "matiere-maths.txt"), ("Physique", "matiere-physique.txt"),
+            ("Chimie", "matiere-chimie.txt"), ("Info", "matiere-info.txt")]
+FICHIERS = TRONCS + MATIERES + [("Memo", "memo.txt")]
+
 DEBUT, FIN = "<!-- PROMPTS:DEBUT -->", "<!-- PROMPTS:FIN -->"
+
+
+def blocs_fermes(texte, nom):
+    """Chaque @@@ MARQUE @@@ doit avoir son @@@ FIN @@@ : sinon le site
+       assemblerait plusieurs blocs d'un coup sans rien signaler."""
+    utile = "\n".join(l for l in texte.split("\n") if not l.startswith("##"))
+    ouverts = re.findall(r"@@@ (?!FIN )([A-ZÉ0-9 ]+) @@@", utile)
+    fins = utile.count("@@@ FIN @@@")
+    if len(ouverts) != fins:
+        sys.exit(f"{nom} : {len(ouverts)} bloc(s) ouvert(s) pour {fins} « @@@ FIN @@@ ». "
+                 "Ferme chaque bloc par le sien.")
+    return ouverts
 
 
 def main():
     blocs = []
     for cle, nom in FICHIERS:
-        texte = (ICI / "prompts" / nom).read_text(encoding="utf-8").strip()
-        if nom == "fiche.txt":
-            manque = [m for m in MARQUES if m not in texte]
-            if manque:
-                sys.exit(f"fiche.txt : marque introuvable {manque[0]!r}, le site ne saurait pas assembler le prompt.")
+        chemin = ICI / "prompts" / nom
+        if not chemin.exists():
+            sys.exit(f"prompts/{nom} est introuvable.")
+        texte = chemin.read_text(encoding="utf-8").strip()
         if "</script" in texte.lower():
             sys.exit(f"{nom} contient « </script » : impossible de l'insérer dans la page.")
-        blocs.append(f'<script id="prompt{cle}" type="text/plain">\n{texte}\n</script>')
-    region = DEBUT + "\n" + "\n".join(blocs) + "\n" + FIN
 
+        marques = blocs_fermes(texte, nom)
+        utile = "\n".join(l for l in texte.split("\n") if not l.startswith("##"))
+        if (cle, nom) in TRONCS:
+            attendus = ["NIVEAU 1", "NIVEAU 2"] + (["NIVEAU 3"] if cle == "TroncComplet" else [])
+            manque = [m for m in attendus if m not in marques]
+            if manque:
+                sys.exit(f"{nom} : bloc « @@@ {manque[0]} @@@ » introuvable.")
+            for gabarit in ("{{IDENTITE}}", "{{MATIERE}}", "{{NIVEAU}}", "{{PROFONDEUR}}"):
+                if gabarit not in utile:
+                    sys.exit(f"{nom} : {gabarit} manque, le site ne saurait pas quoi y mettre.")
+        if (cle, nom) in MATIERES:
+            manque = [m for m in ("COMPLET", "LEGER") if m not in marques]
+            if manque:
+                sys.exit(f"{nom} : bloc « @@@ {manque[0]} @@@ » introuvable.")
+
+        blocs.append(f'<script id="prompt{cle}" type="text/plain">\n{texte}\n</script>')
+
+    region = DEBUT + "\n" + "\n".join(blocs) + "\n" + FIN
     page = PAGE.read_text(encoding="utf-8")
-    if DEBUT in page:
-        motif = re.escape(DEBUT) + r".*?" + re.escape(FIN)
-    else:                                   # première fois : on remplace l'ancien bloc unique
-        motif = r'<script id="promptIA" type="text/plain">.*?</script>'
+    if DEBUT not in page:
+        sys.exit("Emplacement des prompts introuvable dans index.html.")
+    motif = re.escape(DEBUT) + r".*?" + re.escape(FIN)
     page, n = re.subn(motif, lambda m: region, page, count=1, flags=re.S)
     if not n:
         sys.exit("Emplacement des prompts introuvable dans index.html.")
     PAGE.write_text(page, encoding="utf-8")
-    print(f"{len(blocs)} prompts intégrés dans {PAGE.name}.")
+    print(f"{len(blocs)} prompts intégrés dans {PAGE.name} "
+          f"({sum(len(b) for b in blocs):,} caractères).".replace(",", " "))
 
 
 if __name__ == "__main__":

@@ -1,3 +1,72 @@
+v2.6 — 17 décembre 2026
+=======================
+Un prompt par matière, et une version pour les IA plus faibles.
+
+POURQUOI
+Le prompt unique faisait 37,8 Ko : quatre matières, trois niveaux, vingt-deux
+rubriques et dix-huit schémas dans la même page. Un modèle puissant s'en
+accommode ; un modèle gratuit s'y perd et rend une fiche pauvre.
+
+LE PROMPT EST MAINTENANT ASSEMBLÉ PAR LE SITE
+  tronc-complet.txt ou tronc-leger.txt     les règles générales
++ matiere-<matière>.txt                    ce qui est propre à la matière
++ le bloc du niveau                        Express, Standard ou Approfondi
+Une règle commune se change une fois, dans le tronc ; une règle propre à une
+matière, dans son module. integrer_prompts.py vérifie que chaque bloc est fermé
+et qu'aucun gabarit ne manque avant d'écrire dans la page.
+
+  Matière          avant      complet        léger
+  Mathématiques   37,8 Ko    22,9 Ko (−40 %)  8,3 Ko (−78 %)
+  Physique        37,8 Ko    26,9 Ko (−29 %)  8,5 Ko (−77 %)
+  Chimie          37,8 Ko    28,0 Ko (−26 %)  8,9 Ko (−77 %)
+  Informatique    37,8 Ko    25,9 Ko (−31 %)  8,5 Ko (−78 %)
+
+DEUX NOUVEAUX CHOIX À L'ÉTAPE 1
+- La matière : maths, physique, chimie, informatique.
+- Ton IA : puissante, ou plus légère. La version légère garde huit rubriques,
+  s'arrête à Standard, donne le squelette du JSON d'un bloc, pose des bornes
+  chiffrées, et finit par une petite leçon avec le JSON exact qu'elle doit
+  donner — c'est ce qui aide le plus un modèle faible.
+
+LE LATEX EST ACCEPTÉ
+Les IA légères écrivent en LaTeX quoi qu'on leur demande. Le site traduit :
+\frac, \sqrt, \vec, \ce, \mathbb, \left \right, les lettres grecques, les
+fonctions usuelles, les exposants et indices groupés, et les délimiteurs $…$,
+\(…\) et \[…\] qui deviennent des doubles crochets. Chaque formule traduite
+est listée dans le rapport, avant et après, pour que tu puisses la vérifier.
+
+LA RÉPARATION LOCALE
+Avant de valider, le site redresse ce qu'il peut sans rien inventer :
+identifiants manquants ou en double, niveau absent déduit du type, exemple sans
+priorité, lignes de tableau incomplètes, clôtures ``` autour d'un code, renvoi
+« pour » vers un élément inexistant, piège rattaché à une section absente,
+« essentiel » donné en une phrase, éléments posés sans section, virgule en trop
+et guillemets courbes dans le JSON. Tout est dit dans un rapport dépliable.
+Ce qu'aucun programme ne peut deviner reste signalé — et un bouton copie alors
+un PROMPT DE RÉPARATION qui demande à l'IA de corriger sa propre réponse, avec
+la liste exacte des défauts et l'interdiction d'inventer quoi que ce soit.
+
+PARTIE PAR PARTIE
+Pour une leçon longue, ou une IA qui s'essouffle : coche « Partie par partie »,
+donne le numéro, et le prompt gagne une consigne qui demande cette partie seule.
+À l'étape 2, « Ajouter une partie » recolle les morceaux : les sections se
+remplacent par leur identifiant, les pièges et les questions suivent leur
+section, les identifiants d'éléments sont renumérotés d'un bout à l'autre, et
+chaque partie garde la profondeur à laquelle elle a été produite. Si la réponse
+porte un autre titre, le site demande avant de fusionner.
+
+AUTRE
+- Une réponse illisible n'efface plus la leçon déjà chargée.
+- La rigueur propre à chaque matière a rejoint son module : un prompt de
+  physique ne parle plus des règles de la chimie.
+- Les listes de rubriques des niveaux sont dites par exclusion, donc valables
+  en toute matière.
+
+Fichiers modifiés : index.html, integrer_prompts.py, prompts/ (six fichiers),
+VERSIONS.txt, LISEZMOI.txt. Nouveau : prompts-v2.6.html, la page de comparaison.
+Contrôles : 707 vérifications automatiques, toutes au vert.
+
+
 v2.5.1 — 17 décembre 2026
 -------------------------
 - Le gras était surligné de citron : trop voyant sur une fiche déjà colorée. Il

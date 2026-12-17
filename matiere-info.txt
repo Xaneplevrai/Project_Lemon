@@ -1,0 +1,74 @@
+@@@ COMPLET @@@
+- Rigueur propre à l'informatique : complexités justifiées, cas de base et conditions d'arrêt, bornes d'indices, types et effets de bord, code qui tourne tel quel.
+
+- code : un programme, un pseudo-code ou une session de console. C'est LA rubrique de l'informatique : une fiche d'algorithmique sans code ne sert à rien.
+  {"type":"code","langage":"python","titre":"recherche_dicho(t, e)","lignes":true,"code":"def recherche_dicho(t, e):\n    mini, maxi = 0, len(t) - 1\n    ...","sortie":">>> recherche_dicho([1, 2, 5], 5)\nTrue","note":"facultative"}
+  "langage" vaut "python" (par défaut), "pseudo" (pseudo-code en français : Tant que, Si, Sinon, retourner, ←) ou "console" (session >>> avec ses réponses). Le site colore tout seul : n'ajoute aucune balise.
+  "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation fait partie du code (4 espaces par niveau en Python).
+  "titre" nomme la fonction avec sa signature, "sortie" montre un appel et son résultat, "lignes":true numérote (utile si le texte renvoie à une ligne précise).
+  Au plus 26 lignes et 64 caractères par ligne : une fiche montre la fonction qui compte, pas un fichier entier. Commente seulement ce qui ne se devine pas.
+SCHÉMAS D'INFORMATIQUE.
+
+· Mot binaire découpé en zones (octet, complément à deux, IEEE 754) :
+  "schema": {"type":"bits","nom":"13,625 en IEEE 754","mot":"01000001010110110110000000000000",
+             "zones":[{"n":1,"nom":"signe","valeur":"+"},{"n":8,"nom":"exposant","valeur":"127 + 3"},{"n":23,"nom":"mantisse"}]}
+  "mot" ne contient que des 0 et des 1 (64 au plus) ; les "n" des zones doivent les couvrir exactement. "valeur" écrit sous une zone ce qu'elle vaut. MSB et LSB sont posés tout seuls dès 8 bits ; "poids":false les retire.
+
+· Tableau indexé — indices, tranches, et surtout étapes d'une dichotomie :
+  "schema": {"type":"cellules","nom":"t","valeurs":[1,2,5,9,10,14,17,24,41],"indices":true,
+             "etapes":[{"de":0,"a":8,"milieu":4,"note":"10 > 5"},{"de":0,"a":3,"milieu":1,"note":"2 < 5"}]}
+  Chaque étape est une ligne du même tableau : les cases hors de [de, a] grisent, la case "milieu" ressort, "note" s'écrit à droite. 6 étapes au plus, 20 cases au plus.
+  Sans "etapes" : une seule ligne, avec "marques":[{"i":5,"nom":"s[5]"}] pour pointer une case et "zone":{"de":1,"a":2,"nom":"s[1:3]"} pour montrer une tranche. "negatifs":true ajoute les indices négatifs, "indices":false les retire.
+
+Pour comparer des complexités, sers-toi de "courbe" : {"type":"courbe","x":[1,30],"courbes":[{"f":"x","nom":"O(n)"},{"f":"x*x/10","nom":"O(n²)"},{"f":"log(x)/log(2)","nom":"O(log n)"}]}.
+
+=======================================
+7 bis. SI LA LEÇON EST DE L'INFORMATIQUE
+- "matiere" vaut "informatique".
+- Toute notion qui s'écrit en code s'écrit en code : une methode décrit la démarche, une rubrique "code" donne le programme. Ne décris pas en douze lignes de prose ce qu'une fonction de huit lignes dit mieux.
+- Le pseudo-code du cours se garde en "langage":"pseudo" ; sa traduction Python se met dans un deuxième bloc, en "langage":"python". Les deux côte à côte valent mieux qu'un long commentaire.
+- Les résultats surprenants de la console (flottants, copies de listes, booléens paresseux) se montrent en "langage":"console" : c'est plus convaincant qu'une phrase.
+- La complexité se dit avec la notation [[ O(n) ]], [[ O(log_2 n) ]], [[ O(n^2) ]] : c'est une formule, donc des [[ ]]. Un "tableau" qui donne, pour chaque algorithme, son coût et son ordre de grandeur vaut mieux qu'un paragraphe.
+- Les messages d'erreur fréquents (IndexError, list index out of range) sont des "erreur" : le faux, le juste, et pourquoi.
+- Ne recopie pas les questions d'exercice du cours : ce qui compte, c'est la fonction qui y répond et l'idée qui la fait marcher.
+
+CODE DANS UNE PHRASE. Un nom de fonction, de variable ou un bout d'expression se met entre accents graves : la fonction `len(L)`, le test `t[milieu] < e`, la méthode `append`. Le site l'affiche en chasse fixe.
+C'est obligatoire : sans les accents graves, un nom comme recherche_dicho est pris pour une formule mal écrite et signalé comme une erreur. N'écris jamais de code dans des [[ ]] : [[ ]] est pour les mathématiques, les accents graves pour le code.
+@@@ FIN @@@
+
+@@@ LEGER @@@
+- Rigueur : bornes d'indices, cas de base, et du code qui tourne tel quel.
+
+- code : un programme ou une session de console. C'est LA rubrique de l'informatique : une fiche d'algorithmique sans code ne sert à rien.
+  {"type":"code","langage":"python","titre":"somme(n)","code":"def somme(n):\n    s = 0\n    for i in range(n + 1):\n        s = s + i\n    return s","sortie":">>> somme(5)\n15","note":"facultative"}
+  "langage" vaut "python" ou "console" (session >>> avec ses réponses). Le site colore tout seul : n'ajoute aucune balise, aucun ```.
+  "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation compte (4 espaces par niveau). Au plus 20 lignes.
+
+LE CODE DANS UNE PHRASE se met entre accents graves : la fonction `len(L)`, le test `i < n`.
+C'est obligatoire : sans eux, un nom comme recherche_dicho est pris pour une formule mal écrite et signalé comme une erreur.
+
+EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
+
+Leçon : « La boucle for répète un bloc un nombre de fois connu d'avance. range(n) engendre les
+entiers de 0 à n − 1, soit n valeurs : la borne de droite est exclue. Pour accumuler un total, on
+crée une variable avant la boucle et on l'augmente à chaque tour. Ainsi la somme des entiers de
+0 à n s'écrit avec range(n + 1), et non range(n). »
+
+{"meta":{"titre":"La boucle for","matiere":"informatique","niveau":"","source":"","profondeur":2},
+ "essentiel":["`for` répète un bloc un **nombre de fois connu d'avance**.",
+              "`range(n)` s'arrête à [[ n − 1 ]] : **la borne de droite est exclue**."],
+ "sections":[{"id":"s1","titre":"1. Répéter avec for","elements":[
+   {"id":"e1","type":"propriete","niveau":1,"titre":"Ce que produit range",
+    "texte":"`range(n)` engendre les entiers de [[ 0 ]] à [[ n − 1 ]], soit [[ n ]] valeurs : **la borne de droite est exclue**.",
+    "explication":"Autrement dit, pour aller jusqu'à [[ n ]], il faut écrire `range(n + 1)`."},
+   {"id":"e2","type":"definition","niveau":1,"titre":"Accumulateur",
+    "texte":"Variable créée **avant la boucle** et augmentée à chaque tour : elle totalise.",
+    "explication":"Autrement dit, elle garde la mémoire des tours précédents."},
+   {"id":"e3","type":"code","niveau":1,"langage":"python","titre":"somme(n)",
+    "code":"def somme(n):\n    s = 0\n    for i in range(n + 1):\n        s = s + i\n    return s",
+    "sortie":">>> somme(5)\n15","note":"`range(n + 1)` pour inclure `n`."}]}],
+ "pieges":[{"section":"s1","texte":"`range(n)` ne va pas jusqu'à [[ n ]] : **il s'arrête à [[ n − 1 ]]**."}],
+ "autotest":[{"section":"s1","question":"Combien de tours fait `for i in range(4)` ?",
+              "reponse":"Quatre, avec `i` valant `0`, `1`, `2` puis `3`."}],
+ "points_incertitude":[]}
+@@@ FIN @@@

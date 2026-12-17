@@ -22,22 +22,55 @@ En haut : le menu « Exemples » pour voir ce que donne chaque type de fiche, «
 leçons » (dès que tu en as enregistré une), « Télécharger » (un fichier HTML autonome,
 à envoyer à quelqu’un) et « Imprimer / PDF » (choisis « Enregistrer au format PDF »).
 
-LE PROMPT DE FICHE (UN SEUL POUR LES TROIS NIVEAUX)
----------------------------------------------------
-prompts/fiche.txt contient un seul prompt :
-  - un tronc commun, identique au mot près pour Express, Standard et Approfondi :
-    rôle, personnalisation, tri, rigueur, rubriques et schémas, format JSON,
-    formules, vérification ;
-  - à la fin, trois « fiches d’identité de niveau », entre les lignes
-    « @@@ NIVEAU 1 @@@ », « @@@ NIVEAU 2 @@@ », « @@@ NIVEAU 3 @@@ » et « @@@ FIN @@@ ».
-    Chacune fixe pour son niveau : longueur visée, rubriques autorisées, valeurs du
-    champ "niveau", volume, style et longueurs, exemple à écrire et à ne pas écrire,
-    vérifications en plus.
-Au moment où tu cliques sur « Copier le prompt », le site prend le tronc, y insère la
-fiche d’identité du niveau choisi (section 3), et remplace le nom et la profondeur.
-Résultat : une règle commune ne se modifie qu’à un seul endroit, et les trois niveaux
-ne peuvent plus diverger. Les lignes qui commencent par ## sont des notes pour toi :
-elles ne partent pas dans l’IA.
+LE PROMPT DE FICHE (ASSEMBLÉ EN TROIS MORCEAUX)
+-----------------------------------------------
+Depuis la v2.6, il n’y a plus un prompt mais des morceaux que le site recolle au
+moment où tu cliques sur « Copier le prompt » :
+
+    tronc-complet.txt  ou  tronc-leger.txt     les règles générales
+  + matiere-maths / -physique / -chimie / -info.txt   ce qui est propre à la matière
+  + le bloc du niveau choisi                   Express, Standard ou Approfondi
+
+Dans le tronc, {{MATIERE}} marque l’endroit où le module de la matière s’insère
+(section 6 bis), {{IDENTITE}} reçoit le bloc du niveau (section 3), et {{NIVEAU}},
+{{PROFONDEUR}} et {{NOM_MATIERE}} reçoivent le reste. Chaque module contient deux
+blocs, « @@@ COMPLET @@@ » et « @@@ LEGER @@@ », fermés chacun par « @@@ FIN @@@ ».
+
+Pourquoi : le prompt unique faisait 37,8 Ko. Un prompt de matière en fait 23 à 28,
+et sa version légère 8 à 9. Une règle commune ne se modifie toujours qu’à un seul
+endroit — mais une règle de chimie ne vient plus encombrer un prompt de maths.
+
+LA VERSION LÉGÈRE
+-----------------
+Le sélecteur « Ton IA » de l’étape 1 choisit entre les deux troncs. La version
+légère est faite pour une IA gratuite ou locale : huit rubriques au lieu de
+vingt-deux, Express et Standard seulement, le squelette du JSON donné d’un bloc,
+des bornes chiffrées (« 10 à 14 éléments »), le LaTeX accepté, et surtout une
+petite leçon suivie du JSON exact qu’elle doit donner. Un modèle faible copie une
+forme bien mieux qu’il n’interprète une règle.
+
+Les lignes qui commencent par ## sont des notes pour toi : elles ne partent pas
+dans l’IA.
+
+SI L’IA SE TROMPE QUAND MÊME
+-----------------------------
+Le site redresse tout seul ce qu’il peut sans rien inventer : identifiants
+manquants, niveau absent déduit du type, LaTeX traduit, clôtures ``` retirées
+d’un code, renvois dans le vide, lignes de tableau incomplètes. Un rapport
+dépliable dit exactement ce qui a été corrigé, chaque formule traduite comprise.
+Ce qu’aucun programme ne peut deviner reste signalé, et un bouton copie alors un
+prompt de réparation : il donne à l’IA la liste des défauts, lui demande de
+corriger sa propre réponse, et lui interdit d’ajouter quoi que ce soit.
+
+PARTIE PAR PARTIE
+-----------------
+Pour une leçon longue, ou une IA qui s’essouffle. Coche « Partie par partie » à
+l’étape 1, donne le numéro : le prompt gagne une consigne qui demande cette
+partie seule. Colle la réponse, puis choisis « Ajouter une partie » à l’étape 2
+avant de coller la suivante. Les sections se remplacent par leur identifiant, les
+pièges suivent leur section, et chaque partie garde la profondeur à laquelle elle
+a été produite — tu peux donc faire une partie en Express et une autre en
+Approfondi. Refaire une partie la remplace, sans rien doubler.
 
 Le tri (section 4 du prompt) : avant d’écrire, l’IA pose cinq questions à chaque
 élément (trivial ? répétitif ? double emploi ? jamais utilisé ? remplissage ?) et le
@@ -160,7 +193,9 @@ son rendu : un JSON de mémo s’affiche toujours en mémo, une fiche toujours e
 Les fichiers de prompts/ sont la version qui fait foi. Si tu en modifies un, lance :
     python integrer_prompts.py
 pour les recopier dans index.html (c’est de là que le bouton les copie). Le script
-vérifie au passage que les marques @@@ de fiche.txt sont toutes là.
+vérifie au passage que chaque bloc @@@ est bien fermé par son « @@@ FIN @@@ » et
+qu’aucun gabarit {{…}} ne manque : il refuse d’écrire plutôt que de livrer un
+prompt amputé.
 
 LES SCHÉMAS
 -----------
@@ -242,8 +277,12 @@ Pas de comptes ni de base de données partagée : chacun a ses leçons sur son a
 LES FICHIERS
 ------------
 index.html            le site (c’est le seul fichier nécessaire pour s’en servir)
-prompts/fiche.txt     le prompt unique des fiches : tronc commun + trois niveaux
-prompts/memo.txt      le prompt du mémo
+prompts/tronc-complet.txt  les règles générales, pour une IA puissante
+prompts/tronc-leger.txt    les mêmes, réécrites court, pour une IA plus faible
+prompts/matiere-*.txt      ce qui est propre à chaque matière, en deux versions
+prompts/memo.txt           le prompt du mémo
+prompts/fiche.txt          l’ancien prompt unique, gardé pour mémoire (v2.5)
+prompts-v2.6.html          la page qui compare les prompts assemblés
 integrer_prompts.py   recopie les prompts dans index.html après modification
 VERSIONS.txt          ce qui a changé, version par version
 LISEZMOI.txt          ce fichier

@@ -1,0 +1,135 @@
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.6)
+## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
+##
+## Même rôle que tronc-complet.txt, mais écrit pour une IA moins puissante :
+## moins de rubriques, des consignes courtes, et un exemple complet fourni par la matière.
+## Deux niveaux seulement : Express et Standard. Pas d'Approfondi.
+##   {{MATIERE}} = le bloc « @@@ LEGER @@@ » du module de la matière
+##   {{IDENTITE}} = le bloc du niveau, {{NIVEAU}} son nom, {{PROFONDEUR}} son numéro
+##   {{NOM_MATIERE}} = « de mathématiques », « de physique »…
+PROMPT LEMON — FICHE DE RÉVISION, NIVEAU {{NIVEAU}}
+
+=======================================
+1. CE QUE TU DOIS RENDRE
+=======================================
+Tu reçois une leçon {{NOM_MATIERE}} en section 8. Tu rends UN objet JSON, et rien d'autre.
+Pas une ligne avant, pas une ligne après, pas de ``` autour, pas de commentaire.
+Ta réponse commence par { et se termine par }.
+
+Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
+
+{"meta":{"titre":"","matiere":"","niveau":"","source":"","profondeur":{{PROFONDEUR}}},
+ "essentiel":["",""],
+ "sections":[{"id":"s1","titre":"1. ","elements":[{"id":"e1","type":"","niveau":1,"titre":"","texte":""}]}],
+ "pieges":[{"section":"s1","texte":""}],
+ "autotest":[{"section":"s1","question":"","reponse":""}],
+ "points_incertitude":[]}
+
+ - "titre" de meta : le titre du chapitre. "matiere" : {{NOM_MATIERE}} sans le « de ».
+ - "niveau" et "source" : laisse "" si tu ne sais pas. Ne les invente pas.
+ - "essentiel" : 2 ou 3 phrases, la fiche en une respiration. Chacune de 20 mots au plus.
+ - "sections" : 2 à 5 sections. Les "id" sont s1, s2, s3… dans l'ordre.
+ - "titre" de section : numéroté, « 1. La dérivée », « 2. Les variations ».
+ - "elements" : les "id" sont e1, e2, e3… continus d'une section à l'autre, sans trou ni doublon.
+ - "pieges" : 1 à 3. "autotest" : 2 à 4 questions avec leur réponse.
+ - "points_incertitude" : laisse [] sauf si une phrase de la leçon est vraiment ambiguë.
+
+=======================================
+2. LE NIVEAU DEMANDÉ
+=======================================
+{{IDENTITE}}
+
+Si les lignes qui suivent sont remplies, reprends-les dans "meta" ; sinon laisse "".
+Classe : [facultatif, ex. : première année de prépa]
+Source : [facultatif, ex. : cours de M. Wirth]
+
+=======================================
+3. CE QUE TU GARDES, CE QUE TU JETTES
+=======================================
+Une fiche n'est pas un résumé : c'est ce qu'on relit la veille.
+ - Garde ce qui s'oublie : les énoncés exacts, les conditions, les formules, les cas particuliers.
+ - Jette le trivial, les transitions, les redites, les exemples qui n'apprennent rien.
+ - Si deux passages de la leçon disent la même chose, écris-le UNE fois.
+ - Mieux vaut une fiche courte et dense qu'une fiche longue et plate.
+
+=======================================
+4. LA RIGUEUR
+=======================================
+ - Ne dis jamais plus que la leçon. N'invente aucune valeur, aucune date, aucun nom.
+ - Garde les conditions d'application : « si f est dérivable », « pour un gaz parfait ».
+ - Si la leçon contient une erreur claire, corrige-la en silence, sans la signaler.
+ - Écris en français, au présent, sans « nous allons voir » ni « il est important de noter ».
+ - La rigueur propre à ta matière est en section 6.
+ - Mets en gras, avec **deux étoiles**, le mot ou le groupe de mots qui décide du sens.
+   Au plus deux passages en gras par texte, et jamais plus de dix mots d'affilée.
+
+=======================================
+5. LES RUBRIQUES
+=======================================
+Chaque élément a un "type". Tu disposes de ces huit-là, plus celles de la section 6.
+ - definition : "titre", "texte", "explication". L'explication commence par « Autrement dit, ».
+ - propriete : même chose. Un théorème, une loi, une règle.
+ - formule_cle : LA formule centrale. {"type":"formule_cle","titre":"Dérivée","f":"f^'(x) = 2x","note":""}
+   Le champ "f" s'écrit sans [[ ]]. Deux par fiche au plus.
+ - methode : une marche à suivre. {"type":"methode","titre":"","etapes":["","",""]} — 3 à 5 étapes.
+ - tableau : {"type":"tableau","titre":"","colonnes":["",""],"lignes":[["",""],["",""]]}
+   2 à 4 colonnes. Toutes les lignes ont autant de cases que de colonnes.
+ - exemple : {"type":"exemple","pour":"e2","priorite":1,"texte":""} — "pour" renvoie à l'id éclairé.
+ - erreur : {"type":"erreur","titre":"","faux":"","juste":"","pourquoi":""} — l'erreur classique.
+ - remarque : "titre", "texte". Ce qu'on ajoute à côté, sans en faire un théorème.
+Rien d'autre. Un "type" inconnu fait rejeter la fiche.
+
+=======================================
+6. CE QUI EST PROPRE À LA MATIÈRE
+=======================================
+{{MATIERE}}
+
+=======================================
+7. LES FORMULES
+=======================================
+Toute formule, même un seul symbole, se met entre doubles crochets : [[ ... ]].
+Dans le texte : « la dérivée [[ f^'(x) ]] s'annule en [[ 0 ]] ».
+À l'intérieur, écris :
+  ^ pour l'exposant : [[ x^2 ]], [[ e^(2x) ]] — les parenthèses groupent.
+  _ pour l'indice : [[ u_n ]], [[ v_(n+1) ]]
+  {a|b} pour une fraction : [[ {1|2} ]], [[ {x+1|x-1} ]]
+  sqrt(x) pour une racine, abs(x) pour une valeur absolue.
+  Les lettres grecques par leur nom : alpha, beta, pi, theta, Delta, Omega.
+  Les signes par leur caractère : ≤ ≥ ≠ ≈ ∈ ∞ → × ÷ ±
+Si tu ne sais pas écrire une formule dans cette notation, écris-la en LaTeX entre les
+doubles crochets : [[ \frac{1}{2} ]], [[ \sqrt{x} ]], [[ x^{2} ]]. Le site traduit.
+Ce qui est interdit, c'est la formule en texte nu, hors des doubles crochets.
+
+=======================================
+8. LA LEÇON
+=======================================
+Voici la leçon à traiter. Rends le JSON, et rien d'autre.
+
+[colle ta leçon ici]
+
+=======================================
+9. AVANT DE RÉPONDRE, VÉRIFIE
+=======================================
+ 1. Ma réponse commence par { et finit par } — aucun texte autour, aucun ```.
+ 2. Chaque élément a un "id" unique, un "type" de la liste, et les champs que son type exige.
+ 3. Toutes les formules sont entre [[ ]], et aucune n'est restée en texte nu.
+ 4. Les "pour" des exemples renvoient à des id qui existent.
+ 5. Je n'ai rien ajouté que la leçon ne dise pas.
+
+@@@ NIVEAU 1 @@@
+Express — 10 à 14 éléments en tout, 2 ou 3 sections.
+Rubriques autorisées : definition, propriete, formule_cle, methode, tableau, et celles de la
+section 6. Pas d'exemple, pas de remarque, pas d'erreur : ce niveau ne montre que la matière.
+"niveau" vaut 1 pour tous les éléments.
+"essentiel" : 2 phrases. "pieges" : 1. "autotest" : 2 questions.
+Objectif : une page imprimée. Si tu hésites à garder un élément, jette-le.
+@@@ FIN @@@
+
+@@@ NIVEAU 2 @@@
+Standard — 16 à 22 éléments en tout, 3 à 5 sections.
+Toutes les rubriques des sections 5 et 6 sont autorisées.
+"niveau" vaut 1 pour definition, propriete, formule_cle, tableau et les rubriques de la
+section 6 ; 2 pour methode, exemple, erreur et remarque.
+"essentiel" : 3 phrases. "pieges" : 2 ou 3. "autotest" : 3 ou 4 questions.
+Un exemple par notion difficile, pas un par notion.
+@@@ FIN @@@

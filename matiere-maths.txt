@@ -1,0 +1,45 @@
+@@@ COMPLET @@@
+- Rigueur propre aux mathématiques : quantificateurs corrects, hypothèses complètes, cas particuliers (0, entiers négatifs, division par zéro), réciproques distinguées des implications.
+
+- variations : tableau de variations d'une fonction. Le site le construit.
+  {"type":"variations","titre":"de f(x) = eˣ − x","nom":"f","x":["−∞","0","+∞"],"signes":["−","+"],"derivee":["","0",""],"valeurs":["+∞","1","+∞"]}
+  "x" : les valeurs remarquables dans l'ordre. "signes" : le signe de la dérivée sur chaque intervalle (un de moins que "x"), « + » ou « − ». "derivee" : ce qu'on écrit sous chaque x dans la ligne de la dérivée (souvent "" ou "0") ; une valeur interdite s'écrit "||", et sa case de "valeurs" donne les deux limites séparées par || : "−∞||+∞". "valeurs" : la valeur ou la limite de la fonction sous chaque x. Les flèches et leur sens viennent des signes : vérifie que les valeurs les respectent.
+· Cercle trigonométrique :
+  "schema": {"type":"trigo"} donne le cercle avec π/6, π/4, π/3, π/2, π et 3π/2.
+  Pour mettre en avant un angle avec ses projections : "schema": {"type":"trigo","angles":[{"a":"pi/3","nom":"t = π/3","montrer":true}]}
+@@@ FIN @@@
+
+@@@ LEGER @@@
+- Rigueur : quantificateurs corrects, hypothèses complètes, cas particuliers (0, division par zéro).
+
+- variations : tableau de variations. "x" : les valeurs remarquables dans l'ordre. "signes" : le signe de la dérivée sur chaque intervalle, un de moins que "x". "valeurs" : la valeur ou la limite sous chaque x.
+  {"type":"variations","titre":"de f","nom":"f","x":["−∞","0","+∞"],"signes":["−","+"],"derivee":["","0",""],"valeurs":["+∞","1","+∞"]}
+
+UN SCHÉMA, un seul type, et seulement s'il éclaire vraiment :
+  "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x*x-1","nom":"f"}]}
+  L'expression s'écrit en notation d'ordinateur : * pour multiplier, x*x ou x**2, sqrt(x), exp(x), log(x), abs(x), cos(x), pi.
+
+EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
+
+Leçon : « Soit f dérivable sur un intervalle I. Si f'(x) > 0 pour tout x de I, alors f est
+strictement croissante sur I. Exemple : f(x) = x² − 1 a pour dérivée 2x, positive sur [0 ; +∞[,
+donc f croît sur cet intervalle. Attention, f'(x) > 0 est une condition suffisante, pas
+nécessaire : x³ est croissante alors que sa dérivée s'annule en 0. »
+
+{"meta":{"titre":"Dérivée et sens de variation","matiere":"mathématiques","niveau":"","source":"","profondeur":2},
+ "essentiel":["Le signe de [[ f^' ]] donne le sens de variation de **f**.",
+              "La condition [[ f^'(x) > 0 ]] est **suffisante, pas nécessaire**."],
+ "sections":[{"id":"s1","titre":"1. Dérivée et variations","elements":[
+   {"id":"e1","type":"propriete","niveau":1,"titre":"Signe de la dérivée",
+    "texte":"Soit [[ f ]] dérivable sur un intervalle [[ I ]]. Si [[ f^'(x) > 0 ]] pour tout [[ x ]] de [[ I ]], alors **f est strictement croissante** sur [[ I ]].",
+    "explication":"Autrement dit, une dérivée positive fait monter la courbe."},
+   {"id":"e2","type":"exemple","niveau":2,"priorite":1,"pour":"e1",
+    "texte":"Pour [[ f(x) = x^2 − 1 ]], on a [[ f^'(x) = 2x ]], positive sur [[ [0 ; +∞[ ]] : **f croît sur cet intervalle**.",
+    "schema":{"type":"courbe","x":[-2,2],"courbes":[{"f":"x*x-1","nom":"f"}]}},
+   {"id":"e3","type":"remarque","niveau":2,"titre":"Suffisante, pas nécessaire",
+    "texte":"[[ x^3 ]] est strictement croissante sur [[ ℝ ]] alors que **sa dérivée s'annule en [[ 0 ]]**."}]}],
+ "pieges":[{"section":"s1","texte":"Une dérivée qui s'annule en un point isolé **n'empêche pas** la stricte croissance."}],
+ "autotest":[{"section":"s1","question":"La réciproque est-elle vraie ?",
+              "reponse":"Non : [[ x^3 ]] croît strictement et [[ f^'(0) = 0 ]]."}],
+ "points_incertitude":[]}
+@@@ FIN @@@

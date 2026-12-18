@@ -1,4 +1,11 @@
 @@@ COMPLET @@@
+- Notations propres aux mathématiques, à l'intérieur des [[ ]] :
+  ens(a, b, c) pour un ensemble donné en extension : [[ ens(0, 1, 2, ⋯) ]] donne {0, 1, 2, ⋯}.
+    N'écris JAMAIS les accolades à la main : { } sans barre verticale sert à grouper, et disparaît à l'affichage.
+  binom(n|k) pour un coefficient binomial : [[ binom(n|k) ]] donne n au-dessus de k entre parenthèses.
+  √(x) pour une racine, et non sqrt(x) : [[ √(2) ]], [[ {√(3)|2} ]], [[ √(b^2 − 4ac) ]].
+  root(n|x) pour une racine n-ième : [[ root(3|x) ]], [[ root(n|r) ]]. Jamais un module à côté de la barre.
+
 - Rigueur propre aux mathématiques : quantificateurs corrects, hypothèses complètes, cas particuliers (0, entiers négatifs, division par zéro), réciproques distinguées des implications.
 
 - variations : tableau de variations d'une fonction. Le site le construit.
@@ -17,7 +24,7 @@
 
 UN SCHÉMA, un seul type, et seulement s'il éclaire vraiment :
   "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x*x-1","nom":"f"}]}
-  L'expression s'écrit en notation d'ordinateur : * pour multiplier, x*x ou x**2, sqrt(x), exp(x), log(x), abs(x), cos(x), pi.
+  L'expression du schéma s'écrit en notation d'ordinateur, PAS dans celle des formules : * pour multiplier, x*x ou x**2, sqrt(x), exp(x), log(x), abs(x), cos(x), pi.
 
 EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
 

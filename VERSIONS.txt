@@ -1,3 +1,47 @@
+v2.7 — 18 décembre 2026
+=======================
+Les huit leçons de mathématiques de première année entrent en bibliothèque.
+
+CE QUI EST AJOUTÉ
+Huit fiches Approfondi tirées du cours de J. Wirth (lycée Blaise Pascal),
+leçons 1 à 8, soit les pages 1 à 205 du polycopié, corrigés d'exercices exclus.
+Les énoncés d'exercices sont conservés, avec une solution rédigée.
+
+  1  Calculs élémentaires              58 éléments   3 schémas
+  2  Éléments de logique               63 éléments   —
+  3  Fonctions de la variable réelle   72 éléments   6 schémas
+  4  Compléments d'analyse             65 éléments   3 schémas
+  5  Les nombres complexes             52 éléments   1 schéma
+  6  Théorie des ensembles             68 éléments   —
+  7  Structures algébriques            46 éléments   —
+  8  Les suites                        58 éléments   1 schéma
+                                      482 éléments  14 schémas
+
+La puce « Mathématiques » de la bibliothèque est donc garnie, et chaque fiche
+existe aussi en PDF à côté du site (maths-1-….pdf à maths-8-….pdf).
+
+TROIS NOTATIONS DE PLUS DANS LES FORMULES
+  ens(a, b, c)   un ensemble en extension : {a, b, c}
+                 les accolades nues servaient déjà aux fractions et aux groupes
+  binom(n|k)     le coefficient binomial, sans la barre de fraction
+  root(n|x)      la racine n-ième ; √(x) reste la racine carrée
+
+Les noms d'opérateurs card, Im, Re, Ker, Vect, mod, det, pgcd, ppcm, sup, inf
+et non s'écrivent maintenant droits, comme sin et ln.
+
+DEUX CORRECTIONS
+— Le convertisseur LaTeX produisait sqrt(x), que l'analyseur ne connaît pas :
+  il produit √(x). \sqrt[n]{x} devient root(n|x).
+— Une réponse illisible collée dans la zone de texte effaçait la leçon déjà
+  chargée. Elle est signalée, et la leçon reste.
+
+CE QUE LE COURS DISAIT ET QUE LES FICHES CORRIGENT
+Sept erreurs ont été relevées dans le polycopié, vérifiées numériquement, et
+corrigées dans les fiches ; les cas où le cours reste défendable sont signalés
+dans « points d'incertitude » plutôt que tranchés. La plus lourde est la
+résolution de y'' + y = tan x par variation des constantes : le terme en
+−sin x cos x doit disparaître, faute de quoi la solution vaut tan x + 3/2 sin 2x.
+
 v2.6 — 17 décembre 2026
 =======================
 Un prompt par matière, et une version pour les IA plus faibles.

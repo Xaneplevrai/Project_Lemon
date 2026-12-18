@@ -93,7 +93,9 @@ Dans le texte : « la dérivée [[ f^'(x) ]] s'annule en [[ 0 ]] ».
   ^ pour l'exposant : [[ x^2 ]], [[ e^(2x) ]] — les parenthèses groupent.
   _ pour l'indice : [[ u_n ]], [[ v_(n+1) ]]
   {a|b} pour une fraction : [[ {1|2} ]], [[ {x+1|x-1} ]]
-  sqrt(x) pour une racine, abs(x) pour une valeur absolue.
+  √(x) pour une racine : [[ √(2) ]], [[ {√(3)|2} ]]. abs(x) pour une valeur absolue.
+  ens(a, b, c) pour un ensemble en extension : [[ ens(0, 1, 2) ]] donne {0, 1, 2}.
+  binom(n|k) pour un coefficient binomial, root(n|x) pour une racine n-ième.
   Les lettres grecques par leur nom : alpha, beta, pi, theta, Delta, Omega.
   Les signes par leur caractère : ≤ ≥ ≠ ≈ ∈ ∞ → × ÷ ±
 Si tu ne sais pas écrire une formule dans cette notation, écris-la en LaTeX entre les

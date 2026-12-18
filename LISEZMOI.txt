@@ -1,4 +1,4 @@
-LEMON v2.5.1 — site de fiches de révision (tout en HTML)
+LEMON v2.7 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -284,6 +284,9 @@ prompts/memo.txt           le prompt du mémo
 prompts/fiche.txt          l’ancien prompt unique, gardé pour mémoire (v2.5)
 prompts-v2.6.html          la page qui compare les prompts assemblés
 integrer_prompts.py   recopie les prompts dans index.html après modification
+maths-1-….pdf à maths-8-….pdf   les huit leçons de maths de la bibliothèque
+info-1-….pdf à info-5-….pdf     les cinq chapitres d’informatique
+exemple-*.pdf         les fiches d’exemple du menu « Exemples »
 VERSIONS.txt          ce qui a changé, version par version
 LISEZMOI.txt          ce fichier
 

@@ -95,7 +95,7 @@ Dans le texte : « la dérivée [[ f^'(x) ]] s'annule en [[ 0 ]] ».
   {a|b} pour une fraction : [[ {1|2} ]], [[ {x+1|x-1} ]]
   √(x) pour une racine : [[ √(2) ]], [[ {√(3)|2} ]]. abs(x) pour une valeur absolue.
   ens(a, b, c) pour un ensemble en extension : [[ ens(0, 1, 2) ]] donne {0, 1, 2}.
-  binom(n|k) pour un coefficient binomial, root(n|x) pour une racine n-ième.
+  binom(n|k) pour un coefficient binomial, root(n|x) pour une racine n-ième, barre(A) pour un trait sus-jacent.
   Les lettres grecques par leur nom : alpha, beta, pi, theta, Delta, Omega.
   Les signes par leur caractère : ≤ ≥ ≠ ≈ ∈ ∞ → × ÷ ±
 Si tu ne sais pas écrire une formule dans cette notation, écris-la en LaTeX entre les

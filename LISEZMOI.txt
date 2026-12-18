@@ -1,4 +1,4 @@
-LEMON v2.7 — site de fiches de révision (tout en HTML)
+LEMON v2.7.1 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST

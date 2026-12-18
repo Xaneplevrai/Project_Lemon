@@ -1,3 +1,48 @@
+v2.7.1 — 18 décembre 2026
+=========================
+Mise à la page : plus rien ne déborde, plus rien ne saute une page pour rien.
+
+LES FORMULES CLÉS SORTAIENT DE LEUR CADRE
+Le cadre était plafonné à 520 px et la formule, une ligne de MathML qui ne se
+replie pas toute seule, pouvait en demander 900. Sur trente-trois formules
+clés des fiches de mathématiques, vingt-deux dépassaient, jusqu'à 414 px.
+
+Trois mesures, dans cet ordre :
+  — le point-virgule, qui sépare deux égalités mises côte à côte, les met
+    maintenant l'une sous l'autre ;
+  — le cadre épouse son contenu et peut aller jusqu'à la largeur de la page ;
+  — ce qui dépasse encore est rétréci juste ce qu'il faut, jamais sous 11,5 px.
+Après coup : zéro débordement, et huit formules seulement sont rétrécies,
+la plus réduite à 19,5 px au lieu de 21.
+
+LA MESURE SE FAIT À LA LARGEUR DU PAPIER
+Elle se faisait à celle de la fenêtre, où tout tient plus facilement : une
+formule jugée bonne à l'écran débordait à l'impression. Le calcul part
+maintenant des 182 mm utiles d'une A4, quelle que soit la taille de la fenêtre.
+
+LES PAGES ÉTAIENT COUPÉES AUX TROIS QUARTS
+Aucun bloc n'avait le droit d'être coupé : un tableau ou une démonstration qui
+ne tenait pas dans la place restante sautait la page entière. Une page sur dix
+finissait à moitié vide, la pire aux trois quarts.
+
+Un bloc courant peut désormais se couper, avec trois garde-fous : jamais moins
+de trois lignes de part et d'autre, jamais une étiquette seule en bas de page,
+jamais une ligne de tableau à cheval — et l'en-tête du tableau se répète en
+haut de la page suivante. Restent d'un seul tenant les schémas, les formules
+clés, les tableaux de variations et les blocs à deux colonnes, qu'une coupure
+rendrait illisibles.
+
+Sur les huit fiches de mathématiques : 119 pages au lieu de 125, 10 % de blanc
+de bas de page au lieu de 16 %, et la pire page à un quart vide au lieu de
+la moitié.
+
+DEUX CORRECTIONS DE NOTATION
+— a^'^p affichait un accent circonflexe en l'air : l'exposant qui suit un
+  prime porte maintenant sur la lettre primée. Même chose pour a^'_n.
+— barre(A) s'écrivait tel quel, faute d'être connu de l'analyseur. Il donne
+  le trait sus-jacent du complémentaire et du conjugué, et il est documenté
+  dans le prompt de mathématiques.
+
 v2.7 — 18 décembre 2026
 =======================
 Les huit leçons de mathématiques de première année entrent en bibliothèque.

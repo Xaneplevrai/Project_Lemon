@@ -277,18 +277,24 @@ Pas de comptes ni de base de données partagée : chacun a ses leçons sur son a
 LES FICHIERS
 ------------
 index.html            le site (c’est le seul fichier nécessaire pour s’en servir)
-prompts/tronc-complet.txt  les règles générales, pour une IA puissante
-prompts/tronc-leger.txt    les mêmes, réécrites court, pour une IA plus faible
-prompts/matiere-*.txt      ce qui est propre à chaque matière, en deux versions
-prompts/memo.txt           le prompt du mémo
-prompts/fiche.txt          l’ancien prompt unique, gardé pour mémoire (v2.5)
-prompts-v2.8.html          la page qui compare les prompts assemblés
+README.md             la présentation affichée sur GitHub
 integrer_prompts.py   recopie les prompts dans index.html après modification
-maths-1-….pdf à maths-8-….pdf   les huit leçons de maths de la bibliothèque
-info-1-….pdf à info-5-….pdf     les cinq chapitres d’informatique
-exemple-*.pdf         les fiches d’exemple du menu « Exemples »
-VERSIONS.txt          ce qui a changé, version par version
-LISEZMOI.txt          ce fichier
+
+prompts/              ce que le site donne à l’IA
+  tronc-complet.txt   les règles générales, pour une IA puissante
+  tronc-leger.txt     les mêmes, réécrites court, pour une IA plus faible
+  matiere-*.txt       ce qui est propre à chaque matière, en deux versions
+  memo.txt            le prompt du mémo
+  fiche.txt           l’ancien prompt unique, gardé pour mémoire (v2.5)
+  prompts-v2.8.html   la page qui compare les prompts assemblés
+
+fiches/               les fiches en PDF
+  maths/              les huit leçons de maths
+  informatique/       les cinq chapitres d’informatique
+  exemples/           les fiches du menu « Exemples »
+
+docs/                 LISEZMOI, VERSIONS (ce qui a changé), GUIDE-GITHUB
+archives/             les anciennes versions (.zip) et les anciennes maquettes
 
 ORGANISATION DE index.html
 --------------------------

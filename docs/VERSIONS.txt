@@ -1,3 +1,31 @@
+v2.10 — 21 décembre 2026
+========================
+Trois prompts : le cours, l'entraînement, les schémas.
+
+LE NOUVEAU PARCOURS (Standard et Approfondi)
+— Premier prompt : le cours seul. La fiche est lisible dès cette étape.
+— Deuxième prompt : l'entraînement. Le site y met la liste des notions déjà écrites ;
+  l'IA répond par des entrées rattachées à ces notions, et le site les range à leur place.
+— Dernier prompt : les schémas, y compris ceux des exemples et des exercices.
+— Chaque étape peut être passée, et l'entraînement repris plus tard.
+— Express ne change pas : un prompt, puis les schémas.
+
+« PARTIE PAR PARTIE » EST RETIRÉ
+— Le découpage par nature de contenu le remplace.
+— Une leçon très longue peut encore se faire en plusieurs demandes : la suite s'ajoute
+  toute seule quand le titre est le même.
+
+CE QUI EST PROTÉGÉ
+— Recoller un entraînement corrigé ne double rien et garde ses schémas.
+— Recoller un cours corrigé garde l'entraînement, tant que les notions visées n'ont pas
+  changé de titre. Sinon, le site le redemande pour la partie concernée.
+— Une entrée rattachée à une notion inexistante est laissée de côté et signalée.
+— Le prompt de réparation vise la bonne réponse : le cours ou l'entraînement.
+
+AUSSI
+— prompts/entrainement.txt est nouveau, integrer_prompts.py le prend en charge.
+— Les fiches d'avant et la bibliothèque se lisent comme avant.
+
 v2.9 — 21 décembre 2026
 =======================
 Le contenu d'abord, les schémas ensuite.

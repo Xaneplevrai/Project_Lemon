@@ -8,8 +8,9 @@ par le site à partir de trois morceaux.
     tronc-leger.txt     les mêmes, réécrites court, pour une IA plus faible
     matiere-*.txt       ce qui est propre à chaque matière, en deux versions
 
-Depuis la v2.9, les schémas ont leur propre prompt, fabriqué après lecture de la fiche :
+Ce premier prompt écrit le cours. Deux autres sont fabriqués après lecture de la réponse :
 
+    entrainement.txt    exemples, démonstrations, exercices, pièges, auto-test
     schemas.txt         un bloc par type de schéma ; seuls les types réclamés partent
 
 Le tronc contient {{MATIERE}} (où le module de la matière vient s'insérer),
@@ -30,7 +31,8 @@ TRONCS = [("TroncComplet", "tronc-complet.txt"), ("TroncLeger", "tronc-leger.txt
 MATIERES = [("Maths", "matiere-maths.txt"), ("Physique", "matiere-physique.txt"),
             ("Chimie", "matiere-chimie.txt"), ("Info", "matiere-info.txt")]
 SCHEMAS = ("Schemas", "schemas.txt")
-FICHIERS = TRONCS + MATIERES + [("Memo", "memo.txt"), SCHEMAS]
+ENTRAINEMENT = ("Entrainement", "entrainement.txt")
+FICHIERS = TRONCS + MATIERES + [("Memo", "memo.txt"), ENTRAINEMENT, SCHEMAS]
 
 DEBUT, FIN = "<!-- PROMPTS:DEBUT -->", "<!-- PROMPTS:FIN -->"
 
@@ -72,6 +74,13 @@ def main():
             if manque:
                 sys.exit(f"{nom} : bloc « @@@ {manque[0]} @@@ » introuvable.")
 
+        if (cle, nom) == ENTRAINEMENT:
+            for bloc in ("TRONC", "NIVEAU 2", "NIVEAU 3", "MATHS", "PHYSIQUE", "CHIMIE", "INFO"):
+                if bloc not in marques:
+                    sys.exit(f"{nom} : bloc « @@@ {bloc} @@@ » introuvable.")
+            for gabarit in ("{{COURS}}", "{{NIVEAU_BLOC}}", "{{TITRE}}"):
+                if gabarit not in utile:
+                    sys.exit(f"{nom} : {gabarit} manque, le site ne saurait pas quoi y mettre.")
         if (cle, nom) == SCHEMAS:
             for bloc in ("TRONC", "ORDINATEUR", "LIBRE"):
                 if bloc not in marques:

@@ -1,4 +1,4 @@
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.9)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.10)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Même rôle que tronc-complet.txt, mais écrit pour une IA moins puissante :
@@ -18,7 +18,7 @@ Ta réponse commence par { et se termine par }.
 
 Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
 
-{"meta":{"titre":"","matiere":"","niveau":"","source":"","profondeur":{{PROFONDEUR}}},
+{"meta":{"titre":"","matiere":"","niveau":"","source":"","profondeur":{{PROFONDEUR}},"etape":"{{ETAPE}}"},
  "essentiel":["",""],
  "sections":[{"id":"s1","titre":"1. ","elements":[{"id":"e1","type":"","niveau":1,"titre":"","texte":""}]}],
  "pieges":[{"section":"s1","texte":""}],
@@ -31,7 +31,8 @@ Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
  - "sections" : 2 à 5 sections. Les "id" sont s1, s2, s3… dans l'ordre.
  - "titre" de section : numéroté, « 1. La dérivée », « 2. Les variations ».
  - "elements" : les "id" sont e1, e2, e3… continus d'une section à l'autre, sans trou ni doublon.
- - "pieges" : 1 à 3. "autotest" : 2 à 4 questions avec leur réponse.
+ - "etape" : recopie "{{ETAPE}}" tel quel.
+ - "pieges" et "autotest" : la section 2 dit s'il faut les remplir ou les laisser à [].
  - "schema_voulu" : facultatif, sur un élément qu'un dessin éclairerait. Mode d'emploi en section 6.
  - "points_incertitude" : laisse [] sauf si une phrase de la leçon est vraiment ambiguë.
 
@@ -67,7 +68,7 @@ Une fiche n'est pas un résumé : c'est ce qu'on relit la veille.
 =======================================
 5. LES RUBRIQUES
 =======================================
-Chaque élément a un "type". Tu disposes de ces huit-là, plus celles de la section 6.
+Chaque élément a un "type". Tu disposes de ces sept-là, plus celles de la section 6.
  - definition : "titre", "texte", "explication". L'explication commence par « Autrement dit, ».
  - propriete : même chose. Un théorème, une loi, une règle.
  - formule_cle : LA formule centrale. {"type":"formule_cle","titre":"Dérivée","f":"f^'(x) = 2x","note":""}
@@ -76,7 +77,6 @@ Chaque élément a un "type". Tu disposes de ces huit-là, plus celles de la sec
  - tableau : {"type":"tableau","titre":"","colonnes":["",""],"lignes":[["",""],["",""]]}
    2 à 4 colonnes. Toutes les lignes ont autant de cases que de colonnes.
  - exemple : {"type":"exemple","pour":"e2","priorite":1,"texte":""} — "pour" renvoie à l'id éclairé.
- - erreur : {"type":"erreur","titre":"","faux":"","juste":"","pourquoi":""} — l'erreur classique.
  - remarque : "titre", "texte". Ce qu'on ajoute à côté, sans en faire un théorème.
 Rien d'autre. Un "type" inconnu fait rejeter la fiche.
 
@@ -124,17 +124,18 @@ Voici la leçon à traiter. Rends le JSON, et rien d'autre.
 @@@ NIVEAU 1 @@@
 Express — 10 à 14 éléments en tout, 2 ou 3 sections.
 Rubriques autorisées : definition, propriete, formule_cle, methode, tableau, et celles de la
-section 6. Pas d'exemple, pas de remarque, pas d'erreur : ce niveau ne montre que la matière.
+section 6. Pas d'exemple, pas de remarque : ce niveau ne montre que la matière.
 "niveau" vaut 1 pour tous les éléments.
 "essentiel" : 2 phrases. "pieges" : 1. "autotest" : 2 questions.
 Objectif : une page imprimée. Si tu hésites à garder un élément, jette-le.
 @@@ FIN @@@
 
 @@@ NIVEAU 2 @@@
-Standard — 16 à 22 éléments en tout, 3 à 5 sections.
+Standard — LE COURS SEULEMENT : 12 à 18 éléments en tout, 3 à 5 sections.
+Une seconde demande s'occupera des exercices : laisse "pieges":[] et "autotest":[] vides.
 Toutes les rubriques des sections 5 et 6 sont autorisées.
 "niveau" vaut 1 pour definition, propriete, formule_cle, tableau et les rubriques de la
-section 6 ; 2 pour methode, exemple, erreur et remarque.
-"essentiel" : 3 phrases. "pieges" : 2 ou 3. "autotest" : 3 ou 4 questions.
-Un exemple par notion difficile, pas un par notion.
+section 6 ; 2 pour methode, exemple et remarque.
+"essentiel" : 3 phrases.
+Un exemple court seulement pour une notion difficile : 3 au plus dans toute la fiche.
 @@@ FIN @@@

@@ -15,7 +15,6 @@
 - Le pseudo-code du cours se garde en "langage":"pseudo" ; sa traduction Python se met dans un deuxième bloc, en "langage":"python". Les deux côte à côte valent mieux qu'un long commentaire.
 - Les résultats surprenants de la console (flottants, copies de listes, booléens paresseux) se montrent en "langage":"console" : c'est plus convaincant qu'une phrase.
 - La complexité se dit avec la notation [[ O(n) ]], [[ O(log_2 n) ]], [[ O(n^2) ]] : c'est une formule, donc des [[ ]]. Un "tableau" qui donne, pour chaque algorithme, son coût et son ordre de grandeur vaut mieux qu'un paragraphe.
-- Les messages d'erreur fréquents (IndexError, list index out of range) sont des "erreur" : le faux, le juste, et pourquoi.
 - Ne recopie pas les questions d'exercice du cours : ce qui compte, c'est la fonction qui y répond et l'idée qui la fait marcher.
 
 CODE DANS UNE PHRASE. Un nom de fonction, de variable ou un bout d'expression se met entre accents graves : la fonction `len(L)`, le test `t[milieu] < e`, la méthode `append`. Le site l'affiche en chasse fixe.

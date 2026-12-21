@@ -1,4 +1,4 @@
-LEMON v2.9 — site de fiches de révision (tout en HTML)
+LEMON v2.10 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -15,8 +15,9 @@ les étapes faites se replient avec une coche.
    Colle ce prompt dans l’IA, avec ta leçon (PDF, scan ou texte).
 2. Coller la réponse. L’IA répond par un bloc JSON : colle-le dans la zone, puis
    « Lire ce JSON » (ou « Ouvrir un fichier » pour un .json enregistré).
-   Si la fiche réclame des schémas, un second prompt apparaît : copie-le dans la même
-   conversation, puis colle la réponse au même endroit. « Continuer sans » s’en passe.
+   Le site propose alors la suite, toujours au même endroit : le prompt d’entraînement,
+   puis celui des schémas. Copie-les dans la même conversation et colle chaque réponse.
+   Tu peux passer l’un ou l’autre.
 3. Ajuster la fiche. Exemples, parties à réviser, et sous « Plus d’options » :
    schémas, plan du chapitre, pièges, auto-test, mention hors périmètre. La fiche se
    refait à chaque changement.
@@ -42,12 +43,24 @@ Pourquoi : le prompt unique faisait 37,8 Ko. Un prompt de matière en fait 23 à
 et sa version légère 8 à 9. Une règle commune ne se modifie toujours qu’à un seul
 endroit — mais une règle de chimie ne vient plus encombrer un prompt de maths.
 
-LES SCHÉMAS, DANS UN SECOND TEMPS
+TROIS PROMPTS, L’UN APRÈS L’AUTRE
 ---------------------------------
-Le premier prompt ne parle plus de dessin. L’IA écrit la fiche, et signale seulement
-où un schéma aiderait :
+1. Le cours         définitions, propriétés, formules, méthodes, tableaux, remarques, et un
+                    exemple court pour les notions difficiles. La fiche est déjà lisible.
+2. L’entraînement   exemples, erreurs fréquentes, vrai ou faux, pièges, auto-test ; en
+                    Approfondi, démonstrations et exercices. Le site donne à l’IA la liste
+                    des notions, et range chaque réponse derrière la bonne.
+3. Les schémas      ceux que les deux premières réponses ont réclamés.
+Express tient en un prompt, plus les schémas. Si tu passes l’entraînement, le bouton
+« Ajouter l’entraînement » permet d’y revenir plus tard.
+Recoller une réponse corrigée remplace l’ancienne sans rien doubler, et garde le reste.
+
+LES SCHÉMAS, EN DERNIER
+-----------------------
+Les deux premiers prompts ne parlent pas de dessin. L’IA signale seulement où un
+schéma aiderait :
     "schema_voulu": {"type": "courbe", "montre": "x² sur [−3 ; 3], tangente en 1"}
-Le site lit ces demandes et fabrique un second prompt avec les éléments concernés et
+Le site lit ces demandes et fabrique le dernier prompt avec les éléments concernés et
 le mode d’emploi des seuls types réclamés (prompts/schemas.txt, un bloc par type). La
 réponse ne contient que les schémas, chacun avec l’identifiant de son élément.
 Chaque schéma est tracé avant d’être accepté. S’il est refusé, il reste demandé, et la
@@ -77,15 +90,12 @@ Ce qu’aucun programme ne peut deviner reste signalé, et un bouton copie alors
 prompt de réparation : il donne à l’IA la liste des défauts, lui demande de
 corriger sa propre réponse, et lui interdit d’ajouter quoi que ce soit.
 
-PARTIE PAR PARTIE
------------------
-Pour une leçon longue, ou une IA qui s’essouffle. Coche « Partie par partie » à
-l’étape 1, donne le numéro : le prompt gagne une consigne qui demande cette
-partie seule. Colle la réponse, puis choisis « Ajouter une partie » à l’étape 2
-avant de coller la suivante. Les sections se remplacent par leur identifiant, les
-pièges suivent leur section, et chaque partie garde la profondeur à laquelle elle
-a été produite — tu peux donc faire une partie en Express et une autre en
-Approfondi. Refaire une partie la remplace, sans rien doubler.
+UNE LEÇON TRÈS LONGUE
+---------------------
+Dans la section 2 du prompt, écris les parties à traiter (« partie 1 »), puis
+recommence avec les suivantes. Une réponse qui porte le même titre et d’autres parties
+s’ajoute toute seule à la leçon ouverte. Si elle refait une partie déjà là, le site
+demande s’il faut mettre à jour cette partie ou remplacer toute la leçon.
 
 Le tri (section 4 du prompt) : avant d’écrire, l’IA pose cinq questions à chaque
 élément (trivial ? répétitif ? double emploi ? jamais utilisé ? remplissage ?) et le
@@ -300,7 +310,8 @@ prompts/              ce que le site donne à l’IA
   tronc-complet.txt   les règles générales, pour une IA puissante
   tronc-leger.txt     les mêmes, réécrites court, pour une IA plus faible
   matiere-*.txt       ce qui est propre à chaque matière, en deux versions
-  schemas.txt         le second prompt : un bloc par type de schéma
+  entrainement.txt    le deuxième prompt : exemples, démonstrations, exercices, pièges
+  schemas.txt         le dernier prompt : un bloc par type de schéma
   memo.txt            le prompt du mémo
   fiche.txt           l’ancien prompt unique, gardé pour mémoire (v2.5)
 

@@ -1,4 +1,4 @@
-## LE SECOND PROMPT : LES SCHÉMAS (v2.9)
+## LE DERNIER PROMPT : LES SCHÉMAS (v2.9)
 ## Le site le fabrique après lecture de la fiche. Il prend le bloc TRONC, y met les schémas
 ## que la fiche réclame ({{DEMANDES}}) et la documentation de ces types-là seulement ({{DOCS}}).
 ## Un bloc par type de schéma : pour en corriger un, corrige son bloc, puis lance

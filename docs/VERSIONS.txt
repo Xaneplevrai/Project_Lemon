@@ -1,3 +1,33 @@
+v2.9 — 21 décembre 2026
+=======================
+Le contenu d'abord, les schémas ensuite.
+
+DEUX PROMPTS AU LIEU D'UN
+— Le premier prompt ne contient plus aucune consigne de dessin. L'IA écrit la leçon et
+  signale les schémas utiles : "schema_voulu": {"type", "montre"}.
+— Le site fabrique alors un second prompt, avec les seuls types réclamés et le texte
+  des éléments concernés. La réponse se colle au même endroit que la première.
+— Taille du premier prompt (Standard) : physique −21 %, chimie −17 %, info −10 %,
+  maths −6 %.
+— La version légère grossit de 3 à 7 %, mais accède aux dix-huit types de schémas ;
+  elle n'en avait qu'un ou deux par matière, et aucun en informatique.
+
+LES SCHÉMAS SONT VÉRIFIÉS
+— Chaque schéma est tracé avant d'entrer dans la fiche. Un refus est expliqué, et sa
+  raison part dans le prompt suivant, qui ne porte plus que sur ce qui manque.
+— L'IA peut écarter un schéma impossible en disant pourquoi.
+— Une fiche corrigée puis recollée garde ses schémas déjà tracés.
+— Un schéma peut accompagner une formule clé ou une équation : il se pose dessous.
+
+AUSSI
+— « Télécharger le JSON » : la fiche et ses schémas dans un seul fichier.
+— Partie par partie : un exemple de la partie 2 se rattachait à une notion de la
+  partie 1, car les deux portaient le même identifiant. Corrigé.
+— prompts/schemas.txt est nouveau, integrer_prompts.py le prend en charge.
+  La page de comparaison des prompts est retirée (la dernière est dans archives/).
+— Les dix-huit fiches et exemples se rendent exactement comme en v2.8 : leurs PDF ne
+  changent pas.
+
 v2.8 — 21 décembre 2026
 =======================
 Les formules se lisent : espaces, barres, alphabet grec.

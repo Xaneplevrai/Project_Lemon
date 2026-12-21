@@ -8,6 +8,10 @@ par le site à partir de trois morceaux.
     tronc-leger.txt     les mêmes, réécrites court, pour une IA plus faible
     matiere-*.txt       ce qui est propre à chaque matière, en deux versions
 
+Depuis la v2.9, les schémas ont leur propre prompt, fabriqué après lecture de la fiche :
+
+    schemas.txt         un bloc par type de schéma ; seuls les types réclamés partent
+
 Le tronc contient {{MATIERE}} (où le module de la matière vient s'insérer),
 {{IDENTITE}} (le bloc du niveau), {{NIVEAU}}, {{PROFONDEUR}} et {{NOM_MATIERE}}.
 Ces fichiers sont la version qui fait foi : tu les modifies, tu lances ce script,
@@ -25,7 +29,8 @@ PAGE = ICI / "index.html"
 TRONCS = [("TroncComplet", "tronc-complet.txt"), ("TroncLeger", "tronc-leger.txt")]
 MATIERES = [("Maths", "matiere-maths.txt"), ("Physique", "matiere-physique.txt"),
             ("Chimie", "matiere-chimie.txt"), ("Info", "matiere-info.txt")]
-FICHIERS = TRONCS + MATIERES + [("Memo", "memo.txt")]
+SCHEMAS = ("Schemas", "schemas.txt")
+FICHIERS = TRONCS + MATIERES + [("Memo", "memo.txt"), SCHEMAS]
 
 DEBUT, FIN = "<!-- PROMPTS:DEBUT -->", "<!-- PROMPTS:FIN -->"
 
@@ -66,6 +71,14 @@ def main():
             manque = [m for m in ("COMPLET", "LEGER") if m not in marques]
             if manque:
                 sys.exit(f"{nom} : bloc « @@@ {manque[0]} @@@ » introuvable.")
+
+        if (cle, nom) == SCHEMAS:
+            for bloc in ("TRONC", "ORDINATEUR", "LIBRE"):
+                if bloc not in marques:
+                    sys.exit(f"{nom} : bloc « @@@ {bloc} @@@ » introuvable.")
+            for gabarit in ("{{DOCS}}", "{{DEMANDES}}", "{{TITRE}}"):
+                if gabarit not in utile:
+                    sys.exit(f"{nom} : {gabarit} manque, le site ne saurait pas quoi y mettre.")
 
         blocs.append(f'<script id="prompt{cle}" type="text/plain">\n{texte}\n</script>')
 

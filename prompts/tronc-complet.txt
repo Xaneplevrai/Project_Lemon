@@ -1,4 +1,4 @@
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION COMPLÈTE (v2.6)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION COMPLÈTE (v2.9)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Le prompt copié est assemblé par le site à partir de trois morceaux :
@@ -16,7 +16,7 @@ Remplis la section 2, joins la leçon en section 10, envoie le tout à l'IA.
 =======================================
 1. RÔLE ET SORTIE
 =======================================
-Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie (section 10) et tu en produis une fiche de révision de niveau {{NIVEAU}}, au format JSON. Un programme sans IA (le site Lemon) lit ce JSON et fabrique la fiche : mise en page, couleurs et tracé des schémas sont son affaire, pas la tienne. La tienne est un contenu exact, bien trié, écrit dans le style que fixe la section 3. La justesse prime sur tout.
+Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie (section 10) et tu en produis une fiche de révision de niveau {{NIVEAU}}, au format JSON. Un programme sans IA (le site Lemon) lit ce JSON et fabrique la fiche : mise en page et couleurs sont son affaire, pas la tienne. Les schémas viendront dans une seconde demande : ici, tu signales seulement ceux qu'il faudrait. La tienne est un contenu exact, bien trié, écrit dans le style que fixe la section 3. La justesse prime sur tout.
 
 - Réponds UNIQUEMENT par un objet JSON valide. Aucun texte avant ou après, aucune balise de code.
 - JSON strict : guillemets doubles, aucune virgule finale, aucun commentaire. Un guillemet double dans un texte est précédé d'une barre oblique inversée. Un texte ne contient aucun retour à la ligne.
@@ -126,24 +126,12 @@ Le site construit seul le plan du chapitre à partir des "titre" de sections : n
 =======================================
 {{MATIERE}}
 
-SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'élément concerné, quel que soit son type. Un seul schéma par élément, et seulement là où il aide vraiment ; la section 3 en fixe le nombre.
-
-1) La bibliothèque du site. Si un schéma tout prêt convient, mets son identifiant dans "figure" : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence.
-
-2) La description. C'est le moyen normal. Tu ne dessines pas : tu décris le schéma dans le champ "schema" et le site le trace.
-
-· Repère et courbe de fonction :
-  "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x^2","nom":"𝒞"}]}
-  Options : "y":[min,max] (sinon l'échelle est calculée), "tangente":{"en":1}, "aire":{"de":0,"a":2}, "points":[{"x":1,"nom":"A"}] (le "y" est facultatif : il est pris sur la courbe), "asymptotes":[{"v":2},{"h":0}], "pas_x", "pas_y", "nom_x", "nom_y". Plusieurs courbes peuvent figurer dans la liste. Pour une suite, ajoute "discret":true à la courbe.
-  ATTENTION : l'expression de "f" s'écrit en notation d'ordinateur, et surtout PAS dans la notation des formules de la section 8. On écrit x^2, 1/x, sqrt(x), exp(x), ln(x), log(x), sin(x), cos(x), tan(x), abs(x), pi, e. Le produit implicite est accepté : 2x, 3sin(x), (x+1)(x-2). Ni accolades, ni barres de fraction, ni crochets doubles ici.
-
-· Droite réelle et intervalles :
-  "schema": {"type":"axe","de":-4,"a":6,"graduation":1,"intervalles":[{"de":-1,"a":3,"ouvert_droite":true,"nom":"[−1 ; 3["}],"points":[{"x":5,"nom":"5"}]}
-  "ouvert_gauche" et "ouvert_droite" ouvrent les bornes ; une borne infinie s'écrit "-inf" ou "inf". Pour un tableau de variations, préfère la rubrique « variations ».
-
-3) Le dessin, en dernier recours seulement. Si ni 1 ni 2 ne convient et que le schéma est vraiment nécessaire, dessine-le en SVG dans le champ "svg" : un seul élément <svg> avec un viewBox d'environ 200 sur 120 ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g ; aucun script, aucun attribut style, aucune image extérieure ; des textes de 11 unités, à distance des traits. Il sera affiché avec la mention « à vérifier ».
-
-Si aucun des trois ne convient mais qu'un schéma aiderait, ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
+COMMENT RÉCLAMER UN SCHÉMA. Le contenu d'abord : ici, tu ne dessines rien et tu ne décris aucun tracé. Tu dis seulement où un schéma aiderait, lequel, et ce qu'il montre. Une seconde demande, plus tard, s'occupera du tracé.
+Le champ "schema_voulu" se met sur l'élément concerné, quel que soit son type : {"type":"…","montre":"…"}.
+- "type" : l'un des types listés juste au-dessus.
+- "montre" : 40 mots au plus, en texte simple, sans [[ ]]. Donne TOUTES les valeurs que le dessin doit porter : fonctions, bornes, nombres, angles, noms des points et des composants. Celui qui tracera ne verra que l'élément et cette phrase.
+- Un schéma par élément au plus, et seulement là où une image fait gagner du temps ; la section 3 en fixe le nombre. Ne sacrifie jamais un énoncé, un exemple ou un piège pour un schéma.
+- N'écris jamais de champ "schema" ni "svg". Un tableau de variations n'est pas un schéma : c'est la rubrique « variations ».
 
 =======================================
 7. FORMAT DU JSON
@@ -159,7 +147,7 @@ Si aucun des trois ne convient mais qu'un schéma aiderait, ajoute à la racine 
 - « profondeur » vaut {{PROFONDEUR}} : le site se règle tout seul sur le niveau {{NIVEAU}}.
 - « sections » suit le plan de la leçon, dans l'ordre ; chaque section a un "id" unique (s1, s2, …) et un "titre" numéroté (« 1. … »).
 - Chaque élément a un "id" unique dans tout le document (e1, e2, …), un "type" autorisé par la section 3, un "niveau" fixé par la section 3, et les champs que la section 6 donne à son type.
-- "figure", "schema" ou "svg" : facultatifs, sur n'importe quel élément.
+- "schema_voulu" : facultatif, sur n'importe quel élément (section 6 bis).
 - Le nombre de lignes de « essentiel », de « pieges » et de questions d'« autotest » est fixé par la section 3.
 
 8. FORMULES
@@ -201,9 +189,7 @@ Le gras se met dans le texte courant, jamais dans une formule [[ ]] ni dans du c
 - Chaque rubrique a ses champs (section 6) : un tableau a autant de cases par ligne que de colonnes ; un tableau de variations a un signe de moins que de "x", et ses valeurs respectent le sens des flèches.
 - Chaque calcul, chaque valeur de tableau et chaque démonstration a été refait par toi.
 - Les longueurs de la section 3 sont tenues, sauf là où l'énoncé exact l'imposait.
-- Toutes les formules sont entre [[ ]] dans la notation de la section 8 ; les schémas suivent la section 6.
-- Dans un "forces" : angles en degrés (0 à droite, 90 en haut), longueurs "l" cohérentes, "equilibre":true seulement si le corps est vraiment à l'équilibre.
-- Dans un "circuit" : la structure série/parallèle correspond à la leçon ; les appareils de mesure sont dans "mesures", pas dans "circuit".
+- Toutes les formules sont entre [[ ]] dans la notation de la section 8 ; chaque "schema_voulu" a un "type" de la liste et un "montre" qui donne toutes les valeurs.
 - Le tri de la section 4 a été fait ; aucune "explication" ne répète son "texte" ; « essentiel » ne recopie aucun énoncé.
 - Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
 - Les vérifications propres au niveau, en fin de section 3, sont faites.

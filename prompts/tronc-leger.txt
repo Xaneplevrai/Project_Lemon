@@ -1,4 +1,4 @@
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.6)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.9)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Même rôle que tronc-complet.txt, mais écrit pour une IA moins puissante :
@@ -32,6 +32,7 @@ Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
  - "titre" de section : numéroté, « 1. La dérivée », « 2. Les variations ».
  - "elements" : les "id" sont e1, e2, e3… continus d'une section à l'autre, sans trou ni doublon.
  - "pieges" : 1 à 3. "autotest" : 2 à 4 questions avec leur réponse.
+ - "schema_voulu" : facultatif, sur un élément qu'un dessin éclairerait. Mode d'emploi en section 6.
  - "points_incertitude" : laisse [] sauf si une phrase de la leçon est vraiment ambiguë.
 
 =======================================

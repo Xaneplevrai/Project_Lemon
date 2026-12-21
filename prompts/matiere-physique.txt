@@ -1,59 +1,35 @@
 @@@ COMPLET @@@
 - Rigueur propre à la physique : unités, homogénéité des formules, domaine de validité des modèles, conventions d'orientation, ordres de grandeur.
 
-· Bilan des forces (mécanique) :
-  "schema": {"type":"forces","support":{"type":"incline","angle":30},"objet":"bloc",
-             "forces":[{"nom":"P","angle":-90,"l":1},{"nom":"N","angle":120,"l":0.87},{"nom":"f","angle":30,"l":0.5}],
-             "projections":true,"equilibre":true}
-  "support" : {"type":"sol"}, {"type":"incline","angle":30}, {"type":"fil","angle":25} (pendule), {"type":"ressort"}, {"type":"aucun"}. "objet" : "bloc", "boule" ou "point". "nom_objet" nomme le système.
-  "angle" est en DEGRÉS, mesuré comme en maths : 0 vers la droite, 90 vers le haut, −90 vers le bas. "l" est une longueur RELATIVE : mets 1 pour le poids et donne aux autres leur valeur par rapport à lui.
-  "systeme":true entoure l'objet d'un pointillé. "axes":true dessine le repère ; avec "projections":true, chaque force est projetée sur les axes.
-  "equilibre":true fait vérifier au site que la somme des forces se referme ; sinon une réserve s'affiche. Ne le mets que si le corps est vraiment à l'équilibre.
-
-· Trajectoire, vitesse, accélération :
-  "schema": {"type":"trajectoire","t":[0,2],"x":"4t","y":"6t-5t^2","nom":"trajectoire","chrono":9,"points":[{"t":0.4,"nom":"M_1","a":true}]}
-  "x" et "y" sont deux expressions du temps "t", en notation d'ordinateur. Le site calcule lui-même la vitesse (toujours tangente) et, avec "a":true, l'accélération : ne les décris pas. "chrono":9 pose neuf points également espacés en temps. "frenet":{"en":1.4} dessine la base de Frenet ; "decomposer":true y ajoute a_t et a_n.
-
-· Graphiques horaires empilés :
-  "schema": {"type":"panneaux","x":[0,3],"nom_x":"t (s)","panneaux":[{"courbes":[{"f":"4.9t^2"}],"nom_y":"x (m)"},{"courbes":[{"f":"9.8t"}],"nom_y":"v (m/s)"}]}
-  Deux à quatre repères qui partagent le même axe des temps.
-
-· Masse et ressort :
-  "schema": {"type":"ressort","sens":"horizontal","k":"k","masse":"m",
-             "etats":[{"nom":"à vide","l":1},{"nom":"écarté","l":1.4,"mesure":"x","forces":[{"nom":"vec(T)","angle":180,"l":1}]}],
-             "axe":{"nom":"x","origine":"O"}}
-  "sens" : "horizontal" (ressort fixé à un mur, états empilés) ou "vertical" (ressort pendu à un plafond, états côte à côte).
-  "etats" : 1 à 3 situations du MÊME ressort. "l" est la longueur RELATIVE à la longueur à vide : 1 à vide, 1,4 étiré, 0,6 comprimé (de 0,45 à 1,75). "mesure" nomme la cote entre la longueur à vide et la longueur actuelle ; le site trace le trait de repère et la double flèche.
-  "forces" se décrivent comme dans « forces » (angle en degrés, "l" relatif). "objet":"point" remplace le bloc par un point matériel.
-  "axe" dessine l'axe du mouvement, l'origine étant à la longueur à vide ; "origine_l" la déplace (1,3 pour une origine à la position d'équilibre).
-
-· Circuit électrique — décris sa STRUCTURE, le site le place :
-  "schema": {"type":"circuit","source":{"c":"source_tension","nom":"E"},"courant":"I",
-             "circuit":{"serie":[{"c":"resistance","nom":"R_1","valeur":"100 Ω"},
-                                 {"parallele":[{"c":"resistance","nom":"R_2"},{"c":"resistance","nom":"R_3"}],
-                                  "bornes":["A","B"],"courants":["I_2","I_3"]}]},
-             "mesures":[{"voltmetre":"R_3"}],"conventions":true}
-  "source" : le générateur, placé à gauche ; sa borne + est en haut, le courant tourne dans le sens horaire.
-  "circuit" : un composant {"c":…,"nom":…,"valeur":…}, ou {"serie":[…]}, ou {"parallele":[…]} avec au moins deux branches. Ils s'emboîtent autant qu'il faut. Un générateur réel s'écrit en mettant sa résistance interne en tête de la série.
-  "c" vaut : fil, resistance, pile, source_tension, source_courant, generateur, condensateur, condensateur_polarise, bobine, interrupteur, lampe, diode, del, fusible, moteur, amperemetre, voltmetre.
-  "valeur" s'affiche sous le nom ("100 Ω", "2,2 µF"). "bornes" nomme les deux nœuds d'un bloc parallèle ; "courants" place un courant sur chacune de ses branches ; "courant" place le courant principal.
-  "mesures" branche les appareils à ta place : un voltmètre en dérivation, un ampèremètre en série, sur le composant nommé ("source" pour le générateur). Ne les mets pas dans "circuit".
-  "conventions":true flèche toutes les tensions : convention générateur pour la source, convention récepteur pour les autres dipôles. Une tension prend le nom donné dans "u" ("u":"U_AB"), sinon U suivi de l'indice du composant.
-  Pour un circuit qui n'est ni série ni parallèle (pont de Wheatstone), et seulement dans ce cas, pose les composants sur une grille : "grille":[colonnes,lignes] et "composants":[{"de":[0,0],"a":[0,2],"c":"source_tension","nom":"E"}, …], coordonnées [colonne,ligne], ligne 0 en haut, chaque composant horizontal ou vertical. Annotations de grille : "noeuds", "masses", "courants", "tensions" ({"de":…,"a":…,"nom":…}), "maille" ({"sens":"horaire"}).
-  Le site vérifie le circuit : un nœud en l'air, un schéma en morceaux ou l'absence de maille fermée sont signalés sous le schéma.
-  Pour une équivalence ou une simplification pas à pas : "schema": {"type":"circuit","etapes":[ {…circuit 1…}, {…circuit 2…} ],"liens":["⇔"]}, chaque étape décrite comme ci-dessus.
+SCHÉMAS. Types disponibles :
+ · forces : bilan des forces (sol, plan incliné, fil, ressort), projections
+ · trajectoire : trajectoire x(t), y(t), vitesse, accélération, base de Frenet
+ · panneaux : graphiques horaires empilés sur le même axe des temps
+ · ressort : masse et ressort, à vide, étiré, comprimé
+ · circuit : circuit électrique, appareils de mesure, équivalences pas à pas
+ · courbe : repère et courbes de fonctions, tangente, aire, asymptotes
+ · axe : axe gradué, intervalles
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"forces","montre":"bloc sur un plan incliné à 30°, à l'équilibre : poids P vers le bas, réaction N normale valant 0,87 P, frottement f vers le haut de la pente valant 0,5 P, avec projections"}
+En électricité, sept dessins sont déjà prêts. S'il en convient un, mets son nom dans "figure" au lieu de "schema_voulu" : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence.
 @@@ FIN @@@
 
 @@@ LEGER @@@
 - Rigueur : unités partout, formules homogènes, domaine de validité des modèles.
 
-UN SCHÉMA, deux types possibles, et seulement s'il éclaire vraiment :
-  Bilan des forces : "schema": {"type":"forces","systeme":"le bloc","support":"sol",
-    "forces":[{"nom":"P","angle":-90,"l":1},{"nom":"R","angle":90,"l":1}]}
-    "angle" est en degrés : 0 vers la droite, 90 vers le haut, −90 vers le bas. "l" est une longueur relative (1 pour la plus grande). "support" vaut "sol", "incline", "fil", "ressort" ou "aucun".
-  Courbe : "schema": {"type":"courbe","x":[0,5],"courbes":[{"f":"3*exp(-x)","nom":"v(t)"}],"nom_x":"t"}
-
 LES UNITÉS font partie du résultat : [[ 9,81 ]] m·s⁻² et non [[ 9,81 ]]. Une loi vectorielle garde ses flèches : vec(P) = m vec(g).
+
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+Types disponibles :
+ · forces : bilan des forces (sol, plan incliné, fil, ressort), projections
+ · trajectoire : trajectoire x(t), y(t), vitesse, accélération, base de Frenet
+ · panneaux : graphiques horaires empilés sur le même axe des temps
+ · ressort : masse et ressort, à vide, étiré, comprimé
+ · circuit : circuit électrique, appareils de mesure, équivalences pas à pas
+ · courbe : repère et courbes de fonctions, tangente, aire, asymptotes
+ · axe : axe gradué, intervalles
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"forces","montre":"bloc sur un plan incliné à 30°, à l'équilibre : poids P vers le bas, réaction N normale valant 0,87 P, frottement f vers le haut de la pente valant 0,5 P, avec projections"}
 
 EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
 
@@ -69,7 +45,7 @@ Sur la Lune, g vaut environ 1,62 m·s⁻² : une masse de 70 kg y pèse 113 N au
    {"id":"e1","type":"definition","niveau":1,"titre":"Poids",
     "texte":"Force exercée par la pesanteur sur un corps de masse [[ m ]], **verticale et dirigée vers le bas**, de valeur [[ P = mg ]].",
     "explication":"Autrement dit, c'est ce que mesure un dynamomètre, en newtons.",
-    "schema":{"type":"forces","systeme":"le corps","support":"aucun","forces":[{"nom":"P","angle":-90,"l":1}]}},
+    "schema_voulu":{"type":"forces","montre":"un corps seul, sans support, soumis à son poids P vertical vers le bas"}},
    {"id":"e2","type":"formule_cle","niveau":1,"titre":"Poids","f":"vec(P) = m vec(g)","note":"P en N, m en kg"},
    {"id":"e3","type":"confondre","niveau":2,"titre":"Masse et poids",
     "gauche":{"titre":"Masse","texte":"en kilogrammes, **ne dépend pas du lieu**."},

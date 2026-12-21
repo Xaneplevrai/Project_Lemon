@@ -7,20 +7,6 @@
   "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation fait partie du code (4 espaces par niveau en Python).
   "titre" nomme la fonction avec sa signature, "sortie" montre un appel et son résultat, "lignes":true numérote (utile si le texte renvoie à une ligne précise).
   Au plus 26 lignes et 64 caractères par ligne : une fiche montre la fonction qui compte, pas un fichier entier. Commente seulement ce qui ne se devine pas.
-SCHÉMAS D'INFORMATIQUE.
-
-· Mot binaire découpé en zones (octet, complément à deux, IEEE 754) :
-  "schema": {"type":"bits","nom":"13,625 en IEEE 754","mot":"01000001010110110110000000000000",
-             "zones":[{"n":1,"nom":"signe","valeur":"+"},{"n":8,"nom":"exposant","valeur":"127 + 3"},{"n":23,"nom":"mantisse"}]}
-  "mot" ne contient que des 0 et des 1 (64 au plus) ; les "n" des zones doivent les couvrir exactement. "valeur" écrit sous une zone ce qu'elle vaut. MSB et LSB sont posés tout seuls dès 8 bits ; "poids":false les retire.
-
-· Tableau indexé — indices, tranches, et surtout étapes d'une dichotomie :
-  "schema": {"type":"cellules","nom":"t","valeurs":[1,2,5,9,10,14,17,24,41],"indices":true,
-             "etapes":[{"de":0,"a":8,"milieu":4,"note":"10 > 5"},{"de":0,"a":3,"milieu":1,"note":"2 < 5"}]}
-  Chaque étape est une ligne du même tableau : les cases hors de [de, a] grisent, la case "milieu" ressort, "note" s'écrit à droite. 6 étapes au plus, 20 cases au plus.
-  Sans "etapes" : une seule ligne, avec "marques":[{"i":5,"nom":"s[5]"}] pour pointer une case et "zone":{"de":1,"a":2,"nom":"s[1:3]"} pour montrer une tranche. "negatifs":true ajoute les indices négatifs, "indices":false les retire.
-
-Pour comparer des complexités, sers-toi de "courbe" : {"type":"courbe","x":[1,30],"courbes":[{"f":"x","nom":"O(n)"},{"f":"x*x/10","nom":"O(n²)"},{"f":"log(x)/log(2)","nom":"O(log n)"}]}.
 
 =======================================
 7 bis. SI LA LEÇON EST DE L'INFORMATIQUE
@@ -34,6 +20,13 @@ Pour comparer des complexités, sers-toi de "courbe" : {"type":"courbe","x":[1,3
 
 CODE DANS UNE PHRASE. Un nom de fonction, de variable ou un bout d'expression se met entre accents graves : la fonction `len(L)`, le test `t[milieu] < e`, la méthode `append`. Le site l'affiche en chasse fixe.
 C'est obligatoire : sans les accents graves, un nom comme recherche_dicho est pris pour une formule mal écrite et signalé comme une erreur. N'écris jamais de code dans des [[ ]] : [[ ]] est pour les mathématiques, les accents graves pour le code.
+
+SCHÉMAS. Types disponibles :
+ · bits : mot binaire découpé en zones (octet, complément à deux, IEEE 754)
+ · cellules : tableau indexé, tranche, étapes d'une dichotomie
+ · courbe : comparaison de complexités, courbes de fonctions
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"cellules","montre":"t = [1, 2, 5, 9, 10, 14, 17, 24, 41], recherche de 5 : étapes (0, 8, milieu 4, 10 > 5) puis (0, 3, milieu 1, 2 < 5)"}
 @@@ FIN @@@
 
 @@@ LEGER @@@
@@ -46,6 +39,14 @@ C'est obligatoire : sans les accents graves, un nom comme recherche_dicho est pr
 
 LE CODE DANS UNE PHRASE se met entre accents graves : la fonction `len(L)`, le test `i < n`.
 C'est obligatoire : sans eux, un nom comme recherche_dicho est pris pour une formule mal écrite et signalé comme une erreur.
+
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+Types disponibles :
+ · bits : mot binaire découpé en zones (octet, complément à deux, IEEE 754)
+ · cellules : tableau indexé, tranche, étapes d'une dichotomie
+ · courbe : comparaison de complexités, courbes de fonctions
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"cellules","montre":"t = [1, 2, 5, 9, 10, 14, 17, 24, 41], recherche de 5 : étapes (0, 8, milieu 4, 10 > 5) puis (0, 3, milieu 1, 2 < 5)"}
 
 EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
 

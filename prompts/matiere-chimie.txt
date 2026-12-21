@@ -10,45 +10,6 @@
 - carte_type : les mêmes champs répétés pour 2 à 4 cas qu'on doit comparer ligne à ligne. Remplace un tableau quand les valeurs sont longues.
   {"type":"carte_type","titre":"Les structures-types AB","champs":["Réseau des anions","Site du cation","Coordinence"],"cartes":[{"nom":"Type CsCℓ","valeurs":["cubique simple","cubique (tous)","[8-8]"]},{"nom":"Type NaCℓ","valeurs":["cubique faces centrées","octaédrique (tous)","[6-6]"]}]}
   Chaque carte a exactement autant de "valeurs" que de "champs", dans le même ordre. 3 à 6 champs.
-SCHÉMAS DE CHIMIE. Même principe : tu décris, le site trace.
-
-· Schéma de Lewis — un atome central, ses voisins, ses doublets :
-  "schema": {"type":"lewis","nom":"HNO_3","centre":{"atome":"N","charge":"+"},
-             "voisins":[{"atome":"O","liaison":2,"doublets":2},{"atome":"O","doublets":3,"charge":"-"},{"atome":"O","doublets":2,"suite":"H"}]}
-  "centre" : {"atome","doublets" (0 à 3),"charge" ("+" ou "-"),"lacune":true pour une case vide}. "voisins" : chacun a "atome", "liaison" (1, 2 ou 3 ; 1 par défaut), "doublets", "charge", et "suite" pour un atome de plus au bout (le H de O–H).
-  Le site place les directions, les points des doublets et les charges : ne donne aucune coordonnée. Compte tes électrons AVANT d'écrire : la somme des charges formelles vaut la charge de l'édifice.
-
-· Formes mésomères :
-  "schema": {"type":"mesomerie","formes":[{…même description qu'un lewis…},{…}]}
-  2 ou 3 formes, reliées par ↔. Pour montrer un déplacement de doublet, ajoute à une forme "fleches":[{"de":"1","vers":"2"}] : les numéros sont ceux des voisins dans l'ordre où tu les as écrits, "c" désigne le centre.
-
-· Géométrie VSEPR, en représentation de Cram :
-  "schema": {"type":"vsepr","formule":"AX3E1","centre":"N","ligands":"H","nom":"NH_3","angle":"107°"}
-  Donne seulement la formule AXnEm : le site connaît la figure de répulsion, place les liaisons, dessine le coin plein vers l'avant, les hachures vers l'arrière et les doublets, et écrit le nom de la géométrie. Formules reconnues : AX2E0, AX3E0, AX2E1, AX4E0, AX3E1, AX2E2, AX5E0, AX4E1, AX3E2, AX2E3, AX6E0, AX5E1, AX4E2.
-  "ligands" peut être une liste si les voisins diffèrent. "angle" est facultatif : il est tracé entre les deux premières liaisons.
-
-· Cases quantiques :
-  "schema": {"type":"cases","titre":"Soufre, état excité","sous_couches":[{"nom":"3s","e":1},{"nom":"3p","e":3},{"nom":"3d","e":2}]}
-  "e" est le nombre d'électrons de la sous-couche ; le nombre de cases se déduit de la lettre (s 1, p 3, d 5, f 7) ou s'impose par "cases". Le site applique la règle de Hund.
-
-· Maille cristalline, en perspective :
-  "schema": {"type":"maille","reseau":"CFC","motif":"Cu","tangence":"face","relation":"a√2 = 4R"}
-  "reseau" : "CS", "CC" ou "CFC". "sites" ajoute les sites interstitiels : "T" (tétraédriques), "O" (octaédriques) ou "C" (cubique) ; "sites_nombre":4 n'en occupe que quatre (sphalérite).
-  Pour un cristal ionique : "ions":{"reseau":"Cℓ⁻","sites":"Na⁺"} nomme les deux espèces dans la légende.
-  "tangence" trace la direction où les sphères se touchent : "arete", "face" (diagonale d'une face) ou "cube" (grande diagonale) ; "relation" écrit la relation le long de ce trait. "parametre":false retire la cote a.
-
-· Diagramme d'orbitales moléculaires :
-  "schema": {"type":"orbitales","molecule":"O2"}
-  Le site compte les électrons de valence, choisit l'ordre corrélé ou non corrélé, remplit les niveaux selon Hund, puis calcule l'indice de liaison et conclut diamagnétique ou paramagnétique. N'écris ni les niveaux ni la conclusion : vérifie seulement qu'elle correspond au cours.
-  Molécules diatomiques homonucléaires de H à Ne. "correle":true ou false force l'ordre ; "electrons" force le compte.
-
-· Empilement de couches compactes :
-  "schema": {"type":"empilement","sequence":"ABCABC","nom":"CFC","note":"compacité 74 %"}
-  "ABCABC" pour le cubique à faces centrées, "ABAB" pour l'hexagonal compact.
-
-· Diagramme de phases :
-  "schema": {"type":"phase","nom":"Eau","pente_fusion":"gauche"}
-  Trois domaines et trois courbes issues du point triple. "pente_fusion":"gauche" pour l'eau (la glace fond sous pression), "droite" sinon. "triple" et "critique" acceptent {"nom":"…","x":0.3,"y":0.35} pour déplacer et renommer les points ; "critique":false retire le point critique. "nom_solide", "nom_liquide", "nom_gaz" renomment les domaines.
 
 FORMULES CHIMIQUES. Une formule chimique s'écrit ch(...) à l'intérieur des [[ ]] : [[ch(H2SO4)]], [[ch(SO4^2-)]], [[ch(Ca(OH)2)]].
 - les indices s'écrivent collés : ch(H2O) donne H₂O ; un indice littéral prend un souligné : ch(M_aX_b).
@@ -58,7 +19,20 @@ FORMULES CHIMIQUES. Une formule chimique s'écrit ch(...) à l'intérieur des [[
 - le coefficient se met devant, séparé de rien : ch(2H2O -> 2H2 + O2) ; les signes + entre espèces prennent une espace de chaque côté.
 Les symboles d'éléments restent droits, c'est le site qui s'en charge. N'écris JAMAIS une formule chimique en texte nu : « NH_4Cℓ » hors de [[ ]] sera signalé comme une erreur.
 
-Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) ; le champ "eq" d'une equation est déjà en notation chimique (sans [[ ]] et sans ch) ; les expressions des schémas sont en notation d'ordinateur (section 6).
+Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) ; le champ "eq" d'une equation est déjà en notation chimique (sans [[ ]] et sans ch).
+
+SCHÉMAS. Types disponibles :
+ · lewis : schéma de Lewis d'une molécule ou d'un ion
+ · mesomerie : formes mésomères et déplacements de doublets
+ · vsepr : géométrie AXnEm en représentation de Cram
+ · cases : cases quantiques d'une configuration électronique
+ · maille : maille cubique CS, CC ou CFC, sites, tangence
+ · orbitales : diagramme d'orbitales d'une molécule diatomique homonucléaire
+ · empilement : couches compactes ABAB ou ABCABC
+ · phase : diagramme de phases (P, T)
+ · courbe : repère et courbes de fonctions
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"lewis","montre":"HNO₃ : N central chargé +, un O double liaison à 2 doublets, un O⁻ à 3 doublets, un O–H à 2 doublets"}
 @@@ FIN @@@
 
 @@@ LEGER @@@
@@ -73,9 +47,19 @@ LES FORMULES CHIMIQUES s'écrivent ch(...) à l'intérieur des [[ ]] :
 - equation : une équation de réaction, encadrée. Le champ "eq" est déjà en notation chimique : ni [[ ]], ni ch.
   {"type":"equation","titre":"Combustion","eq":"CH4 + 2O2 -> CO2 + 2H2O","note":"facultative"}
 
-UN SCHÉMA, un seul type, et seulement s'il éclaire vraiment :
-  "schema": {"type":"lewis","nom":"H_2O","centre":{"atome":"O","doublets":2},"voisins":[{"atome":"H"},{"atome":"H"}]}
-  "centre" porte "atome", "doublets" (0 à 3) et "charge" ("+" ou "-"). Chaque voisin porte "atome", "liaison" (1, 2 ou 3) et "doublets". Le site place tout : ne donne aucune coordonnée.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+Types disponibles :
+ · lewis : schéma de Lewis d'une molécule ou d'un ion
+ · mesomerie : formes mésomères et déplacements de doublets
+ · vsepr : géométrie AXnEm en représentation de Cram
+ · cases : cases quantiques d'une configuration électronique
+ · maille : maille cubique CS, CC ou CFC, sites, tangence
+ · orbitales : diagramme d'orbitales d'une molécule diatomique homonucléaire
+ · empilement : couches compactes ABAB ou ABCABC
+ · phase : diagramme de phases (P, T)
+ · courbe : repère et courbes de fonctions
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"lewis","montre":"HNO₃ : N central chargé +, un O double liaison à 2 doublets, un O⁻ à 3 doublets, un O–H à 2 doublets"}
 
 EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
 
@@ -96,7 +80,7 @@ deux liaisons et porte deux doublets non liants ; les deux hydrogènes ont chacu
     "explication":"Autrement dit, les atomes se lient jusqu'à compléter leur couche externe."},
    {"id":"e3","type":"exemple","niveau":2,"priorite":1,"pour":"e2",
     "texte":"Dans [[ch(H2O)]], l'oxygène forme **deux liaisons** et porte **deux doublets non liants** ; chaque hydrogène atteint son duet.",
-    "schema":{"type":"lewis","nom":"H_2O","centre":{"atome":"O","doublets":2},"voisins":[{"atome":"H"},{"atome":"H"}]}}]}],
+    "schema_voulu":{"type":"lewis","montre":"H₂O : O central portant 2 doublets, lié à deux H par des liaisons simples"}}]}],
  "pieges":[{"section":"s1","texte":"L'hydrogène ne suit **jamais** la règle de l'octet : deux électrons lui suffisent."}],
  "autotest":[{"section":"s1","question":"Combien de doublets non liants porte l'oxygène dans [[ch(H2O)]] ?",
               "reponse":"Deux : il forme deux liaisons, ce qui lui laisse quatre électrons non liants."}],

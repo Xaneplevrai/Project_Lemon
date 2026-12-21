@@ -1,0 +1,197 @@
+## LE SECOND PROMPT : LES SCHÉMAS (v2.9)
+## Le site le fabrique après lecture de la fiche. Il prend le bloc TRONC, y met les schémas
+## que la fiche réclame ({{DEMANDES}}) et la documentation de ces types-là seulement ({{DOCS}}).
+## Un bloc par type de schéma : pour en corriger un, corrige son bloc, puis lance
+## python integrer_prompts.py. Les lignes en ## ne partent pas dans l'IA.
+
+@@@ TRONC @@@
+PROMPT LEMON — LES SCHÉMAS DE LA FICHE
+
+La fiche « {{TITRE}} » est écrite. Il lui manque {{NOMBRE}}. Ta seule tâche est de les décrire, pour que le site les trace.
+Si la leçon est plus haut dans cette conversation, elle fait foi. Sinon, le texte de chaque élément, donné ci-dessous, te suffit.
+
+=======================================
+1. CE QUE TU RENDS
+=======================================
+UN objet JSON, et rien d'autre : pas de texte autour, pas de ```. Ne renvoie pas la fiche.
+
+{"fiche":{{TITRE_JSON}},
+ "schemas":[
+   {"pour":"e4","schema":{"type":"…", … }},
+   {"pour":"e9","schema":{"type":"…", … }}
+ ]}
+
+- Une entrée par schéma demandé, dans l'ordre de la section 3. "pour" reprend l'identifiant donné, à la lettre.
+- Tu ne dessines pas : tu remplis les champs décrits en section 2, le site place les traits et les étiquettes. N'invente aucun champ.
+- Le schéma montre exactement ce que dit le texte de l'élément : mêmes valeurs, mêmes noms, même sens. Recalcule chaque nombre que tu écris.
+- Dans les étiquettes, un indice s'écrit R_1 ou v_(max), une lettre grecque par son caractère : ω, θ, α.
+- Si un schéma est impossible ou serait faux, dis-le au lieu de l'inventer : {"pour":"e4","impossible":"la raison, en une phrase"}.
+
+=======================================
+2. COMMENT DÉCRIRE CES SCHÉMAS
+=======================================
+{{DOCS}}
+
+=======================================
+3. LES SCHÉMAS DEMANDÉS
+=======================================
+{{DEMANDES}}
+
+=======================================
+4. AVANT DE RÉPONDRE, VÉRIFIE
+=======================================
+- Le JSON est valide : guillemets doubles, aucune virgule finale. Il y a {{NOMBRE_ENTREES}}.
+- Chaque "type" est celui qui est demandé, chaque "pour" est un identifiant de la section 3.
+- Chaque valeur a été relue dans le texte de l'élément.
+@@@ FIN @@@
+
+@@@ COURBE @@@
+· Repère et courbe de fonction :
+  "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x^2","nom":"𝒞"}]}
+  Options : "y":[min,max] (sinon l'échelle est calculée), "tangente":{"en":1}, "aire":{"de":0,"a":2}, "points":[{"x":1,"nom":"A"}] (le "y" est facultatif : il est pris sur la courbe), "asymptotes":[{"v":2},{"h":0}], "pas_x", "pas_y", "nom_x", "nom_y". Plusieurs courbes peuvent figurer dans la liste. Pour une suite, ajoute "discret":true à la courbe.
+  Pour comparer des complexités : {"type":"courbe","x":[1,30],"courbes":[{"f":"x","nom":"O(n)"},{"f":"x*x/10","nom":"O(n²)"},{"f":"log(x)/log(2)","nom":"O(log n)"}]}.
+@@@ FIN @@@
+
+@@@ AXE @@@
+· Droite réelle et intervalles :
+  "schema": {"type":"axe","de":-4,"a":6,"graduation":1,"intervalles":[{"de":-1,"a":3,"ouvert_droite":true,"nom":"[−1 ; 3["}],"points":[{"x":5,"nom":"5"}]}
+  "ouvert_gauche" et "ouvert_droite" ouvrent les bornes ; une borne infinie s'écrit "-inf" ou "inf".
+@@@ FIN @@@
+
+@@@ TRIGO @@@
+· Cercle trigonométrique :
+  "schema": {"type":"trigo"} donne le cercle avec π/6, π/4, π/3, π/2, π et 3π/2.
+  Pour mettre en avant un angle avec ses projections : "schema": {"type":"trigo","angles":[{"a":"pi/3","nom":"t = π/3","montrer":true}]}
+@@@ FIN @@@
+
+@@@ FORCES @@@
+· Bilan des forces (mécanique) :
+  "schema": {"type":"forces","support":{"type":"incline","angle":30},"objet":"bloc",
+             "forces":[{"nom":"P","angle":-90,"l":1},{"nom":"N","angle":120,"l":0.87},{"nom":"f","angle":30,"l":0.5}],
+             "projections":true,"equilibre":true}
+  "support" : {"type":"sol"}, {"type":"incline","angle":30}, {"type":"fil","angle":25} (pendule), {"type":"ressort"}, {"type":"aucun"}. "objet" : "bloc", "boule" ou "point". "nom_objet" nomme le système.
+  "angle" est en DEGRÉS, mesuré comme en maths : 0 vers la droite, 90 vers le haut, −90 vers le bas. "l" est une longueur RELATIVE : mets 1 pour le poids et donne aux autres leur valeur par rapport à lui.
+  "systeme":true entoure l'objet d'un pointillé. "axes":true dessine le repère ; avec "projections":true, chaque force est projetée sur les axes.
+  "equilibre":true fait vérifier au site que la somme des forces se referme ; sinon une réserve s'affiche. Ne le mets que si le corps est vraiment à l'équilibre.
+@@@ FIN @@@
+
+@@@ TRAJECTOIRE @@@
+· Trajectoire, vitesse, accélération :
+  "schema": {"type":"trajectoire","t":[0,2],"x":"4t","y":"6t-5t^2","nom":"trajectoire","chrono":9,"points":[{"t":0.4,"nom":"M_1","a":true}]}
+  "x" et "y" sont deux expressions du temps "t", en notation d'ordinateur. Le site calcule lui-même la vitesse (toujours tangente) et, avec "a":true, l'accélération : ne les décris pas. "chrono":9 pose neuf points également espacés en temps. "frenet":{"en":1.4} dessine la base de Frenet ; "decomposer":true y ajoute a_t et a_n.
+@@@ FIN @@@
+
+@@@ PANNEAUX @@@
+· Graphiques horaires empilés :
+  "schema": {"type":"panneaux","x":[0,3],"nom_x":"t (s)","panneaux":[{"courbes":[{"f":"4.9t^2"}],"nom_y":"x (m)"},{"courbes":[{"f":"9.8t"}],"nom_y":"v (m/s)"}]}
+  Deux à quatre repères qui partagent le même axe des temps.
+@@@ FIN @@@
+
+@@@ RESSORT @@@
+· Masse et ressort :
+  "schema": {"type":"ressort","sens":"horizontal","k":"k","masse":"m",
+             "etats":[{"nom":"à vide","l":1},{"nom":"écarté","l":1.4,"mesure":"x","forces":[{"nom":"vec(T)","angle":180,"l":1}]}],
+             "axe":{"nom":"x","origine":"O"}}
+  "sens" : "horizontal" (ressort fixé à un mur, états empilés) ou "vertical" (ressort pendu à un plafond, états côte à côte).
+  "etats" : 1 à 3 situations du MÊME ressort. "l" est la longueur RELATIVE à la longueur à vide : 1 à vide, 1,4 étiré, 0,6 comprimé (de 0,45 à 1,75). "mesure" nomme la cote entre la longueur à vide et la longueur actuelle ; le site trace le trait de repère et la double flèche.
+  "forces" se décrivent comme dans « forces » (angle en degrés, "l" relatif). "objet":"point" remplace le bloc par un point matériel.
+  "axe" dessine l'axe du mouvement, l'origine étant à la longueur à vide ; "origine_l" la déplace (1,3 pour une origine à la position d'équilibre).
+@@@ FIN @@@
+
+@@@ CIRCUIT @@@
+· Circuit électrique — décris sa STRUCTURE, le site le place :
+  "schema": {"type":"circuit","source":{"c":"source_tension","nom":"E"},"courant":"I",
+             "circuit":{"serie":[{"c":"resistance","nom":"R_1","valeur":"100 Ω"},
+                                 {"parallele":[{"c":"resistance","nom":"R_2"},{"c":"resistance","nom":"R_3"}],
+                                  "bornes":["A","B"],"courants":["I_2","I_3"]}]},
+             "mesures":[{"voltmetre":"R_3"}],"conventions":true}
+  "source" : le générateur, placé à gauche ; sa borne + est en haut, le courant tourne dans le sens horaire.
+  "circuit" : un composant {"c":…,"nom":…,"valeur":…}, ou {"serie":[…]}, ou {"parallele":[…]} avec au moins deux branches. Ils s'emboîtent autant qu'il faut. Un générateur réel s'écrit en mettant sa résistance interne en tête de la série.
+  "c" vaut : fil, resistance, pile, source_tension, source_courant, generateur, condensateur, condensateur_polarise, bobine, interrupteur, lampe, diode, del, fusible, moteur, amperemetre, voltmetre.
+  "valeur" s'affiche sous le nom ("100 Ω", "2,2 µF"). "bornes" nomme les deux nœuds d'un bloc parallèle ; "courants" place un courant sur chacune de ses branches ; "courant" place le courant principal.
+  "mesures" branche les appareils à ta place : un voltmètre en dérivation, un ampèremètre en série, sur le composant nommé ("source" pour le générateur). Ne les mets pas dans "circuit".
+  "conventions":true flèche toutes les tensions : convention générateur pour la source, convention récepteur pour les autres dipôles. Une tension prend le nom donné dans "u" ("u":"U_AB"), sinon U suivi de l'indice du composant.
+  Pour un circuit qui n'est ni série ni parallèle (pont de Wheatstone), et seulement dans ce cas, pose les composants sur une grille : "grille":[colonnes,lignes] et "composants":[{"de":[0,0],"a":[0,2],"c":"source_tension","nom":"E"}, …], coordonnées [colonne,ligne], ligne 0 en haut, chaque composant horizontal ou vertical. Annotations de grille : "noeuds", "masses", "courants", "tensions" ({"de":…,"a":…,"nom":…}), "maille" ({"sens":"horaire"}).
+  Le site vérifie le circuit : un nœud en l'air, un schéma en morceaux ou l'absence de maille fermée sont signalés sous le schéma.
+  Pour une équivalence ou une simplification pas à pas : "schema": {"type":"circuit","etapes":[ {…circuit 1…}, {…circuit 2…} ],"liens":["⇔"]}, chaque étape décrite comme ci-dessus.
+@@@ FIN @@@
+
+@@@ LEWIS @@@
+· Schéma de Lewis — un atome central, ses voisins, ses doublets :
+  "schema": {"type":"lewis","nom":"HNO_3","centre":{"atome":"N","charge":"+"},
+             "voisins":[{"atome":"O","liaison":2,"doublets":2},{"atome":"O","doublets":3,"charge":"-"},{"atome":"O","doublets":2,"suite":"H"}]}
+  "centre" : {"atome","doublets" (0 à 3),"charge" ("+" ou "-"),"lacune":true pour une case vide}. "voisins" : chacun a "atome", "liaison" (1, 2 ou 3 ; 1 par défaut), "doublets", "charge", et "suite" pour un atome de plus au bout (le H de O–H).
+  Le site place les directions, les points des doublets et les charges : ne donne aucune coordonnée. Compte tes électrons AVANT d'écrire : la somme des charges formelles vaut la charge de l'édifice.
+@@@ FIN @@@
+
+@@@ MESOMERIE @@@
+· Formes mésomères :
+  "schema": {"type":"mesomerie","formes":[{…même description qu'un lewis…},{…}]}
+  2 ou 3 formes, reliées par ↔. Pour montrer un déplacement de doublet, ajoute à une forme "fleches":[{"de":"1","vers":"2"}] : les numéros sont ceux des voisins dans l'ordre où tu les as écrits, "c" désigne le centre.
+@@@ FIN @@@
+
+@@@ VSEPR @@@
+· Géométrie VSEPR, en représentation de Cram :
+  "schema": {"type":"vsepr","formule":"AX3E1","centre":"N","ligands":"H","nom":"NH_3","angle":"107°"}
+  Donne seulement la formule AXnEm : le site connaît la figure de répulsion, place les liaisons, dessine le coin plein vers l'avant, les hachures vers l'arrière et les doublets, et écrit le nom de la géométrie. Formules reconnues : AX2E0, AX3E0, AX2E1, AX4E0, AX3E1, AX2E2, AX5E0, AX4E1, AX3E2, AX2E3, AX6E0, AX5E1, AX4E2.
+  "ligands" peut être une liste si les voisins diffèrent. "angle" est facultatif : il est tracé entre les deux premières liaisons.
+@@@ FIN @@@
+
+@@@ CASES @@@
+· Cases quantiques :
+  "schema": {"type":"cases","titre":"Soufre, état excité","sous_couches":[{"nom":"3s","e":1},{"nom":"3p","e":3},{"nom":"3d","e":2}]}
+  "e" est le nombre d'électrons de la sous-couche ; le nombre de cases se déduit de la lettre (s 1, p 3, d 5, f 7) ou s'impose par "cases". Le site applique la règle de Hund.
+@@@ FIN @@@
+
+@@@ MAILLE @@@
+· Maille cristalline, en perspective :
+  "schema": {"type":"maille","reseau":"CFC","motif":"Cu","tangence":"face","relation":"a√2 = 4R"}
+  "reseau" : "CS", "CC" ou "CFC". "sites" ajoute les sites interstitiels : "T" (tétraédriques), "O" (octaédriques) ou "C" (cubique) ; "sites_nombre":4 n'en occupe que quatre (sphalérite).
+  Pour un cristal ionique : "ions":{"reseau":"Cℓ⁻","sites":"Na⁺"} nomme les deux espèces dans la légende.
+  "tangence" trace la direction où les sphères se touchent : "arete", "face" (diagonale d'une face) ou "cube" (grande diagonale) ; "relation" écrit la relation le long de ce trait. "parametre":false retire la cote a.
+@@@ FIN @@@
+
+@@@ ORBITALES @@@
+· Diagramme d'orbitales moléculaires :
+  "schema": {"type":"orbitales","molecule":"O2"}
+  Le site compte les électrons de valence, choisit l'ordre corrélé ou non corrélé, remplit les niveaux selon Hund, puis calcule l'indice de liaison et conclut diamagnétique ou paramagnétique. N'écris ni les niveaux ni la conclusion : vérifie seulement qu'elle correspond au cours.
+  Molécules diatomiques homonucléaires de H à Ne. "correle":true ou false force l'ordre ; "electrons" force le compte.
+@@@ FIN @@@
+
+@@@ EMPILEMENT @@@
+· Empilement de couches compactes :
+  "schema": {"type":"empilement","sequence":"ABCABC","nom":"CFC","note":"compacité 74 %"}
+  "ABCABC" pour le cubique à faces centrées, "ABAB" pour l'hexagonal compact.
+@@@ FIN @@@
+
+@@@ PHASE @@@
+· Diagramme de phases :
+  "schema": {"type":"phase","nom":"Eau","pente_fusion":"gauche"}
+  Trois domaines et trois courbes issues du point triple. "pente_fusion":"gauche" pour l'eau (la glace fond sous pression), "droite" sinon. "triple" et "critique" acceptent {"nom":"…","x":0.3,"y":0.35} pour déplacer et renommer les points ; "critique":false retire le point critique. "nom_solide", "nom_liquide", "nom_gaz" renomment les domaines.
+@@@ FIN @@@
+
+@@@ BITS @@@
+· Mot binaire découpé en zones (octet, complément à deux, IEEE 754) :
+  "schema": {"type":"bits","nom":"13,625 en IEEE 754","mot":"01000001010110110110000000000000",
+             "zones":[{"n":1,"nom":"signe","valeur":"+"},{"n":8,"nom":"exposant","valeur":"127 + 3"},{"n":23,"nom":"mantisse"}]}
+  "mot" ne contient que des 0 et des 1 (64 au plus) ; les "n" des zones doivent les couvrir exactement. "valeur" écrit sous une zone ce qu'elle vaut. MSB et LSB sont posés tout seuls dès 8 bits ; "poids":false les retire.
+@@@ FIN @@@
+
+@@@ CELLULES @@@
+· Tableau indexé — indices, tranches, et surtout étapes d'une dichotomie :
+  "schema": {"type":"cellules","nom":"t","valeurs":[1,2,5,9,10,14,17,24,41],"indices":true,
+             "etapes":[{"de":0,"a":8,"milieu":4,"note":"10 > 5"},{"de":0,"a":3,"milieu":1,"note":"2 < 5"}]}
+  Chaque étape est une ligne du même tableau : les cases hors de [de, a] grisent, la case "milieu" ressort, "note" s'écrit à droite. 6 étapes au plus, 20 cases au plus.
+  Sans "etapes" : une seule ligne, avec "marques":[{"i":5,"nom":"s[5]"}] pour pointer une case et "zone":{"de":1,"a":2,"nom":"s[1:3]"} pour montrer une tranche. "negatifs":true ajoute les indices négatifs, "indices":false les retire.
+@@@ FIN @@@
+
+@@@ ORDINATEUR @@@
+NOTATION DES EXPRESSIONS. Dans "f", "x" et "y", une expression s'écrit en notation d'ordinateur : x^2, 1/x, sqrt(x), exp(x), ln(x), log(x), sin(x), cos(x), tan(x), abs(x), pi, e. Le produit implicite est accepté : 2x, 3sin(x), (x+1)(x-2). Ni accolades, ni crochets doubles, ni barre de fraction horizontale.
+@@@ FIN @@@
+
+@@@ LIBRE @@@
+· Schéma libre — aucun type du site ne convient, tu le dessines :
+  {"pour":"e4","svg":"<svg viewBox='0 0 200 120'>…</svg>"}
+  Un seul élément <svg>, viewBox d'environ 200 sur 120 ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g. Attributs entre apostrophes. Aucun script, aucun attribut style, aucune image extérieure. Des textes de 11 unités, à distance des traits. Il sera affiché avec la mention « à vérifier ».
+  Si l'un des types décrits plus haut convient finalement, sers-t'en plutôt : il sera plus net.
+@@@ FIN @@@

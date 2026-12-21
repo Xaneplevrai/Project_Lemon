@@ -122,6 +122,10 @@ button{font:inherit;cursor:pointer}
 details.plus{margin-top:14px;border-top:1px dashed var(--trait);padding-top:10px}
 details.plus>summary{cursor:pointer;font-size:13px;color:var(--zeste);font-weight:600}
 details.plus .coches{margin-top:9px}
+.zsch{margin-top:10px;padding:12px 13px;border:1px solid var(--zeste);border-radius:11px}
+.zsch b{display:block;font-size:14px}
+.zsch .hint{margin:5px 0 0}
+.zsch ul{margin:6px 0 0;padding-left:16px;font-size:12.5px;line-height:1.45;color:var(--encre-douce)}
 .fessai{width:100%;box-sizing:border-box;margin-top:9px;padding:8px 10px;font:13.5px/1.4 ui-monospace,Menlo,Consolas,monospace;
   color:var(--encre);background:var(--papier,#fff);border:1px solid var(--trait);border-radius:9px}
 .fvue{margin:8px 0;padding:10px;min-height:34px;overflow-x:auto;text-align:center;font-size:18px;
@@ -546,6 +550,7 @@ body.fige{overflow:hidden}
 .paper .fx>.sch{flex:0 0 auto;width:min(330px,100%)}
 .paper .sch svg{width:100%}
 .paper .sch .avert{display:block;margin-top:3px;font-size:11px;color:var(--mu);font-style:italic}
+.paper .figseule{display:flex;justify-content:center;margin:12px 0;break-inside:avoid}
 .paper .fig{border:1px dashed color-mix(in srgb,var(--mu) 55%,transparent);border-radius:8px;
   padding:9px 12px;margin:10px 0;font-size:13px;color:var(--mu)}
 .paper .pied{margin-top:34px;padding-top:11px;border-top:1px solid #ecebe6;
@@ -663,7 +668,7 @@ body.fige{overflow:hidden}
           <span class="n" id="aidePartie">Copie, colle la réponse, puis passe à la suivante.</span>
         </div>
         <button class="btn jus large" id="btnPrompt">Copier le prompt</button>
-        <p class="hint">Colle-le dans l’IA avec ta leçon (PDF, scan ou texte).</p>
+        <p class="hint">Colle-le dans l’IA avec ta leçon (PDF, scan ou texte).<span id="hintSch"> Les schémas viennent après, avec un second prompt.</span></p>
       </div>
     </details>
 
@@ -681,6 +686,7 @@ body.fige{overflow:hidden}
           <label><input type="radio" name="fusion" value="ajouter"><span>Ajouter une partie</span></label>
         </div>
         <div class="etat" id="etat">Aucune leçon chargée.</div>
+        <div class="zsch" id="zoneSchemas" hidden></div>
         <details class="plus" id="grpGrec">
           <summary>Alphabet grec et symboles</summary>
           <p class="hint">Écris ta formule ici pour la voir s’afficher. Un clic sur un signe l’ajoute ; le nom en toutes lettres marche aussi : <code>omega</code>, <code>Delta</code>.</p>
@@ -692,6 +698,7 @@ body.fige{overflow:hidden}
         </details>
         <div class="lignebtn" id="zoneEnreg" hidden>
           <button class="btn mini" id="btnEnreg">Enregistrer dans mes leçons</button>
+          <button class="btn mini" id="btnJson">Télécharger le JSON</button>
         </div>
       </div>
     </details>
@@ -723,7 +730,7 @@ body.fige{overflow:hidden}
       </div>
     </details>
 
-    <p class="version">Lemon v2.8 · 21 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
+    <p class="version">Lemon v2.9 · 21 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
@@ -888,7 +895,7 @@ body.fige{overflow:hidden}
 
 <!-- PROMPTS:DEBUT -->
 <script id="promptTroncComplet" type="text/plain">
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION COMPLÈTE (v2.6)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION COMPLÈTE (v2.9)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Le prompt copié est assemblé par le site à partir de trois morceaux :
@@ -906,7 +913,7 @@ Remplis la section 2, joins la leçon en section 10, envoie le tout à l'IA.
 =======================================
 1. RÔLE ET SORTIE
 =======================================
-Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie (section 10) et tu en produis une fiche de révision de niveau {{NIVEAU}}, au format JSON. Un programme sans IA (le site Lemon) lit ce JSON et fabrique la fiche : mise en page, couleurs et tracé des schémas sont son affaire, pas la tienne. La tienne est un contenu exact, bien trié, écrit dans le style que fixe la section 3. La justesse prime sur tout.
+Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie (section 10) et tu en produis une fiche de révision de niveau {{NIVEAU}}, au format JSON. Un programme sans IA (le site Lemon) lit ce JSON et fabrique la fiche : mise en page et couleurs sont son affaire, pas la tienne. Les schémas viendront dans une seconde demande : ici, tu signales seulement ceux qu'il faudrait. La tienne est un contenu exact, bien trié, écrit dans le style que fixe la section 3. La justesse prime sur tout.
 
 - Réponds UNIQUEMENT par un objet JSON valide. Aucun texte avant ou après, aucune balise de code.
 - JSON strict : guillemets doubles, aucune virgule finale, aucun commentaire. Un guillemet double dans un texte est précédé d'une barre oblique inversée. Un texte ne contient aucun retour à la ligne.
@@ -1016,24 +1023,12 @@ Le site construit seul le plan du chapitre à partir des "titre" de sections : n
 =======================================
 {{MATIERE}}
 
-SCHÉMAS. Trois moyens, à essayer dans cet ordre. Le champ se met sur l'élément concerné, quel que soit son type. Un seul schéma par élément, et seulement là où il aide vraiment ; la section 3 en fixe le nombre.
-
-1) La bibliothèque du site. Si un schéma tout prêt convient, mets son identifiant dans "figure" : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence.
-
-2) La description. C'est le moyen normal. Tu ne dessines pas : tu décris le schéma dans le champ "schema" et le site le trace.
-
-· Repère et courbe de fonction :
-  "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x^2","nom":"𝒞"}]}
-  Options : "y":[min,max] (sinon l'échelle est calculée), "tangente":{"en":1}, "aire":{"de":0,"a":2}, "points":[{"x":1,"nom":"A"}] (le "y" est facultatif : il est pris sur la courbe), "asymptotes":[{"v":2},{"h":0}], "pas_x", "pas_y", "nom_x", "nom_y". Plusieurs courbes peuvent figurer dans la liste. Pour une suite, ajoute "discret":true à la courbe.
-  ATTENTION : l'expression de "f" s'écrit en notation d'ordinateur, et surtout PAS dans la notation des formules de la section 8. On écrit x^2, 1/x, sqrt(x), exp(x), ln(x), log(x), sin(x), cos(x), tan(x), abs(x), pi, e. Le produit implicite est accepté : 2x, 3sin(x), (x+1)(x-2). Ni accolades, ni barres de fraction, ni crochets doubles ici.
-
-· Droite réelle et intervalles :
-  "schema": {"type":"axe","de":-4,"a":6,"graduation":1,"intervalles":[{"de":-1,"a":3,"ouvert_droite":true,"nom":"[−1 ; 3["}],"points":[{"x":5,"nom":"5"}]}
-  "ouvert_gauche" et "ouvert_droite" ouvrent les bornes ; une borne infinie s'écrit "-inf" ou "inf". Pour un tableau de variations, préfère la rubrique « variations ».
-
-3) Le dessin, en dernier recours seulement. Si ni 1 ni 2 ne convient et que le schéma est vraiment nécessaire, dessine-le en SVG dans le champ "svg" : un seul élément <svg> avec un viewBox d'environ 200 sur 120 ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g ; aucun script, aucun attribut style, aucune image extérieure ; des textes de 11 unités, à distance des traits. Il sera affiché avec la mention « à vérifier ».
-
-Si aucun des trois ne convient mais qu'un schéma aiderait, ajoute à la racine du JSON : "figures_suggerees": [ {"pour": "e3", "description": "le schéma souhaité, en une phrase"} ].
+COMMENT RÉCLAMER UN SCHÉMA. Le contenu d'abord : ici, tu ne dessines rien et tu ne décris aucun tracé. Tu dis seulement où un schéma aiderait, lequel, et ce qu'il montre. Une seconde demande, plus tard, s'occupera du tracé.
+Le champ "schema_voulu" se met sur l'élément concerné, quel que soit son type : {"type":"…","montre":"…"}.
+- "type" : l'un des types listés juste au-dessus.
+- "montre" : 40 mots au plus, en texte simple, sans [[ ]]. Donne TOUTES les valeurs que le dessin doit porter : fonctions, bornes, nombres, angles, noms des points et des composants. Celui qui tracera ne verra que l'élément et cette phrase.
+- Un schéma par élément au plus, et seulement là où une image fait gagner du temps ; la section 3 en fixe le nombre. Ne sacrifie jamais un énoncé, un exemple ou un piège pour un schéma.
+- N'écris jamais de champ "schema" ni "svg". Un tableau de variations n'est pas un schéma : c'est la rubrique « variations ».
 
 =======================================
 7. FORMAT DU JSON
@@ -1049,7 +1044,7 @@ Si aucun des trois ne convient mais qu'un schéma aiderait, ajoute à la racine 
 - « profondeur » vaut {{PROFONDEUR}} : le site se règle tout seul sur le niveau {{NIVEAU}}.
 - « sections » suit le plan de la leçon, dans l'ordre ; chaque section a un "id" unique (s1, s2, …) et un "titre" numéroté (« 1. … »).
 - Chaque élément a un "id" unique dans tout le document (e1, e2, …), un "type" autorisé par la section 3, un "niveau" fixé par la section 3, et les champs que la section 6 donne à son type.
-- "figure", "schema" ou "svg" : facultatifs, sur n'importe quel élément.
+- "schema_voulu" : facultatif, sur n'importe quel élément (section 6 bis).
 - Le nombre de lignes de « essentiel », de « pieges » et de questions d'« autotest » est fixé par la section 3.
 
 8. FORMULES
@@ -1091,9 +1086,7 @@ Le gras se met dans le texte courant, jamais dans une formule [[ ]] ni dans du c
 - Chaque rubrique a ses champs (section 6) : un tableau a autant de cases par ligne que de colonnes ; un tableau de variations a un signe de moins que de "x", et ses valeurs respectent le sens des flèches.
 - Chaque calcul, chaque valeur de tableau et chaque démonstration a été refait par toi.
 - Les longueurs de la section 3 sont tenues, sauf là où l'énoncé exact l'imposait.
-- Toutes les formules sont entre [[ ]] dans la notation de la section 8 ; les schémas suivent la section 6.
-- Dans un "forces" : angles en degrés (0 à droite, 90 en haut), longueurs "l" cohérentes, "equilibre":true seulement si le corps est vraiment à l'équilibre.
-- Dans un "circuit" : la structure série/parallèle correspond à la leçon ; les appareils de mesure sont dans "mesures", pas dans "circuit".
+- Toutes les formules sont entre [[ ]] dans la notation de la section 8 ; chaque "schema_voulu" a un "type" de la liste et un "montre" qui donne toutes les valeurs.
 - Le tri de la section 4 a été fait ; aucune "explication" ne répète son "texte" ; « essentiel » ne recopie aucun énoncé.
 - Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
 - Les vérifications propres au niveau, en fin de section 3, sont faites.
@@ -1190,7 +1183,7 @@ L'auto-test comporte au moins deux questions qui ne sont pas de restitution : un
 @@@ FIN @@@
 </script>
 <script id="promptTroncLeger" type="text/plain">
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.6)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.9)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Même rôle que tronc-complet.txt, mais écrit pour une IA moins puissante :
@@ -1224,6 +1217,7 @@ Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
  - "titre" de section : numéroté, « 1. La dérivée », « 2. Les variations ».
  - "elements" : les "id" sont e1, e2, e3… continus d'une section à l'autre, sans trou ni doublon.
  - "pieges" : 1 à 3. "autotest" : 2 à 4 questions avec leur réponse.
+ - "schema_voulu" : facultatif, sur un élément qu'un dessin éclairerait. Mode d'emploi en section 6.
  - "points_incertitude" : laisse [] sauf si une phrase de la leçon est vraiment ambiguë.
 
 =======================================
@@ -1346,9 +1340,13 @@ Un exemple par notion difficile, pas un par notion.
 - variations : tableau de variations d'une fonction. Le site le construit.
   {"type":"variations","titre":"de f(x) = eˣ − x","nom":"f","x":["−∞","0","+∞"],"signes":["−","+"],"derivee":["","0",""],"valeurs":["+∞","1","+∞"]}
   "x" : les valeurs remarquables dans l'ordre. "signes" : le signe de la dérivée sur chaque intervalle (un de moins que "x"), « + » ou « − ». "derivee" : ce qu'on écrit sous chaque x dans la ligne de la dérivée (souvent "" ou "0") ; une valeur interdite s'écrit "||", et sa case de "valeurs" donne les deux limites séparées par || : "−∞||+∞". "valeurs" : la valeur ou la limite de la fonction sous chaque x. Les flèches et leur sens viennent des signes : vérifie que les valeurs les respectent.
-· Cercle trigonométrique :
-  "schema": {"type":"trigo"} donne le cercle avec π/6, π/4, π/3, π/2, π et 3π/2.
-  Pour mettre en avant un angle avec ses projections : "schema": {"type":"trigo","angles":[{"a":"pi/3","nom":"t = π/3","montrer":true}]}
+
+SCHÉMAS. Types disponibles :
+ · courbe : repère et courbes de fonctions, tangente, aire, asymptotes, points ; suite point par point
+ · axe : droite réelle et intervalles
+ · trigo : cercle trigonométrique, un angle et ses projections
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"courbe","montre":"x ↦ x² sur [−3 ; 3], sa tangente en x = 1 d'équation y = 2x − 1, et le point A(1 ; 1)"}
 @@@ FIN @@@
 
 @@@ LEGER @@@
@@ -1357,9 +1355,13 @@ Un exemple par notion difficile, pas un par notion.
 - variations : tableau de variations. "x" : les valeurs remarquables dans l'ordre. "signes" : le signe de la dérivée sur chaque intervalle, un de moins que "x". "valeurs" : la valeur ou la limite sous chaque x.
   {"type":"variations","titre":"de f","nom":"f","x":["−∞","0","+∞"],"signes":["−","+"],"derivee":["","0",""],"valeurs":["+∞","1","+∞"]}
 
-UN SCHÉMA, un seul type, et seulement s'il éclaire vraiment :
-  "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x*x-1","nom":"f"}]}
-  L'expression du schéma s'écrit en notation d'ordinateur, PAS dans celle des formules : * pour multiplier, x*x ou x**2, sqrt(x), exp(x), log(x), abs(x), cos(x), pi.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+Types disponibles :
+ · courbe : repère et courbes de fonctions, tangente, aire, asymptotes, points ; suite point par point
+ · axe : droite réelle et intervalles
+ · trigo : cercle trigonométrique, un angle et ses projections
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"courbe","montre":"x ↦ x² sur [−3 ; 3], sa tangente en x = 1 d'équation y = 2x − 1, et le point A(1 ; 1)"}
 
 EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
 
@@ -1377,7 +1379,7 @@ nécessaire : x³ est croissante alors que sa dérivée s'annule en 0. »
     "explication":"Autrement dit, une dérivée positive fait monter la courbe."},
    {"id":"e2","type":"exemple","niveau":2,"priorite":1,"pour":"e1",
     "texte":"Pour [[ f(x) = x^2 − 1 ]], on a [[ f^'(x) = 2x ]], positive sur [[ [0 ; +∞[ ]] : **f croît sur cet intervalle**.",
-    "schema":{"type":"courbe","x":[-2,2],"courbes":[{"f":"x*x-1","nom":"f"}]}},
+    "schema_voulu":{"type":"courbe","montre":"f(x) = x² − 1 sur [−2 ; 2]"}},
    {"id":"e3","type":"remarque","niveau":2,"titre":"Suffisante, pas nécessaire",
     "texte":"[[ x^3 ]] est strictement croissante sur [[ ℝ ]] alors que **sa dérivée s'annule en [[ 0 ]]**."}]}],
  "pieges":[{"section":"s1","texte":"Une dérivée qui s'annule en un point isolé **n'empêche pas** la stricte croissance."}],
@@ -1390,59 +1392,35 @@ nécessaire : x³ est croissante alors que sa dérivée s'annule en 0. »
 @@@ COMPLET @@@
 - Rigueur propre à la physique : unités, homogénéité des formules, domaine de validité des modèles, conventions d'orientation, ordres de grandeur.
 
-· Bilan des forces (mécanique) :
-  "schema": {"type":"forces","support":{"type":"incline","angle":30},"objet":"bloc",
-             "forces":[{"nom":"P","angle":-90,"l":1},{"nom":"N","angle":120,"l":0.87},{"nom":"f","angle":30,"l":0.5}],
-             "projections":true,"equilibre":true}
-  "support" : {"type":"sol"}, {"type":"incline","angle":30}, {"type":"fil","angle":25} (pendule), {"type":"ressort"}, {"type":"aucun"}. "objet" : "bloc", "boule" ou "point". "nom_objet" nomme le système.
-  "angle" est en DEGRÉS, mesuré comme en maths : 0 vers la droite, 90 vers le haut, −90 vers le bas. "l" est une longueur RELATIVE : mets 1 pour le poids et donne aux autres leur valeur par rapport à lui.
-  "systeme":true entoure l'objet d'un pointillé. "axes":true dessine le repère ; avec "projections":true, chaque force est projetée sur les axes.
-  "equilibre":true fait vérifier au site que la somme des forces se referme ; sinon une réserve s'affiche. Ne le mets que si le corps est vraiment à l'équilibre.
-
-· Trajectoire, vitesse, accélération :
-  "schema": {"type":"trajectoire","t":[0,2],"x":"4t","y":"6t-5t^2","nom":"trajectoire","chrono":9,"points":[{"t":0.4,"nom":"M_1","a":true}]}
-  "x" et "y" sont deux expressions du temps "t", en notation d'ordinateur. Le site calcule lui-même la vitesse (toujours tangente) et, avec "a":true, l'accélération : ne les décris pas. "chrono":9 pose neuf points également espacés en temps. "frenet":{"en":1.4} dessine la base de Frenet ; "decomposer":true y ajoute a_t et a_n.
-
-· Graphiques horaires empilés :
-  "schema": {"type":"panneaux","x":[0,3],"nom_x":"t (s)","panneaux":[{"courbes":[{"f":"4.9t^2"}],"nom_y":"x (m)"},{"courbes":[{"f":"9.8t"}],"nom_y":"v (m/s)"}]}
-  Deux à quatre repères qui partagent le même axe des temps.
-
-· Masse et ressort :
-  "schema": {"type":"ressort","sens":"horizontal","k":"k","masse":"m",
-             "etats":[{"nom":"à vide","l":1},{"nom":"écarté","l":1.4,"mesure":"x","forces":[{"nom":"vec(T)","angle":180,"l":1}]}],
-             "axe":{"nom":"x","origine":"O"}}
-  "sens" : "horizontal" (ressort fixé à un mur, états empilés) ou "vertical" (ressort pendu à un plafond, états côte à côte).
-  "etats" : 1 à 3 situations du MÊME ressort. "l" est la longueur RELATIVE à la longueur à vide : 1 à vide, 1,4 étiré, 0,6 comprimé (de 0,45 à 1,75). "mesure" nomme la cote entre la longueur à vide et la longueur actuelle ; le site trace le trait de repère et la double flèche.
-  "forces" se décrivent comme dans « forces » (angle en degrés, "l" relatif). "objet":"point" remplace le bloc par un point matériel.
-  "axe" dessine l'axe du mouvement, l'origine étant à la longueur à vide ; "origine_l" la déplace (1,3 pour une origine à la position d'équilibre).
-
-· Circuit électrique — décris sa STRUCTURE, le site le place :
-  "schema": {"type":"circuit","source":{"c":"source_tension","nom":"E"},"courant":"I",
-             "circuit":{"serie":[{"c":"resistance","nom":"R_1","valeur":"100 Ω"},
-                                 {"parallele":[{"c":"resistance","nom":"R_2"},{"c":"resistance","nom":"R_3"}],
-                                  "bornes":["A","B"],"courants":["I_2","I_3"]}]},
-             "mesures":[{"voltmetre":"R_3"}],"conventions":true}
-  "source" : le générateur, placé à gauche ; sa borne + est en haut, le courant tourne dans le sens horaire.
-  "circuit" : un composant {"c":…,"nom":…,"valeur":…}, ou {"serie":[…]}, ou {"parallele":[…]} avec au moins deux branches. Ils s'emboîtent autant qu'il faut. Un générateur réel s'écrit en mettant sa résistance interne en tête de la série.
-  "c" vaut : fil, resistance, pile, source_tension, source_courant, generateur, condensateur, condensateur_polarise, bobine, interrupteur, lampe, diode, del, fusible, moteur, amperemetre, voltmetre.
-  "valeur" s'affiche sous le nom ("100 Ω", "2,2 µF"). "bornes" nomme les deux nœuds d'un bloc parallèle ; "courants" place un courant sur chacune de ses branches ; "courant" place le courant principal.
-  "mesures" branche les appareils à ta place : un voltmètre en dérivation, un ampèremètre en série, sur le composant nommé ("source" pour le générateur). Ne les mets pas dans "circuit".
-  "conventions":true flèche toutes les tensions : convention générateur pour la source, convention récepteur pour les autres dipôles. Une tension prend le nom donné dans "u" ("u":"U_AB"), sinon U suivi de l'indice du composant.
-  Pour un circuit qui n'est ni série ni parallèle (pont de Wheatstone), et seulement dans ce cas, pose les composants sur une grille : "grille":[colonnes,lignes] et "composants":[{"de":[0,0],"a":[0,2],"c":"source_tension","nom":"E"}, …], coordonnées [colonne,ligne], ligne 0 en haut, chaque composant horizontal ou vertical. Annotations de grille : "noeuds", "masses", "courants", "tensions" ({"de":…,"a":…,"nom":…}), "maille" ({"sens":"horaire"}).
-  Le site vérifie le circuit : un nœud en l'air, un schéma en morceaux ou l'absence de maille fermée sont signalés sous le schéma.
-  Pour une équivalence ou une simplification pas à pas : "schema": {"type":"circuit","etapes":[ {…circuit 1…}, {…circuit 2…} ],"liens":["⇔"]}, chaque étape décrite comme ci-dessus.
+SCHÉMAS. Types disponibles :
+ · forces : bilan des forces (sol, plan incliné, fil, ressort), projections
+ · trajectoire : trajectoire x(t), y(t), vitesse, accélération, base de Frenet
+ · panneaux : graphiques horaires empilés sur le même axe des temps
+ · ressort : masse et ressort, à vide, étiré, comprimé
+ · circuit : circuit électrique, appareils de mesure, équivalences pas à pas
+ · courbe : repère et courbes de fonctions, tangente, aire, asymptotes
+ · axe : axe gradué, intervalles
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"forces","montre":"bloc sur un plan incliné à 30°, à l'équilibre : poids P vers le bas, réaction N normale valant 0,87 P, frottement f vers le haut de la pente valant 0,5 P, avec projections"}
+En électricité, sept dessins sont déjà prêts. S'il en convient un, mets son nom dans "figure" au lieu de "schema_voulu" : vocabulaire_circuit, conventions_recepteur_generateur, generateur_reel_thevenin_norton, loi_des_noeuds, loi_des_mailles, associations_serie_parallele, thevenin_norton_equivalence.
 @@@ FIN @@@
 
 @@@ LEGER @@@
 - Rigueur : unités partout, formules homogènes, domaine de validité des modèles.
 
-UN SCHÉMA, deux types possibles, et seulement s'il éclaire vraiment :
-  Bilan des forces : "schema": {"type":"forces","systeme":"le bloc","support":"sol",
-    "forces":[{"nom":"P","angle":-90,"l":1},{"nom":"R","angle":90,"l":1}]}
-    "angle" est en degrés : 0 vers la droite, 90 vers le haut, −90 vers le bas. "l" est une longueur relative (1 pour la plus grande). "support" vaut "sol", "incline", "fil", "ressort" ou "aucun".
-  Courbe : "schema": {"type":"courbe","x":[0,5],"courbes":[{"f":"3*exp(-x)","nom":"v(t)"}],"nom_x":"t"}
-
 LES UNITÉS font partie du résultat : [[ 9,81 ]] m·s⁻² et non [[ 9,81 ]]. Une loi vectorielle garde ses flèches : vec(P) = m vec(g).
+
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+Types disponibles :
+ · forces : bilan des forces (sol, plan incliné, fil, ressort), projections
+ · trajectoire : trajectoire x(t), y(t), vitesse, accélération, base de Frenet
+ · panneaux : graphiques horaires empilés sur le même axe des temps
+ · ressort : masse et ressort, à vide, étiré, comprimé
+ · circuit : circuit électrique, appareils de mesure, équivalences pas à pas
+ · courbe : repère et courbes de fonctions, tangente, aire, asymptotes
+ · axe : axe gradué, intervalles
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"forces","montre":"bloc sur un plan incliné à 30°, à l'équilibre : poids P vers le bas, réaction N normale valant 0,87 P, frottement f vers le haut de la pente valant 0,5 P, avec projections"}
 
 EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
 
@@ -1458,7 +1436,7 @@ Sur la Lune, g vaut environ 1,62 m·s⁻² : une masse de 70 kg y pèse 113 N au
    {"id":"e1","type":"definition","niveau":1,"titre":"Poids",
     "texte":"Force exercée par la pesanteur sur un corps de masse [[ m ]], **verticale et dirigée vers le bas**, de valeur [[ P = mg ]].",
     "explication":"Autrement dit, c'est ce que mesure un dynamomètre, en newtons.",
-    "schema":{"type":"forces","systeme":"le corps","support":"aucun","forces":[{"nom":"P","angle":-90,"l":1}]}},
+    "schema_voulu":{"type":"forces","montre":"un corps seul, sans support, soumis à son poids P vertical vers le bas"}},
    {"id":"e2","type":"formule_cle","niveau":1,"titre":"Poids","f":"vec(P) = m vec(g)","note":"P en N, m en kg"},
    {"id":"e3","type":"confondre","niveau":2,"titre":"Masse et poids",
     "gauche":{"titre":"Masse","texte":"en kilogrammes, **ne dépend pas du lieu**."},
@@ -1484,45 +1462,6 @@ Sur la Lune, g vaut environ 1,62 m·s⁻² : une masse de 70 kg y pèse 113 N au
 - carte_type : les mêmes champs répétés pour 2 à 4 cas qu'on doit comparer ligne à ligne. Remplace un tableau quand les valeurs sont longues.
   {"type":"carte_type","titre":"Les structures-types AB","champs":["Réseau des anions","Site du cation","Coordinence"],"cartes":[{"nom":"Type CsCℓ","valeurs":["cubique simple","cubique (tous)","[8-8]"]},{"nom":"Type NaCℓ","valeurs":["cubique faces centrées","octaédrique (tous)","[6-6]"]}]}
   Chaque carte a exactement autant de "valeurs" que de "champs", dans le même ordre. 3 à 6 champs.
-SCHÉMAS DE CHIMIE. Même principe : tu décris, le site trace.
-
-· Schéma de Lewis — un atome central, ses voisins, ses doublets :
-  "schema": {"type":"lewis","nom":"HNO_3","centre":{"atome":"N","charge":"+"},
-             "voisins":[{"atome":"O","liaison":2,"doublets":2},{"atome":"O","doublets":3,"charge":"-"},{"atome":"O","doublets":2,"suite":"H"}]}
-  "centre" : {"atome","doublets" (0 à 3),"charge" ("+" ou "-"),"lacune":true pour une case vide}. "voisins" : chacun a "atome", "liaison" (1, 2 ou 3 ; 1 par défaut), "doublets", "charge", et "suite" pour un atome de plus au bout (le H de O–H).
-  Le site place les directions, les points des doublets et les charges : ne donne aucune coordonnée. Compte tes électrons AVANT d'écrire : la somme des charges formelles vaut la charge de l'édifice.
-
-· Formes mésomères :
-  "schema": {"type":"mesomerie","formes":[{…même description qu'un lewis…},{…}]}
-  2 ou 3 formes, reliées par ↔. Pour montrer un déplacement de doublet, ajoute à une forme "fleches":[{"de":"1","vers":"2"}] : les numéros sont ceux des voisins dans l'ordre où tu les as écrits, "c" désigne le centre.
-
-· Géométrie VSEPR, en représentation de Cram :
-  "schema": {"type":"vsepr","formule":"AX3E1","centre":"N","ligands":"H","nom":"NH_3","angle":"107°"}
-  Donne seulement la formule AXnEm : le site connaît la figure de répulsion, place les liaisons, dessine le coin plein vers l'avant, les hachures vers l'arrière et les doublets, et écrit le nom de la géométrie. Formules reconnues : AX2E0, AX3E0, AX2E1, AX4E0, AX3E1, AX2E2, AX5E0, AX4E1, AX3E2, AX2E3, AX6E0, AX5E1, AX4E2.
-  "ligands" peut être une liste si les voisins diffèrent. "angle" est facultatif : il est tracé entre les deux premières liaisons.
-
-· Cases quantiques :
-  "schema": {"type":"cases","titre":"Soufre, état excité","sous_couches":[{"nom":"3s","e":1},{"nom":"3p","e":3},{"nom":"3d","e":2}]}
-  "e" est le nombre d'électrons de la sous-couche ; le nombre de cases se déduit de la lettre (s 1, p 3, d 5, f 7) ou s'impose par "cases". Le site applique la règle de Hund.
-
-· Maille cristalline, en perspective :
-  "schema": {"type":"maille","reseau":"CFC","motif":"Cu","tangence":"face","relation":"a√2 = 4R"}
-  "reseau" : "CS", "CC" ou "CFC". "sites" ajoute les sites interstitiels : "T" (tétraédriques), "O" (octaédriques) ou "C" (cubique) ; "sites_nombre":4 n'en occupe que quatre (sphalérite).
-  Pour un cristal ionique : "ions":{"reseau":"Cℓ⁻","sites":"Na⁺"} nomme les deux espèces dans la légende.
-  "tangence" trace la direction où les sphères se touchent : "arete", "face" (diagonale d'une face) ou "cube" (grande diagonale) ; "relation" écrit la relation le long de ce trait. "parametre":false retire la cote a.
-
-· Diagramme d'orbitales moléculaires :
-  "schema": {"type":"orbitales","molecule":"O2"}
-  Le site compte les électrons de valence, choisit l'ordre corrélé ou non corrélé, remplit les niveaux selon Hund, puis calcule l'indice de liaison et conclut diamagnétique ou paramagnétique. N'écris ni les niveaux ni la conclusion : vérifie seulement qu'elle correspond au cours.
-  Molécules diatomiques homonucléaires de H à Ne. "correle":true ou false force l'ordre ; "electrons" force le compte.
-
-· Empilement de couches compactes :
-  "schema": {"type":"empilement","sequence":"ABCABC","nom":"CFC","note":"compacité 74 %"}
-  "ABCABC" pour le cubique à faces centrées, "ABAB" pour l'hexagonal compact.
-
-· Diagramme de phases :
-  "schema": {"type":"phase","nom":"Eau","pente_fusion":"gauche"}
-  Trois domaines et trois courbes issues du point triple. "pente_fusion":"gauche" pour l'eau (la glace fond sous pression), "droite" sinon. "triple" et "critique" acceptent {"nom":"…","x":0.3,"y":0.35} pour déplacer et renommer les points ; "critique":false retire le point critique. "nom_solide", "nom_liquide", "nom_gaz" renomment les domaines.
 
 FORMULES CHIMIQUES. Une formule chimique s'écrit ch(...) à l'intérieur des [[ ]] : [[ch(H2SO4)]], [[ch(SO4^2-)]], [[ch(Ca(OH)2)]].
 - les indices s'écrivent collés : ch(H2O) donne H₂O ; un indice littéral prend un souligné : ch(M_aX_b).
@@ -1532,7 +1471,20 @@ FORMULES CHIMIQUES. Une formule chimique s'écrit ch(...) à l'intérieur des [[
 - le coefficient se met devant, séparé de rien : ch(2H2O -> 2H2 + O2) ; les signes + entre espèces prennent une espace de chaque côté.
 Les symboles d'éléments restent droits, c'est le site qui s'en charge. N'écris JAMAIS une formule chimique en texte nu : « NH_4Cℓ » hors de [[ ]] sera signalé comme une erreur.
 
-Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) ; le champ "eq" d'une equation est déjà en notation chimique (sans [[ ]] et sans ch) ; les expressions des schémas sont en notation d'ordinateur (section 6).
+Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) ; le champ "eq" d'une equation est déjà en notation chimique (sans [[ ]] et sans ch).
+
+SCHÉMAS. Types disponibles :
+ · lewis : schéma de Lewis d'une molécule ou d'un ion
+ · mesomerie : formes mésomères et déplacements de doublets
+ · vsepr : géométrie AXnEm en représentation de Cram
+ · cases : cases quantiques d'une configuration électronique
+ · maille : maille cubique CS, CC ou CFC, sites, tangence
+ · orbitales : diagramme d'orbitales d'une molécule diatomique homonucléaire
+ · empilement : couches compactes ABAB ou ABCABC
+ · phase : diagramme de phases (P, T)
+ · courbe : repère et courbes de fonctions
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"lewis","montre":"HNO₃ : N central chargé +, un O double liaison à 2 doublets, un O⁻ à 3 doublets, un O–H à 2 doublets"}
 @@@ FIN @@@
 
 @@@ LEGER @@@
@@ -1547,9 +1499,19 @@ LES FORMULES CHIMIQUES s'écrivent ch(...) à l'intérieur des [[ ]] :
 - equation : une équation de réaction, encadrée. Le champ "eq" est déjà en notation chimique : ni [[ ]], ni ch.
   {"type":"equation","titre":"Combustion","eq":"CH4 + 2O2 -> CO2 + 2H2O","note":"facultative"}
 
-UN SCHÉMA, un seul type, et seulement s'il éclaire vraiment :
-  "schema": {"type":"lewis","nom":"H_2O","centre":{"atome":"O","doublets":2},"voisins":[{"atome":"H"},{"atome":"H"}]}
-  "centre" porte "atome", "doublets" (0 à 3) et "charge" ("+" ou "-"). Chaque voisin porte "atome", "liaison" (1, 2 ou 3) et "doublets". Le site place tout : ne donne aucune coordonnée.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+Types disponibles :
+ · lewis : schéma de Lewis d'une molécule ou d'un ion
+ · mesomerie : formes mésomères et déplacements de doublets
+ · vsepr : géométrie AXnEm en représentation de Cram
+ · cases : cases quantiques d'une configuration électronique
+ · maille : maille cubique CS, CC ou CFC, sites, tangence
+ · orbitales : diagramme d'orbitales d'une molécule diatomique homonucléaire
+ · empilement : couches compactes ABAB ou ABCABC
+ · phase : diagramme de phases (P, T)
+ · courbe : repère et courbes de fonctions
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"lewis","montre":"HNO₃ : N central chargé +, un O double liaison à 2 doublets, un O⁻ à 3 doublets, un O–H à 2 doublets"}
 
 EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
 
@@ -1570,7 +1532,7 @@ deux liaisons et porte deux doublets non liants ; les deux hydrogènes ont chacu
     "explication":"Autrement dit, les atomes se lient jusqu'à compléter leur couche externe."},
    {"id":"e3","type":"exemple","niveau":2,"priorite":1,"pour":"e2",
     "texte":"Dans [[ch(H2O)]], l'oxygène forme **deux liaisons** et porte **deux doublets non liants** ; chaque hydrogène atteint son duet.",
-    "schema":{"type":"lewis","nom":"H_2O","centre":{"atome":"O","doublets":2},"voisins":[{"atome":"H"},{"atome":"H"}]}}]}],
+    "schema_voulu":{"type":"lewis","montre":"H₂O : O central portant 2 doublets, lié à deux H par des liaisons simples"}}]}],
  "pieges":[{"section":"s1","texte":"L'hydrogène ne suit **jamais** la règle de l'octet : deux électrons lui suffisent."}],
  "autotest":[{"section":"s1","question":"Combien de doublets non liants porte l'oxygène dans [[ch(H2O)]] ?",
               "reponse":"Deux : il forme deux liaisons, ce qui lui laisse quatre électrons non liants."}],
@@ -1587,20 +1549,6 @@ deux liaisons et porte deux doublets non liants ; les deux hydrogènes ont chacu
   "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation fait partie du code (4 espaces par niveau en Python).
   "titre" nomme la fonction avec sa signature, "sortie" montre un appel et son résultat, "lignes":true numérote (utile si le texte renvoie à une ligne précise).
   Au plus 26 lignes et 64 caractères par ligne : une fiche montre la fonction qui compte, pas un fichier entier. Commente seulement ce qui ne se devine pas.
-SCHÉMAS D'INFORMATIQUE.
-
-· Mot binaire découpé en zones (octet, complément à deux, IEEE 754) :
-  "schema": {"type":"bits","nom":"13,625 en IEEE 754","mot":"01000001010110110110000000000000",
-             "zones":[{"n":1,"nom":"signe","valeur":"+"},{"n":8,"nom":"exposant","valeur":"127 + 3"},{"n":23,"nom":"mantisse"}]}
-  "mot" ne contient que des 0 et des 1 (64 au plus) ; les "n" des zones doivent les couvrir exactement. "valeur" écrit sous une zone ce qu'elle vaut. MSB et LSB sont posés tout seuls dès 8 bits ; "poids":false les retire.
-
-· Tableau indexé — indices, tranches, et surtout étapes d'une dichotomie :
-  "schema": {"type":"cellules","nom":"t","valeurs":[1,2,5,9,10,14,17,24,41],"indices":true,
-             "etapes":[{"de":0,"a":8,"milieu":4,"note":"10 > 5"},{"de":0,"a":3,"milieu":1,"note":"2 < 5"}]}
-  Chaque étape est une ligne du même tableau : les cases hors de [de, a] grisent, la case "milieu" ressort, "note" s'écrit à droite. 6 étapes au plus, 20 cases au plus.
-  Sans "etapes" : une seule ligne, avec "marques":[{"i":5,"nom":"s[5]"}] pour pointer une case et "zone":{"de":1,"a":2,"nom":"s[1:3]"} pour montrer une tranche. "negatifs":true ajoute les indices négatifs, "indices":false les retire.
-
-Pour comparer des complexités, sers-toi de "courbe" : {"type":"courbe","x":[1,30],"courbes":[{"f":"x","nom":"O(n)"},{"f":"x*x/10","nom":"O(n²)"},{"f":"log(x)/log(2)","nom":"O(log n)"}]}.
 
 =======================================
 7 bis. SI LA LEÇON EST DE L'INFORMATIQUE
@@ -1614,6 +1562,13 @@ Pour comparer des complexités, sers-toi de "courbe" : {"type":"courbe","x":[1,3
 
 CODE DANS UNE PHRASE. Un nom de fonction, de variable ou un bout d'expression se met entre accents graves : la fonction `len(L)`, le test `t[milieu] < e`, la méthode `append`. Le site l'affiche en chasse fixe.
 C'est obligatoire : sans les accents graves, un nom comme recherche_dicho est pris pour une formule mal écrite et signalé comme une erreur. N'écris jamais de code dans des [[ ]] : [[ ]] est pour les mathématiques, les accents graves pour le code.
+
+SCHÉMAS. Types disponibles :
+ · bits : mot binaire découpé en zones (octet, complément à deux, IEEE 754)
+ · cellules : tableau indexé, tranche, étapes d'une dichotomie
+ · courbe : comparaison de complexités, courbes de fonctions
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"cellules","montre":"t = [1, 2, 5, 9, 10, 14, 17, 24, 41], recherche de 5 : étapes (0, 8, milieu 4, 10 > 5) puis (0, 3, milieu 1, 2 < 5)"}
 @@@ FIN @@@
 
 @@@ LEGER @@@
@@ -1626,6 +1581,14 @@ C'est obligatoire : sans les accents graves, un nom comme recherche_dicho est pr
 
 LE CODE DANS UNE PHRASE se met entre accents graves : la fonction `len(L)`, le test `i < n`.
 C'est obligatoire : sans eux, un nom comme recherche_dicho est pris pour une formule mal écrite et signalé comme une erreur.
+
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+Types disponibles :
+ · bits : mot binaire découpé en zones (octet, complément à deux, IEEE 754)
+ · cellules : tableau indexé, tranche, étapes d'une dichotomie
+ · courbe : comparaison de complexités, courbes de fonctions
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"cellules","montre":"t = [1, 2, 5, 9, 10, 14, 17, 24, 41], recherche de 5 : étapes (0, 8, milieu 4, 10 > 5) puis (0, 3, milieu 1, 2 < 5)"}
 
 EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
 
@@ -1785,6 +1748,205 @@ N'écris jamais une formule avec une barre oblique pour une fraction (a/b) : éc
 9. LEÇON À TRAITER
 ──────────────────────────────────────────────
 [Colle ici le texte de la leçon, ou joins le fichier.]
+</script>
+<script id="promptSchemas" type="text/plain">
+## LE SECOND PROMPT : LES SCHÉMAS (v2.9)
+## Le site le fabrique après lecture de la fiche. Il prend le bloc TRONC, y met les schémas
+## que la fiche réclame ({{DEMANDES}}) et la documentation de ces types-là seulement ({{DOCS}}).
+## Un bloc par type de schéma : pour en corriger un, corrige son bloc, puis lance
+## python integrer_prompts.py. Les lignes en ## ne partent pas dans l'IA.
+
+@@@ TRONC @@@
+PROMPT LEMON — LES SCHÉMAS DE LA FICHE
+
+La fiche « {{TITRE}} » est écrite. Il lui manque {{NOMBRE}}. Ta seule tâche est de les décrire, pour que le site les trace.
+Si la leçon est plus haut dans cette conversation, elle fait foi. Sinon, le texte de chaque élément, donné ci-dessous, te suffit.
+
+=======================================
+1. CE QUE TU RENDS
+=======================================
+UN objet JSON, et rien d'autre : pas de texte autour, pas de ```. Ne renvoie pas la fiche.
+
+{"fiche":{{TITRE_JSON}},
+ "schemas":[
+   {"pour":"e4","schema":{"type":"…", … }},
+   {"pour":"e9","schema":{"type":"…", … }}
+ ]}
+
+- Une entrée par schéma demandé, dans l'ordre de la section 3. "pour" reprend l'identifiant donné, à la lettre.
+- Tu ne dessines pas : tu remplis les champs décrits en section 2, le site place les traits et les étiquettes. N'invente aucun champ.
+- Le schéma montre exactement ce que dit le texte de l'élément : mêmes valeurs, mêmes noms, même sens. Recalcule chaque nombre que tu écris.
+- Dans les étiquettes, un indice s'écrit R_1 ou v_(max), une lettre grecque par son caractère : ω, θ, α.
+- Si un schéma est impossible ou serait faux, dis-le au lieu de l'inventer : {"pour":"e4","impossible":"la raison, en une phrase"}.
+
+=======================================
+2. COMMENT DÉCRIRE CES SCHÉMAS
+=======================================
+{{DOCS}}
+
+=======================================
+3. LES SCHÉMAS DEMANDÉS
+=======================================
+{{DEMANDES}}
+
+=======================================
+4. AVANT DE RÉPONDRE, VÉRIFIE
+=======================================
+- Le JSON est valide : guillemets doubles, aucune virgule finale. Il y a {{NOMBRE_ENTREES}}.
+- Chaque "type" est celui qui est demandé, chaque "pour" est un identifiant de la section 3.
+- Chaque valeur a été relue dans le texte de l'élément.
+@@@ FIN @@@
+
+@@@ COURBE @@@
+· Repère et courbe de fonction :
+  "schema": {"type":"courbe","x":[-3,3],"courbes":[{"f":"x^2","nom":"𝒞"}]}
+  Options : "y":[min,max] (sinon l'échelle est calculée), "tangente":{"en":1}, "aire":{"de":0,"a":2}, "points":[{"x":1,"nom":"A"}] (le "y" est facultatif : il est pris sur la courbe), "asymptotes":[{"v":2},{"h":0}], "pas_x", "pas_y", "nom_x", "nom_y". Plusieurs courbes peuvent figurer dans la liste. Pour une suite, ajoute "discret":true à la courbe.
+  Pour comparer des complexités : {"type":"courbe","x":[1,30],"courbes":[{"f":"x","nom":"O(n)"},{"f":"x*x/10","nom":"O(n²)"},{"f":"log(x)/log(2)","nom":"O(log n)"}]}.
+@@@ FIN @@@
+
+@@@ AXE @@@
+· Droite réelle et intervalles :
+  "schema": {"type":"axe","de":-4,"a":6,"graduation":1,"intervalles":[{"de":-1,"a":3,"ouvert_droite":true,"nom":"[−1 ; 3["}],"points":[{"x":5,"nom":"5"}]}
+  "ouvert_gauche" et "ouvert_droite" ouvrent les bornes ; une borne infinie s'écrit "-inf" ou "inf".
+@@@ FIN @@@
+
+@@@ TRIGO @@@
+· Cercle trigonométrique :
+  "schema": {"type":"trigo"} donne le cercle avec π/6, π/4, π/3, π/2, π et 3π/2.
+  Pour mettre en avant un angle avec ses projections : "schema": {"type":"trigo","angles":[{"a":"pi/3","nom":"t = π/3","montrer":true}]}
+@@@ FIN @@@
+
+@@@ FORCES @@@
+· Bilan des forces (mécanique) :
+  "schema": {"type":"forces","support":{"type":"incline","angle":30},"objet":"bloc",
+             "forces":[{"nom":"P","angle":-90,"l":1},{"nom":"N","angle":120,"l":0.87},{"nom":"f","angle":30,"l":0.5}],
+             "projections":true,"equilibre":true}
+  "support" : {"type":"sol"}, {"type":"incline","angle":30}, {"type":"fil","angle":25} (pendule), {"type":"ressort"}, {"type":"aucun"}. "objet" : "bloc", "boule" ou "point". "nom_objet" nomme le système.
+  "angle" est en DEGRÉS, mesuré comme en maths : 0 vers la droite, 90 vers le haut, −90 vers le bas. "l" est une longueur RELATIVE : mets 1 pour le poids et donne aux autres leur valeur par rapport à lui.
+  "systeme":true entoure l'objet d'un pointillé. "axes":true dessine le repère ; avec "projections":true, chaque force est projetée sur les axes.
+  "equilibre":true fait vérifier au site que la somme des forces se referme ; sinon une réserve s'affiche. Ne le mets que si le corps est vraiment à l'équilibre.
+@@@ FIN @@@
+
+@@@ TRAJECTOIRE @@@
+· Trajectoire, vitesse, accélération :
+  "schema": {"type":"trajectoire","t":[0,2],"x":"4t","y":"6t-5t^2","nom":"trajectoire","chrono":9,"points":[{"t":0.4,"nom":"M_1","a":true}]}
+  "x" et "y" sont deux expressions du temps "t", en notation d'ordinateur. Le site calcule lui-même la vitesse (toujours tangente) et, avec "a":true, l'accélération : ne les décris pas. "chrono":9 pose neuf points également espacés en temps. "frenet":{"en":1.4} dessine la base de Frenet ; "decomposer":true y ajoute a_t et a_n.
+@@@ FIN @@@
+
+@@@ PANNEAUX @@@
+· Graphiques horaires empilés :
+  "schema": {"type":"panneaux","x":[0,3],"nom_x":"t (s)","panneaux":[{"courbes":[{"f":"4.9t^2"}],"nom_y":"x (m)"},{"courbes":[{"f":"9.8t"}],"nom_y":"v (m/s)"}]}
+  Deux à quatre repères qui partagent le même axe des temps.
+@@@ FIN @@@
+
+@@@ RESSORT @@@
+· Masse et ressort :
+  "schema": {"type":"ressort","sens":"horizontal","k":"k","masse":"m",
+             "etats":[{"nom":"à vide","l":1},{"nom":"écarté","l":1.4,"mesure":"x","forces":[{"nom":"vec(T)","angle":180,"l":1}]}],
+             "axe":{"nom":"x","origine":"O"}}
+  "sens" : "horizontal" (ressort fixé à un mur, états empilés) ou "vertical" (ressort pendu à un plafond, états côte à côte).
+  "etats" : 1 à 3 situations du MÊME ressort. "l" est la longueur RELATIVE à la longueur à vide : 1 à vide, 1,4 étiré, 0,6 comprimé (de 0,45 à 1,75). "mesure" nomme la cote entre la longueur à vide et la longueur actuelle ; le site trace le trait de repère et la double flèche.
+  "forces" se décrivent comme dans « forces » (angle en degrés, "l" relatif). "objet":"point" remplace le bloc par un point matériel.
+  "axe" dessine l'axe du mouvement, l'origine étant à la longueur à vide ; "origine_l" la déplace (1,3 pour une origine à la position d'équilibre).
+@@@ FIN @@@
+
+@@@ CIRCUIT @@@
+· Circuit électrique — décris sa STRUCTURE, le site le place :
+  "schema": {"type":"circuit","source":{"c":"source_tension","nom":"E"},"courant":"I",
+             "circuit":{"serie":[{"c":"resistance","nom":"R_1","valeur":"100 Ω"},
+                                 {"parallele":[{"c":"resistance","nom":"R_2"},{"c":"resistance","nom":"R_3"}],
+                                  "bornes":["A","B"],"courants":["I_2","I_3"]}]},
+             "mesures":[{"voltmetre":"R_3"}],"conventions":true}
+  "source" : le générateur, placé à gauche ; sa borne + est en haut, le courant tourne dans le sens horaire.
+  "circuit" : un composant {"c":…,"nom":…,"valeur":…}, ou {"serie":[…]}, ou {"parallele":[…]} avec au moins deux branches. Ils s'emboîtent autant qu'il faut. Un générateur réel s'écrit en mettant sa résistance interne en tête de la série.
+  "c" vaut : fil, resistance, pile, source_tension, source_courant, generateur, condensateur, condensateur_polarise, bobine, interrupteur, lampe, diode, del, fusible, moteur, amperemetre, voltmetre.
+  "valeur" s'affiche sous le nom ("100 Ω", "2,2 µF"). "bornes" nomme les deux nœuds d'un bloc parallèle ; "courants" place un courant sur chacune de ses branches ; "courant" place le courant principal.
+  "mesures" branche les appareils à ta place : un voltmètre en dérivation, un ampèremètre en série, sur le composant nommé ("source" pour le générateur). Ne les mets pas dans "circuit".
+  "conventions":true flèche toutes les tensions : convention générateur pour la source, convention récepteur pour les autres dipôles. Une tension prend le nom donné dans "u" ("u":"U_AB"), sinon U suivi de l'indice du composant.
+  Pour un circuit qui n'est ni série ni parallèle (pont de Wheatstone), et seulement dans ce cas, pose les composants sur une grille : "grille":[colonnes,lignes] et "composants":[{"de":[0,0],"a":[0,2],"c":"source_tension","nom":"E"}, …], coordonnées [colonne,ligne], ligne 0 en haut, chaque composant horizontal ou vertical. Annotations de grille : "noeuds", "masses", "courants", "tensions" ({"de":…,"a":…,"nom":…}), "maille" ({"sens":"horaire"}).
+  Le site vérifie le circuit : un nœud en l'air, un schéma en morceaux ou l'absence de maille fermée sont signalés sous le schéma.
+  Pour une équivalence ou une simplification pas à pas : "schema": {"type":"circuit","etapes":[ {…circuit 1…}, {…circuit 2…} ],"liens":["⇔"]}, chaque étape décrite comme ci-dessus.
+@@@ FIN @@@
+
+@@@ LEWIS @@@
+· Schéma de Lewis — un atome central, ses voisins, ses doublets :
+  "schema": {"type":"lewis","nom":"HNO_3","centre":{"atome":"N","charge":"+"},
+             "voisins":[{"atome":"O","liaison":2,"doublets":2},{"atome":"O","doublets":3,"charge":"-"},{"atome":"O","doublets":2,"suite":"H"}]}
+  "centre" : {"atome","doublets" (0 à 3),"charge" ("+" ou "-"),"lacune":true pour une case vide}. "voisins" : chacun a "atome", "liaison" (1, 2 ou 3 ; 1 par défaut), "doublets", "charge", et "suite" pour un atome de plus au bout (le H de O–H).
+  Le site place les directions, les points des doublets et les charges : ne donne aucune coordonnée. Compte tes électrons AVANT d'écrire : la somme des charges formelles vaut la charge de l'édifice.
+@@@ FIN @@@
+
+@@@ MESOMERIE @@@
+· Formes mésomères :
+  "schema": {"type":"mesomerie","formes":[{…même description qu'un lewis…},{…}]}
+  2 ou 3 formes, reliées par ↔. Pour montrer un déplacement de doublet, ajoute à une forme "fleches":[{"de":"1","vers":"2"}] : les numéros sont ceux des voisins dans l'ordre où tu les as écrits, "c" désigne le centre.
+@@@ FIN @@@
+
+@@@ VSEPR @@@
+· Géométrie VSEPR, en représentation de Cram :
+  "schema": {"type":"vsepr","formule":"AX3E1","centre":"N","ligands":"H","nom":"NH_3","angle":"107°"}
+  Donne seulement la formule AXnEm : le site connaît la figure de répulsion, place les liaisons, dessine le coin plein vers l'avant, les hachures vers l'arrière et les doublets, et écrit le nom de la géométrie. Formules reconnues : AX2E0, AX3E0, AX2E1, AX4E0, AX3E1, AX2E2, AX5E0, AX4E1, AX3E2, AX2E3, AX6E0, AX5E1, AX4E2.
+  "ligands" peut être une liste si les voisins diffèrent. "angle" est facultatif : il est tracé entre les deux premières liaisons.
+@@@ FIN @@@
+
+@@@ CASES @@@
+· Cases quantiques :
+  "schema": {"type":"cases","titre":"Soufre, état excité","sous_couches":[{"nom":"3s","e":1},{"nom":"3p","e":3},{"nom":"3d","e":2}]}
+  "e" est le nombre d'électrons de la sous-couche ; le nombre de cases se déduit de la lettre (s 1, p 3, d 5, f 7) ou s'impose par "cases". Le site applique la règle de Hund.
+@@@ FIN @@@
+
+@@@ MAILLE @@@
+· Maille cristalline, en perspective :
+  "schema": {"type":"maille","reseau":"CFC","motif":"Cu","tangence":"face","relation":"a√2 = 4R"}
+  "reseau" : "CS", "CC" ou "CFC". "sites" ajoute les sites interstitiels : "T" (tétraédriques), "O" (octaédriques) ou "C" (cubique) ; "sites_nombre":4 n'en occupe que quatre (sphalérite).
+  Pour un cristal ionique : "ions":{"reseau":"Cℓ⁻","sites":"Na⁺"} nomme les deux espèces dans la légende.
+  "tangence" trace la direction où les sphères se touchent : "arete", "face" (diagonale d'une face) ou "cube" (grande diagonale) ; "relation" écrit la relation le long de ce trait. "parametre":false retire la cote a.
+@@@ FIN @@@
+
+@@@ ORBITALES @@@
+· Diagramme d'orbitales moléculaires :
+  "schema": {"type":"orbitales","molecule":"O2"}
+  Le site compte les électrons de valence, choisit l'ordre corrélé ou non corrélé, remplit les niveaux selon Hund, puis calcule l'indice de liaison et conclut diamagnétique ou paramagnétique. N'écris ni les niveaux ni la conclusion : vérifie seulement qu'elle correspond au cours.
+  Molécules diatomiques homonucléaires de H à Ne. "correle":true ou false force l'ordre ; "electrons" force le compte.
+@@@ FIN @@@
+
+@@@ EMPILEMENT @@@
+· Empilement de couches compactes :
+  "schema": {"type":"empilement","sequence":"ABCABC","nom":"CFC","note":"compacité 74 %"}
+  "ABCABC" pour le cubique à faces centrées, "ABAB" pour l'hexagonal compact.
+@@@ FIN @@@
+
+@@@ PHASE @@@
+· Diagramme de phases :
+  "schema": {"type":"phase","nom":"Eau","pente_fusion":"gauche"}
+  Trois domaines et trois courbes issues du point triple. "pente_fusion":"gauche" pour l'eau (la glace fond sous pression), "droite" sinon. "triple" et "critique" acceptent {"nom":"…","x":0.3,"y":0.35} pour déplacer et renommer les points ; "critique":false retire le point critique. "nom_solide", "nom_liquide", "nom_gaz" renomment les domaines.
+@@@ FIN @@@
+
+@@@ BITS @@@
+· Mot binaire découpé en zones (octet, complément à deux, IEEE 754) :
+  "schema": {"type":"bits","nom":"13,625 en IEEE 754","mot":"01000001010110110110000000000000",
+             "zones":[{"n":1,"nom":"signe","valeur":"+"},{"n":8,"nom":"exposant","valeur":"127 + 3"},{"n":23,"nom":"mantisse"}]}
+  "mot" ne contient que des 0 et des 1 (64 au plus) ; les "n" des zones doivent les couvrir exactement. "valeur" écrit sous une zone ce qu'elle vaut. MSB et LSB sont posés tout seuls dès 8 bits ; "poids":false les retire.
+@@@ FIN @@@
+
+@@@ CELLULES @@@
+· Tableau indexé — indices, tranches, et surtout étapes d'une dichotomie :
+  "schema": {"type":"cellules","nom":"t","valeurs":[1,2,5,9,10,14,17,24,41],"indices":true,
+             "etapes":[{"de":0,"a":8,"milieu":4,"note":"10 > 5"},{"de":0,"a":3,"milieu":1,"note":"2 < 5"}]}
+  Chaque étape est une ligne du même tableau : les cases hors de [de, a] grisent, la case "milieu" ressort, "note" s'écrit à droite. 6 étapes au plus, 20 cases au plus.
+  Sans "etapes" : une seule ligne, avec "marques":[{"i":5,"nom":"s[5]"}] pour pointer une case et "zone":{"de":1,"a":2,"nom":"s[1:3]"} pour montrer une tranche. "negatifs":true ajoute les indices négatifs, "indices":false les retire.
+@@@ FIN @@@
+
+@@@ ORDINATEUR @@@
+NOTATION DES EXPRESSIONS. Dans "f", "x" et "y", une expression s'écrit en notation d'ordinateur : x^2, 1/x, sqrt(x), exp(x), ln(x), log(x), sin(x), cos(x), tan(x), abs(x), pi, e. Le produit implicite est accepté : 2x, 3sin(x), (x+1)(x-2). Ni accolades, ni crochets doubles, ni barre de fraction horizontale.
+@@@ FIN @@@
+
+@@@ LIBRE @@@
+· Schéma libre — aucun type du site ne convient, tu le dessines :
+  {"pour":"e4","svg":"<svg viewBox='0 0 200 120'>…</svg>"}
+  Un seul élément <svg>, viewBox d'environ 200 sur 120 ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g. Attributs entre apostrophes. Aucun script, aucun attribut style, aucune image extérieure. Des textes de 11 unités, à distance des traits. Il sera affiché avec la mention « à vérifier ».
+  Si l'un des types décrits plus haut convient finalement, sers-t'en plutôt : il sera plus net.
+@@@ FIN @@@
 </script>
 <!-- PROMPTS:FIN -->
 
@@ -4261,13 +4423,163 @@ function reparer(d){
       }
     }
   if(rattaches)dire("liens",rattaches+" piège"+(rattaches>1?"s ou questions ont été rattachés":" ou question a été rattaché")+" à la première partie.");
+  normaliserDemandes(d);
   convertirLatexPartout(d,rap);
   return rap;
+}
+/* ---------- 4.4 quater  Les schémas, dans un second temps ----------
+   La fiche arrive avec des demandes, "schema_voulu": {"type","montre"}. Le site en fait
+   un second prompt, court, qui ne documente que les types réclamés. La réponse,
+   {"schemas":[{"pour":"e4","schema":{…}}]}, vient se poser sur les bons éléments. */
+const ALIAS_SCHEMA={fonction:"courbe",fonctions:"courbe",courbes:"courbe",graphe:"courbe",graphique:"courbe",repere:"courbe",
+  intervalle:"axe",intervalles:"axe",droite:"axe",cercle:"trigo",cercle_trigonometrique:"trigo",trigonometrique:"trigo",
+  force:"forces",bilan:"forces",bilan_des_forces:"forces",circuits:"circuit",montage:"circuit",mesomere:"mesomerie",
+  formes_mesomeres:"mesomerie",cases_quantiques:"cases",reseau:"maille",orbitale:"orbitales",phases:"phase",
+  diagramme_de_phases:"phase",bit:"bits",binaire:"bits",tableau:"cellules",cellule:"cellules",liste:"cellules"};
+function typeSchema(t){
+  const n=String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase().replace(/[ -]+/g,"_");
+  return GENERATEURS[n]?n:ALIAS_SCHEMA[n]||"libre";
+}
+function elementsDe(d){
+  const l=[];for(const sec of (d&&d.sections)||[])for(const e of (sec&&sec.elements)||[])if(e&&typeof e==="object")l.push(e);
+  return l;
+}
+function normaliserDemandes(d){
+  const parId=new Map(elementsDe(d).map(e=>[e.id,e]));
+  /* anciennes demandes, à la racine de la fiche */
+  if(Array.isArray(d.figures_suggerees)){
+    d.figures_suggerees=d.figures_suggerees.filter(f=>{
+      const e=f&&parId.get(f.pour);
+      if(!e||e.schema||e.svg||e.figure||e.schema_voulu||!f.description)return true;
+      e.schema_voulu={type:typeSchema(f.type),montre:String(f.description)};return false;});
+    if(!d.figures_suggerees.length)delete d.figures_suggerees;
+  }
+  for(const e of parId.values()){
+    /* l’IA a mis la demande dans "schema" : elle retrouve sa place */
+    if(e.schema&&typeof e.schema==="object"&&e.schema.montre&&!e.schema_voulu){e.schema_voulu=e.schema;delete e.schema;}
+    let v=e.schema_voulu;if(v===undefined)continue;
+    if(typeof v==="string")v={montre:v};
+    if(!v||typeof v!=="object"||Array.isArray(v)){delete e.schema_voulu;continue;}
+    const montre=String(v.montre||v.description||v.texte||"").replace(/\[\[|\]\]/g,"").replace(/\s+/g," ").trim();
+    if(!montre&&!v.type){delete e.schema_voulu;continue;}
+    e.schema_voulu={type:typeSchema(v.type),montre};
+    if(v.refus)e.schema_voulu.refus=String(v.refus);
+    if(v.erreur)e.schema_voulu.erreur=String(v.erreur);
+  }
+}
+const schemaManque=e=>!!(e.schema_voulu&&!e.schema&&!e.svg&&!(e.figure&&FIGURES[e.figure])&&!e.schema_voulu.refus);
+const schemasManquants=()=>data&&!estMemo(data)?elementsDe(data).filter(schemaManque):[];
+/* certains types s’expliquent par un autre */
+const APPUI_SCHEMA={panneaux:["courbe"],mesomerie:["lewis"],ressort:["forces"]};
+function promptSchemas(){
+  const reste=schemasManquants();if(!reste.length)return "";
+  const src=sansService($("#promptSchemas").textContent.replace(/\r/g,""));
+  const types=new Set();
+  for(const e of reste){const t=e.schema_voulu.type;types.add(t);(APPUI_SCHEMA[t]||[]).forEach(x=>types.add(x));}
+  const docs=[];
+  if(["courbe","trajectoire","panneaux"].some(t=>types.has(t)))docs.push(blocPrompt(src,"ORDINATEUR"));
+  for(const t of Object.keys(GENERATEURS))if(types.has(t))docs.push(blocPrompt(src,t.toUpperCase()));
+  if(types.has("libre"))docs.push(blocPrompt(src,"LIBRE"));
+  const dit=x=>String(x==null?"":x).replace(/\*\*/g,"").replace(/\s+/g," ").trim();
+  const demandes=reste.map((e,i)=>{
+    const texte=dit([e.texte,e.f,[].concat(e.eq||[]).join(" ; "),(e.etapes||[]).join(" "),e.explication,e.solution].filter(Boolean).join(" "));
+    return `${i+1}. "pour": "${e.id}" — type demandé : ${e.schema_voulu.type}\n`
+      +`   À montrer : ${e.schema_voulu.montre||"ce que dit l’élément"}\n`
+      +`   L’élément : ${(LABELS[e.type]||e.type).toLowerCase()}${e.titre?` « ${dit(e.titre)} »`:""}`
+      +(texte?`. ${texte.length>700?texte.slice(0,700)+"…":texte}`:"")
+      +(e.schema_voulu.erreur?`\n   Essai précédent refusé par le site : ${e.schema_voulu.erreur}. Corrige-le.`:"");
+  }).join("\n\n");
+  const n=reste.length,titre=(data.meta&&data.meta.titre)||"Leçon sans titre";
+  const mettre={"{{TITRE_JSON}}":JSON.stringify(titre),"{{TITRE}}":titre,"{{NOMBRE_ENTREES}}":n+(n>1?" entrées":" entrée")+" dans \"schemas\"",
+    "{{NOMBRE}}":n+(n>1?" schémas":" schéma"),"{{DOCS}}":docs.filter(Boolean).join("\n\n"),"{{DEMANDES}}":demandes};
+  return blocPrompt(src,"TRONC").replace(/\{\{[A-Z_]+\}\}/g,m=>mettre[m]===undefined?m:mettre[m]);
+}
+/* Pose les schémas reçus. Rien n’entre dans la fiche sans avoir été tracé une fois :
+   un schéma que le site refuse reste demandé, avec la raison du refus. */
+let dernierLot=null;
+function recevoirSchemas(obj){
+  if(!data||estMemo(data))throw new Error("ces schémas complètent une fiche. Lis d’abord la réponse qui contient la fiche.");
+  const simple=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const t1=(data.meta||{}).titre,t2=obj.fiche;
+  if(t1&&t2&&simple(t1)!==simple(t2)&&!confirm(
+    `Ces schémas portent un autre titre :\n\n  fiche ouverte : ${t1}\n  schémas : ${t2}\n\nLes poser quand même ?`))return false;
+  let l=obj.schemas;
+  if(!Array.isArray(l))l=Object.entries(l||{}).map(([pour,x])=>x&&(x.schema||x.svg||x.impossible)?{pour,...x}:{pour,schema:x});
+  const parId=new Map(elementsDe(data).map(e=>[e.id,e]));
+  const lot={poses:0,refus:[],soucis:[]};
+  for(const x of l){
+    if(!x||typeof x!=="object")continue;
+    const e=parId.get(x.pour||x.id),qui=x.pour||x.id||"sans identifiant";
+    if(!e){lot.soucis.push(`${qui} : aucun élément de la fiche ne porte cet identifiant.`);continue;}
+    const nom=e.titre||(LABELS[e.type]||"")+" "+e.id;
+    const v=e.schema_voulu||(e.schema_voulu={type:"libre",montre:""});
+    if(x.impossible){v.refus=String(x.impossible);lot.refus.push(`${nom} : ${v.refus}`);continue;}
+    let sch=x.schema;
+    if(!sch&&!x.svg&&GENERATEURS[x.type]){sch={...x};delete sch.pour;delete sch.id;}
+    if(sch&&typeof sch==="object"&&sch.svg&&!sch.type){x.svg=sch.svg;sch=null;}
+    if(sch){
+      if(!GENERATEURS[sch.type])sch={...sch,type:typeSchema(sch.type)};
+      const vu=genererSchema(sch);
+      const m=/Schéma non tracé : ([^<]*)/.exec(vu);
+      if(m||/NaN|undefined/.test(vu)){
+        v.erreur=m?m[1].replace(/&quot;/g,'"').replace(/&amp;/g,"&").replace(/[.\s]+$/,""):"une valeur manque ou n’est pas un nombre";
+        lot.soucis.push(`${nom} : ${v.erreur}.`);continue;
+      }
+      e.schema=sch;delete e.svg;delete v.erreur;delete v.refus;lot.poses++;
+    }else if(x.svg){
+      if(!nettoyerSvg(x.svg)){v.erreur="le SVG est illisible ou sans viewBox";lot.soucis.push(`${nom} : ${v.erreur}.`);continue;}
+      e.svg=x.svg;delete e.schema;delete v.erreur;delete v.refus;lot.poses++;
+    }else lot.soucis.push(`${nom} : la réponse ne contient pas de schéma.`);
+  }
+  if(!lot.poses&&!lot.refus.length&&!lot.soucis.length)throw new Error("la liste « schemas » est vide.");
+  dernierLot=lot;
+  memoriser("lecon",JSON.stringify(data));
+  rendre();
+  return lot;
+}
+/* Une fiche relue après correction garde les schémas déjà tracés, tant que la demande n’a pas changé. */
+function reporterSchemas(ancien,neuf){
+  if(!ancien||!neuf||((ancien.meta||{}).titre||"")!==((neuf.meta||{}).titre||""))return;
+  const avant=new Map(elementsDe(ancien).filter(e=>e.schema_voulu&&(e.schema||e.svg)).map(e=>[e.id,e]));
+  for(const e of elementsDe(neuf)){
+    const a=avant.get(e.id);
+    if(!a||e.schema||e.svg||!e.schema_voulu||a.type!==e.type||a.schema_voulu.montre!==e.schema_voulu.montre)continue;
+    if(a.schema)e.schema=a.schema;else e.svg=a.svg;
+  }
+}
+function majSchemas(){
+  const z=$("#zoneSchemas"),n=schemasManquants().length,l=dernierLot;
+  z.hidden=!(data&&!estMemo(data)&&(n||l));
+  if(z.hidden){z.innerHTML="";return;}
+  const pl=k=>k>1?"s":"";
+  let h="";
+  if(l){
+    if(l.poses)h+=`<b>✓ ${l.poses} schéma${pl(l.poses)} posé${pl(l.poses)}</b>`;
+    const li=l.soucis.concat(l.refus.map(x=>x.replace(/[.\s]*$/,"")+" (écarté par l’IA)."));
+    if(li.length)h+="<ul>"+li.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
+  }
+  if(n){
+    h+=`<b>${n} schéma${pl(n)} ${l?"encore ":""}à tracer</b>`
+      +`<p class="hint">${l?"Recopie le prompt : il ne porte plus que sur ce qui manque."
+         :"Ta fiche est prête. Copie ce second prompt dans la même conversation, puis colle la réponse ici."}</p>`
+      +`<div class="lignebtn"><button class="btn jus" id="btnSchemas">Copier le prompt des schémas</button>`
+      +`<button class="btn" id="btnSansSchemas">Continuer sans</button></div>`;
+  }
+  z.innerHTML=h;
+  if(!n)return;
+  $("#btnSchemas").addEventListener("click",async()=>{
+    const txt=promptSchemas();
+    try{await navigator.clipboard.writeText(txt);toast("Prompt des schémas copié. Colle-le dans la même conversation que ta leçon.");}
+    catch(e){const t=$("#json");t.value=txt;t.select();toast("Copie impossible : le prompt est dans la zone de texte, copie-le à la main.");}
+  });
+  $("#btnSansSchemas").addEventListener("click",()=>{$("#detColler").open=false;$("#etape3").open=true;});
 }
 
 /* ---------- 4.4 Lecture et vérification du JSON ---------- */
 function chargerJson(texte){
   let t=String(texte).trim().replace(/^```(?:json)?\s*/,"").replace(/\s*```$/,"");
+  /* une liste nue [{"pour":…}] : l’IA a oublié l’enveloppe des schémas */
+  if(/^\[\s*\{\s*"(?:pour|id)"/.test(t))t='{"schemas":'+t.slice(0,t.lastIndexOf("]")+1)+"}";
   const a=t.indexOf("{"),b=t.lastIndexOf("}");
   if(a<0||b<0)throw new Error("Aucun objet JSON trouvé dans la réponse.");
   t=t.slice(a,b+1);
@@ -4747,7 +5059,18 @@ function rendreRubrique(e){
   return "";
 }
 
+/* Un schéma réclamé mais pas encore tracé : visible à l’écran, jamais sur le papier. */
+function attenteDe(e,r){
+  return r.schemas&&schemaManque(e)
+    ?`<div class="fig noprint">Schéma à tracer : ${esc(e.schema_voulu.montre||e.schema_voulu.type)}</div>`:"";
+}
 function element(e,r,suggestions){
+  if(e.type!=="equation"&&e.type!=="formule_cle")return elementNu(e,r,suggestions);
+  /* un encadré n’a pas de colonne pour une image : elle se pose dessous */
+  const fig=figureDe(e,r);
+  return elementNu(e,r,suggestions)+(fig?`<div class="figseule">${fig}</div>`:attenteDe(e,r));
+}
+function elementNu(e,r,suggestions){
   if(!LABELS[e.type])return "";
   if(e.type==="equation"){
     const lignes=[].concat(e.eq||[],e.eqs||[]).filter(Boolean);
@@ -4762,14 +5085,14 @@ function element(e,r,suggestions){
   if(RUBRIQUES.has(e.type)){
     const ti=e.titre?`<span class="ti">${texteHtml(e.titre)}</span>`:"";
     const fig=figureDe(e,r);
-    const dedans=fig?`<div class="fx"><div>${rendreRubrique(e)}</div>${fig}</div>`:rendreRubrique(e);
+    const dedans=fig?`<div class="fx"><div>${rendreRubrique(e)}</div>${fig}</div>`:rendreRubrique(e)+attenteDe(e,r);
     return `<div class="u ${CLASSES[e.type]}"><h3>${etiquette(e)}</h3>${ti}${dedans}</div>`;
   }
   const label=LABELS[e.type];
   const ti=e.titre?`<span class="ti">${texteHtml(e.titre)}</span>`:"";
   const sug=suggestions[e.id];
   const fig=figureDe(e,r);
-  const placeholder=(r.schemas&&sug&&!fig)?`<div class="fig">Schéma à insérer : ${esc(sug)}</div>`:"";
+  const placeholder=(r.schemas&&sug&&!fig)?`<div class="fig">Schéma à insérer : ${esc(sug)}</div>`:attenteDe(e,r);
   if(PLEINS.has(e.type)){
     return `<div class="k ${CLASSES[e.type]}${fig?" fx":""}"><div><span class="t">${label}</span>${ti}${corps(e)}${placeholder}</div>${fig}</div>`;
   }
@@ -4941,7 +5264,7 @@ function majAideProfondeur(){
   const memo=formatChoisi()==="memo";
   /* le mémo n’a ni matière, ni profondeur, ni réglage d’exemples, ni options : on les retire de la vue */
   $("#prof").hidden=memo;$("#grpEx").hidden=memo;$("#grpOpt").hidden=memo;
-  $("#grpMat").hidden=memo;$("#grpIa").hidden=memo;
+  $("#grpMat").hidden=memo;$("#grpIa").hidden=memo;$("#hintSch").hidden=memo;
   $("#lbl4").textContent=memo?"Blocs à garder":"Parties à réviser";
   if(memo){$("#profHint").textContent=DESC_MEMO;$("#btnPrompt").textContent="Copier le prompt · Mémo";return;}
   /* la version légère s’arrête à Standard : on désactive Approfondi plutôt que de
@@ -5066,6 +5389,14 @@ function fusionner(ancien,neuf){
   const neuves=(neuf.sections||[]).filter(x=>x&&x.id);
   if(!neuves.length)return {data:d,ajoutees:0,remplacees:0};
   const prof=neuf.meta&&neuf.meta.profondeur;
+  /* chaque partie repart de e1 : sans ce renommage, l’exemple de la partie 2 irait se
+     rattacher à la notion e1 de la partie 1 */
+  const refaites=new Set(neuves.map(x=>x.id)),pris=new Set();
+  for(const sec of d.sections)if(!refaites.has(sec.id))for(const e of sec.elements||[])pris.add(e.id);
+  const nom={};
+  for(const sec of neuves)for(const e of sec.elements||[])if(e&&pris.has(e.id))nom[e.id]=nom[e.id]||sec.id+e.id;
+  for(const sec of neuves)for(const e of sec.elements||[]){if(!e)continue;
+    if(nom[e.id])e.id=nom[e.id];if(e.pour&&nom[e.pour])e.pour=nom[e.pour];}
   let ajoutees=0,remplacees=0;
   for(const sec of neuves){
     if(prof)sec.profondeur=prof;                   /* chaque partie garde sa profondeur */
@@ -5139,6 +5470,13 @@ function lireTexte(txt){
   try{
     let obj=chargerJson(txt);
     if(obj&&obj.vide===true)throw new Error("L’IA indique que cette partie n’existe pas dans la leçon.");
+    if(obj&&obj.schemas&&!obj.sections){              /* la réponse au second prompt */
+      const lot=recevoirSchemas(obj);
+      if(!lot)return;
+      if(lot.poses)toast(lot.poses>1?`${lot.poses} schémas posés sur la fiche.`:"Schéma posé sur la fiche.");
+      $("#json").value="";majEtapes(true);return;
+    }
+    dernierLot=null;
     const ajout=data&&!estMemo(data)&&!estMemo(obj)
       &&(document.querySelector("input[name=fusion]:checked")||{}).value==="ajouter";
     if(ajout){
@@ -5148,12 +5486,16 @@ function lireTexte(txt){
         +"L’ajouter quand même à la leçon en cours ?"))return;
       reparer(obj);                                /* on répare la partie avant de la coudre */
       const f=fusionner(data,obj);
+      reporterSchemas(data,f.data);
       utiliser(f.data,JSON.stringify(f.data));
       toast(f.ajoutees?`Partie ajoutée : ${data.sections.length} parties en tout.`
                       :"Partie remplacée.");
       majEtapes(true);return;
     }
-    utiliser(obj,txt);majEtapes(true);
+    if(data&&!estMemo(data)&&!estMemo(obj)){normaliserDemandes(obj);reporterSchemas(data,obj);}
+    utiliser(obj,txt);
+    if(schemasManquants().length){$("#json").value="";memoriser("lecon",JSON.stringify(data));}
+    majEtapes(true);
   }
   catch(e){
     /* une réponse illisible ne doit pas emporter la leçon déjà lue : on signale, on garde. */
@@ -5341,20 +5683,31 @@ $("#btnEnreg").addEventListener("click",()=>{
   memoriser("biblio",liste.slice(0,30));majBiblio();toast("Leçon enregistrée sur cet appareil.");
 });
 $("#btnPrint").addEventListener("click",()=>window.print());
+const nomFichier=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9 _-]/g,"").trim().replace(/\s+/g,"-").toLowerCase()||"fiche";
+/* la fiche et ses schémas arrivent en deux réponses : ce fichier les réunit */
+$("#btnJson").addEventListener("click",()=>{
+  if(!data)return;
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json;charset=utf-8"}));
+  a.download=nomFichier((data.meta&&data.meta.titre)||"fiche")+".json";
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast("JSON téléchargé, schémas compris.");
+});
 $("#btnHtml").addEventListener("click",()=>{
   const titre=(data&&data.meta&&data.meta.titre)||"fiche";
   const css=$("#ficheCss").textContent;
   const defs=$("#defs").outerHTML;
+  const propre=fiche.cloneNode(true);propre.querySelectorAll(".noprint").forEach(x=>x.remove());
   const doc=`<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(titre)}</title>
 <style>:root{--co:#b8652f;--cv:#4f7a5a}body{margin:0;background:#fff}
 .paper{max-width:820px;margin:0 auto;padding:40px 46px}
 @media print{@page{size:A4;margin:14mm 14mm 16mm}.paper{max-width:none;padding:0}
 .k,.u,.fig,.fcle,.duo,.corr{break-inside:avoid}h2{break-after:avoid}thead{display:table-header-group}tr,.fcle,.eqcl{break-inside:avoid}.u{break-inside:auto;orphans:3;widows:3}.u.fx,.u.var,.u.cid,.u.odg,.u.mne,.u.nta{break-inside:avoid}.u>h3+p,.u>h3+div,.u>h3+ul,.u>h3+ol,.u>.ti+*{break-before:avoid}h2{break-inside:avoid;break-after:avoid}.tabw{overflow:visible}.paper .vfl .rep{filter:none;--vf-v:#e4f1e7;--vf-vt:#2f5a3a;--vf-f:#f6e3dc;--vf-ft:#7d3522}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-${css}</style></head><body>${defs}<article class="${esc(fiche.className)}">${fiche.innerHTML}</article></body></html>`;
+${css}</style></head><body>${defs}<article class="${esc(fiche.className)}">${propre.innerHTML}</article></body></html>`;
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([doc],{type:"text/html;charset=utf-8"}));
-  a.download=titre.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9 _-]/g,"").trim().replace(/\s+/g,"-").toLowerCase()+".html";
+  a.download=nomFichier(titre)+".html";
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   toast("Fiche téléchargée.");
 });
@@ -5385,7 +5738,9 @@ function majEtapes(replier){
   e1.classList.toggle("fait",promptCopie||charge);
   e2.classList.toggle("fait",charge&&!$("#etat").classList.contains("ko"));
   e3.classList.toggle("fait",false);
-  for(const [el,on] of [[e1,!promptCopie&&!charge],[e2,promptCopie&&!charge],[e3,charge]])el.classList.toggle("active",on);
+  majSchemas();
+  const reste=charge&&schemasManquants().length>0;           /* la fiche attend ses schémas */
+  for(const [el,on] of [[e1,!promptCopie&&!charge],[e2,(promptCopie&&!charge)||reste],[e3,charge&&!reste]])el.classList.toggle("active",on);
   e1.querySelector(".num").textContent=e1.classList.contains("fait")?"✓":"1";
   e2.querySelector(".num").textContent=e2.classList.contains("fait")?"✓":"2";
   /* le choix « ajouter une partie » n'a de sens qu'une fois une fiche chargée */
@@ -5395,10 +5750,11 @@ function majEtapes(replier){
   $("#res1").textContent=memo?"Mémo"
     :`${mt?mt.nom:"Fiche"} · ${NOM_NIV[profondeurChoisie()]}`
      +(densiteChoisie()==="leger"?" · léger":"");
-  $("#res2").textContent=charge?((data.meta&&data.meta.titre)||"leçon chargée"):"";
+  $("#res2").textContent=reste?"schémas à tracer":charge?((data.meta&&data.meta.titre)||"leçon chargée"):"";
+  $("#json").placeholder=reste?"Colle ici la réponse au prompt des schémas":'{ "meta": { "titre": … }, "sections": [ … ] }';
   $("#res3").textContent=charge?"":"après la lecture";
   if(replier){
-    if(charge){e1.open=false;e2.open=false;e3.open=true;}
+    if(charge){e1.open=false;e2.open=reste;e3.open=!reste;}
     else if(promptCopie){e2.open=true;}
   }
 }

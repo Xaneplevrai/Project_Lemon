@@ -1,4 +1,4 @@
-LEMON v2.7 — site de fiches de révision (tout en HTML)
+LEMON v2.9 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -15,6 +15,8 @@ les étapes faites se replient avec une coche.
    Colle ce prompt dans l’IA, avec ta leçon (PDF, scan ou texte).
 2. Coller la réponse. L’IA répond par un bloc JSON : colle-le dans la zone, puis
    « Lire ce JSON » (ou « Ouvrir un fichier » pour un .json enregistré).
+   Si la fiche réclame des schémas, un second prompt apparaît : copie-le dans la même
+   conversation, puis colle la réponse au même endroit. « Continuer sans » s’en passe.
 3. Ajuster la fiche. Exemples, parties à réviser, et sous « Plus d’options » :
    schémas, plan du chapitre, pièges, auto-test, mention hors périmètre. La fiche se
    refait à chaque changement.
@@ -39,6 +41,19 @@ blocs, « @@@ COMPLET @@@ » et « @@@ LEGER @@@ », fermés chacun par « @@@ F
 Pourquoi : le prompt unique faisait 37,8 Ko. Un prompt de matière en fait 23 à 28,
 et sa version légère 8 à 9. Une règle commune ne se modifie toujours qu’à un seul
 endroit — mais une règle de chimie ne vient plus encombrer un prompt de maths.
+
+LES SCHÉMAS, DANS UN SECOND TEMPS
+---------------------------------
+Le premier prompt ne parle plus de dessin. L’IA écrit la fiche, et signale seulement
+où un schéma aiderait :
+    "schema_voulu": {"type": "courbe", "montre": "x² sur [−3 ; 3], tangente en 1"}
+Le site lit ces demandes et fabrique un second prompt avec les éléments concernés et
+le mode d’emploi des seuls types réclamés (prompts/schemas.txt, un bloc par type). La
+réponse ne contient que les schémas, chacun avec l’identifiant de son élément.
+Chaque schéma est tracé avant d’être accepté. S’il est refusé, il reste demandé, et la
+raison du refus part dans le prompt suivant. En attendant, sa place est marquée à
+l’écran, jamais à l’impression.
+Une fiche qui contient déjà ses schémas (champ "schema") se lit comme avant.
 
 LA VERSION LÉGÈRE
 -----------------
@@ -138,8 +153,8 @@ LA BIBLIOTHÈQUE
 ---------------
 Le bouton « Bibliothèque », dans l’en-tête et sur l’écran d’accueil, ouvre les fiches
 déjà faites, rangées par matière : mathématiques, physique, chimie, informatique.
-Seule l’informatique est garnie pour l’instant (les cinq chapitres du cours) ; les
-autres matières attendent leurs premières fiches.
+Les mathématiques (huit leçons) et l’informatique (cinq chapitres) sont garnies ; la
+physique et la chimie attendent leurs premières fiches.
 Chaque carte annonce ce qu’elle contient — sections, programmes, schémas — et ces
 comptes sont calculés par le site, pas écrits à la main. Une recherche filtre sur le
 titre et le chapitre, des puces filtrent par matière.
@@ -204,7 +219,7 @@ Trois moyens, du meilleur au dernier recours.
 1. La bibliothèque : des SVG écrits à la main, rangés sous un identifiant dans
    index.html (section « 4.1 Bibliothèque de schémas »), appelés par le champ "figure".
 
-2. La description : l’IA remplit le champ "schema", le site trace. Seize types :
+2. La description : l’IA remplit le champ "schema", le site trace. Dix-huit types :
    Maths
      courbe       repère, courbes, tangente, aire, asymptotes (nommées), points avec
                   leurs pointillés, suites
@@ -257,7 +272,8 @@ CE QUI EST ENREGISTRÉ
 ---------------------
 « Enregistrer dans mes leçons » garde la leçon dans le navigateur, sur cet appareil
 seulement (rien n’est envoyé sur Internet). Vider les données du navigateur les
-efface. Pour garder une leçon pour de bon, conserve son fichier .json quelque part.
+efface. Pour garder une leçon pour de bon, clique sur
+« Télécharger le JSON » : le fichier contient la fiche et ses schémas.
 
 METTRE LE SITE EN LIGNE (gratuit, pour tes camarades)
 -----------------------------------------------------
@@ -284,9 +300,9 @@ prompts/              ce que le site donne à l’IA
   tronc-complet.txt   les règles générales, pour une IA puissante
   tronc-leger.txt     les mêmes, réécrites court, pour une IA plus faible
   matiere-*.txt       ce qui est propre à chaque matière, en deux versions
+  schemas.txt         le second prompt : un bloc par type de schéma
   memo.txt            le prompt du mémo
   fiche.txt           l’ancien prompt unique, gardé pour mémoire (v2.5)
-  prompts-v2.8.html   la page qui compare les prompts assemblés
 
 fiches/               les fiches en PDF
   maths/              les huit leçons de maths
@@ -300,6 +316,6 @@ ORGANISATION DE index.html
 --------------------------
 1. Style de l’interface (palette citron, parcours en trois étapes)
 2. Style de la fiche (design « Zeste », rubriques, mémo)
-3. Données embarquées : exemples de leçons + les deux prompts
+3. Données embarquées : exemples de leçons + les prompts
 4. Programme : schémas et circuits, formules [[ ]] → MathML, vérification du JSON,
    rubriques, filtrage selon les réglages, construction de la fiche, interface

@@ -171,6 +171,11 @@ Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jam
 - somme : ∑ avec ses bornes : [[ ∑_(k=1)^(n) E_k ]]
 - racine : √(expression)
 - vecteur : vec(...) place une flèche au-dessus : [[ ∑ vec(F_(ext)) = m vec(a) ]]. Une loi vectorielle s'écrit avec ses flèches : les oublier en fait une égalité fausse.
+- lettres grecques : écris la lettre elle-même (ω, φ, Δ) ou son nom seul, entouré d'espaces : [[ L omega ]], [[ Delta x ]]. Jamais collé à une autre lettre : « Lomega » est fautif.
+- trait au-dessus : barre(...), pour un complémentaire, un conjugué ou une négation : [[ barre(A ∪ B) = barre(A) ∩ barre(B) ]], [[ barre(z) = a − ib ]]
+- « privé de » : le signe ∖, jamais la barre oblique inversée : [[ A ∖ B ]]
+- mots de liaison : ils ont leur place dans la formule, avec un espace de chaque côté : [[ x ∈ A et x ∉ B ]]
+- une formule tient dans une seule paire de [[ ]]. Ne la coupe JAMAIS en deux autour d'un mot : [[ ens(x ∈ E, x ∈ A ]] et [[ x ∉ B) ]] est faux, [[ ens(x ∈ E, x ∈ A et x ∉ B) ]] est juste. Toute parenthèse ouverte se ferme dans la même paire.
 - deux égalités côte à côte se séparent par « ; » : [[ v = g t ; z = {1|2} g t^2 ]]
 - symboles écrits directement : × · ± ≈ ≠ ≤ ≥ → ⇔ ∈ ∞ π Ω µ η ε Δ α β ℤ ℕ ℝ
 - les unités s'écrivent hors des [[ ]], juste après : [[ I = 2 ]] mA

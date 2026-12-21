@@ -6,6 +6,7 @@
   √(x) pour une racine, et non sqrt(x) : [[ √(2) ]], [[ {√(3)|2} ]], [[ √(b^2 − 4ac) ]].
   root(n|x) pour une racine n-ième : [[ root(3|x) ]], [[ root(n|r) ]]. Jamais un module à côté de la barre.
   barre(A) pour un trait sus-jacent : complémentaire [[ barre(A) ]], conjugué [[ barre(z) ]].
+  ens(x ∈ E | condition) pour un ensemble en compréhension : [[ ens(x ∈ ℝ | x > 0) ]].
 
 - Rigueur propre aux mathématiques : quantificateurs corrects, hypothèses complètes, cas particuliers (0, entiers négatifs, division par zéro), réciproques distinguées des implications.
 

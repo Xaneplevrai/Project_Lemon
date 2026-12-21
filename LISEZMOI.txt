@@ -1,4 +1,4 @@
-LEMON v2.7.1 — site de fiches de révision (tout en HTML)
+LEMON v2.8 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -282,7 +282,7 @@ prompts/tronc-leger.txt    les mêmes, réécrites court, pour une IA plus faibl
 prompts/matiere-*.txt      ce qui est propre à chaque matière, en deux versions
 prompts/memo.txt           le prompt du mémo
 prompts/fiche.txt          l’ancien prompt unique, gardé pour mémoire (v2.5)
-prompts-v2.6.html          la page qui compare les prompts assemblés
+prompts-v2.8.html          la page qui compare les prompts assemblés
 integrer_prompts.py   recopie les prompts dans index.html après modification
 maths-1-….pdf à maths-8-….pdf   les huit leçons de maths de la bibliothèque
 info-1-….pdf à info-5-….pdf     les cinq chapitres d’informatique

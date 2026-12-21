@@ -96,7 +96,9 @@ Dans le texte : « la dérivée [[ f^'(x) ]] s'annule en [[ 0 ]] ».
   √(x) pour une racine : [[ √(2) ]], [[ {√(3)|2} ]]. abs(x) pour une valeur absolue.
   ens(a, b, c) pour un ensemble en extension : [[ ens(0, 1, 2) ]] donne {0, 1, 2}.
   binom(n|k) pour un coefficient binomial, root(n|x) pour une racine n-ième, barre(A) pour un trait sus-jacent.
-  Les lettres grecques par leur nom : alpha, beta, pi, theta, Delta, Omega.
+  Les lettres grecques : ω, π, Δ, ou leur nom entouré d'espaces : [[ L omega ]], jamais « Lomega ».
+  « Privé de » s'écrit ∖ et non \ : [[ A ∖ B ]]. Un mot de liaison garde ses espaces : [[ x ∈ A et x ∉ B ]].
+  Ne coupe jamais une formule en deux paires de [[ ]] : toute parenthèse ouverte se ferme dans la même paire.
   Les signes par leur caractère : ≤ ≥ ≠ ≈ ∈ ∞ → × ÷ ±
 Si tu ne sais pas écrire une formule dans cette notation, écris-la en LaTeX entre les
 doubles crochets : [[ \frac{1}{2} ]], [[ \sqrt{x} ]], [[ x^{2} ]]. Le site traduit.

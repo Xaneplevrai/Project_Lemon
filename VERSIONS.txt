@@ -1,3 +1,44 @@
+v2.8 — 21 décembre 2026
+=======================
+Les formules se lisent : espaces, barres, alphabet grec.
+
+FORMULES
+— Les espaces comptent : « sup A », « 2 sin x », « ∀ x ∈ A, x ≤ M » respirent.
+— Les mots (et, ou, avec, sous-groupe de…) s'écrivent en texte droit, espacés.
+— Le trait du complémentaire, du conjugué ou de la négation est tracé sur toute
+  l'expression : barre(A ∪ B). z̄ et B̄ tapés directement marchent aussi.
+— « Privé de » : ∖ s'affiche toujours. Un \ est traduit au lieu de disparaître.
+— Alphabet grec : omega, Delta… ou la lettre elle-même ; « Lomega » donne Lω.
+— Ensembles : {0 ; 1} après ∈ garde ses accolades ; {x ∈ E | x > 0} est reconnu.
+— Modules dans une fraction, {|z||z'|} : lus correctement. abs(x) est reconnu.
+
+FORMULES CLÉS, REFAITES
+— Parenthèses et barres montent à la hauteur des fractions ; la racine ne touche
+  plus l'exposant ; les bornes passent sous lim, sup, max.
+— Une formule trop large se replie à une équivalence ou entre deux égalités,
+  au lieu de rapetisser.
+
+INTERFACE
+— « Alphabet grec et symboles », à l'étape 2 : on tape, on clique, on voit la
+  formule en direct, on la copie.
+
+LECTURE DES RÉPONSES D'IA
+— LaTeX : \omega donnait « omega », c'est réglé ; \setminus, \overline, \bar,
+  \ddot, \{ \}, \iff, \land… sont traduits.
+— Une formule coupée en deux [[ ]] autour d'un mot est recollée.
+— Un antislash simple dans une formule JSON ("\frac") ne casse plus la lecture.
+
+PAGES
+— Les étiquettes restées seules en bas de page : 50 avant, 0 après, sur les
+  dix-huit PDF. La v2.7.1 annonçait ce réglage, mais il ne fonctionnait pas.
+— Un numéro de partie n'est plus coupé entre deux pages.
+— Une longue suite d'égalités dans une phrase passe à la ligne.
+
+FICHES ET PROMPTS
+— Fiche 6 : trois formules coupées en deux réparées. Fiches 6 et 8 : ∖ partout.
+— Les prompts expliquent le grec, barre(...), ∖, les mots, et interdisent de
+  couper une formule.
+
 v2.7.1 — 18 décembre 2026
 =========================
 Mise à la page : plus rien ne déborde, plus rien ne saute une page pour rien.

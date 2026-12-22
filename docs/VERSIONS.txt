@@ -1,3 +1,32 @@
+v2.11 — 22 décembre 2026
+========================
+Des prompts sans contradictions, et une réparation qui ne touche que ce qui est faux.
+
+LES RÈGLES COMMUNES
+— Nouveau fichier prompts/regles-communes.txt : bloc de code, JSON, notation des formules,
+  LaTeX et gras n'y sont écrits qu'une fois, pour tous les prompts.
+
+LES CONTRADICTIONS RETIRÉES
+— Le prompt complet demandait encore, dans sa vérification finale, « aucune mise en forme
+  dans les textes », alors que le gras est obligatoire.
+— Le LaTeX était interdit dans le premier prompt et accepté dans le deuxième : il est
+  partout accepté en dernier recours, mémo compris.
+— « Aucun retour à la ligne » ne visait pas le code, qui en a besoin : c'est précisé.
+— Version légère : la rubrique « confondre » était dans l'exemple de physique sans être
+  décrite ; l'Express interdisait les exemples tout en en montrant un ; l'Approfondi
+  laissait ajouter des remarques absentes de la leçon.
+— Chimie : un renvoi menait à la mauvaise section.
+
+LA RÉPARATION CIBLÉE
+— Chaque défaut nomme son passage, et l'IA ne renvoie que ces passages.
+— Le site refuse une correction qui touche un bon passage ou qui ne règle rien.
+— Elle vaut aussi pour l'entraînement et pour le mémo.
+— Si le JSON est illisible, un bouton copie la demande à envoyer à l'IA.
+
+AUSSI
+— Quand il reste des défauts, le panneau reste ouvert : avant, il se repliait et cachait
+  la liste et le bouton de réparation.
+
 v2.10.3 — 22 décembre 2026
 ==========================
 — Le niveau Approfondi est de nouveau disponible avec une IA plus légère, pour le cours et

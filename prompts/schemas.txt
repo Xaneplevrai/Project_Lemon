@@ -1,4 +1,4 @@
-## LE DERNIER PROMPT : LES SCHÉMAS (v2.9)
+## LE DERNIER PROMPT : LES SCHÉMAS (v2.11)
 ## Le site le fabrique après lecture de la fiche. Il prend le bloc TRONC, y met les schémas
 ## que la fiche réclame ({{DEMANDES}}) et la documentation de ces types-là seulement ({{DOCS}}).
 ## Un bloc par type de schéma : pour en corriger un, corrige son bloc, puis lance
@@ -13,7 +13,7 @@ Si la leçon est plus haut dans cette conversation, elle fait foi. Sinon, le tex
 =======================================
 1. CE QUE TU RENDS
 =======================================
-UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et rien autour. Sans ce bloc, la messagerie affiche le dessin au lieu de son code, et il est perdu à la copie. Ne renvoie pas la fiche.
+{{COMMUN SORTIE}} Sans ce bloc, la messagerie affiche le dessin au lieu de son code, et il est perdu à la copie. Ne renvoie pas la fiche.
 
 {"fiche":{{TITRE_JSON}},
  "schemas":[
@@ -40,7 +40,7 @@ UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et 
 =======================================
 4. AVANT DE RÉPONDRE, VÉRIFIE
 =======================================
-- Le JSON est valide : guillemets doubles, aucune virgule finale. Il y a {{NOMBRE_ENTREES}}.
+- {{COMMUN JSON}} Il y a {{NOMBRE_ENTREES}}.
 - Chaque "type" est celui qui est demandé, chaque "pour" est un identifiant de la section 3.
 - Chaque valeur a été relue dans le texte de l'élément.
 @@@ FIN @@@

@@ -1,4 +1,4 @@
-## LE DEUXIÈME PROMPT : L'ENTRAÎNEMENT (v2.10)
+## LE DEUXIÈME PROMPT : L'ENTRAÎNEMENT (v2.11)
 ## Le site le fabrique après lecture du cours. Il prend le bloc TRONC, y met le bloc du niveau
 ## ({{NIVEAU_BLOC}}), celui de la matière ({{MATIERE}}), les types de schémas de la matière
 ## ({{TYPES}}, lus dans matiere-*.txt) et la liste des éléments déjà écrits ({{COURS}}).
@@ -14,7 +14,7 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
 =======================================
 1. CE QUE TU RENDS
 =======================================
-UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et rien autour. Ne renvoie pas le cours.
+{{COMMUN SORTIE}} Ne renvoie pas le cours.
 
 {"fiche":{{TITRE_JSON}},
  "entrainement":[
@@ -50,17 +50,19 @@ UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et 
 =======================================
 4. L'ÉCRITURE
 =======================================
-- Toute formule, même un seul symbole, se met entre [[ et ]] : fraction {a|b}, indice u_n ou v_(n+1), exposant x^2 ou e^(2x), racine √(x), vecteur vec(F), trait barre(A), ensemble ens(0, 1), « privé de » ∖, lettres grecques par leur caractère. Une formule tient dans une seule paire de [[ ]]. Si tu ne sais pas l'écrire ainsi, le LaTeX est accepté à l'intérieur.
+- {{COMMUN JSON}}
+- Toute formule, même un seul symbole, se met entre [[ et ]] :
+{{COMMUN NOTATION COURTE}}
+{{COMMUN LATEX}}
 - Les unités s'écrivent hors des [[ ]] : [[ U = 9 ]] V.
-- Le gras est obligatoire : dans chaque texte de plus de deux lignes, encadre de ** ** les mots qui décident (l'hypothèse utilisée, l'argument clé, le résultat). Des groupes de quelques mots, pas la phrase entière, jamais dans une formule.
-- Un texte ne contient aucun retour à la ligne.
+- {{COMMUN GRAS COURT}}
 - Si un dessin aiderait, ne le trace pas, réclame-le sur l'entrée concernée : "schema_voulu": {"type":"…","montre":"40 mots au plus, avec toutes les valeurs, sans [[ ]]"}. Une dernière demande s'en occupera.
 {{TYPES}}
 
 =======================================
 5. AVANT DE RÉPONDRE, VÉRIFIE
 =======================================
-- Le JSON est valide : guillemets doubles, aucune virgule finale.
+- Le JSON est valide, dans son bloc de code.
 - Chaque "pour" et chaque "section" est un identifiant de la section 6.
 - Chaque calcul a été refait. Aucun énoncé du cours n'a été recopié.
 - Toutes les formules sont entre [[ ]].
@@ -106,7 +108,7 @@ Volume. La justesse passe avant la quantité : écris moins d'entrées si tu n'e
 @@@ FIN @@@
 
 @@@ MATHS @@@
-- En mathématiques : hypothèses vérifiées avant d'appliquer un théorème, cas particuliers (0, division par zéro), réciproque distinguée de l'implication. Coefficient binomial : binom(n|k). Racine n-ième : root(n|x).
+- En mathématiques : hypothèses vérifiées avant d'appliquer un théorème, cas particuliers (0, division par zéro), réciproque distinguée de l'implication.
 @@@ FIN @@@
 
 @@@ PHYSIQUE @@@
@@ -119,5 +121,5 @@ Volume. La justesse passe avant la quantité : écris moins d'entrées si tu n'e
 
 @@@ INFO @@@
 - En informatique : bornes d'indices, cas de base, code qui tourne tel quel. Un nom de fonction ou un bout de code se met entre accents graves, jamais entre [[ ]] : `len(L)`. La complexité est une formule : [[ O(n) ]].
-- Pour un programme entier, ajoute une entrée {"pour":"e7","type":"code","langage":"python","titre":"somme(n)","code":"def somme(n):\n    …","sortie":">>> somme(5)\n15"}. Les sauts de ligne s'écrivent \n, l'indentation compte, sans [[ ]]. Corrige ainsi un exercice de programmation.
+- Pour un programme entier, ajoute une entrée {"pour":"e7","type":"code","langage":"python","titre":"somme(n)","code":"def somme(n):\n    …","sortie":">>> somme(5)\n15"}. L'indentation compte, et le code s'écrit sans [[ ]]. Corrige ainsi un exercice de programmation.
 @@@ FIN @@@

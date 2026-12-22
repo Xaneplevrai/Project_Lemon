@@ -17,6 +17,9 @@ En électricité, sept dessins sont déjà prêts. S'il en convient un, mets son
 @@@ LEGER @@@
 - Rigueur : unités partout, formules homogènes, domaine de validité des modèles.
 
+- confondre : deux notions voisines en vis-à-vis. "gauche" et "droite" ont chacun "titre" et "texte".
+  {"type":"confondre","titre":"","gauche":{"titre":"","texte":""},"droite":{"titre":"","texte":""}}
+
 LES UNITÉS font partie du résultat : [[ 9,81 ]] m·s⁻² et non [[ 9,81 ]]. Une loi vectorielle garde ses flèches : vec(P) = m vec(g).
 
 LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.

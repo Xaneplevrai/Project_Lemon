@@ -8,8 +8,7 @@
   "titre" nomme la fonction avec sa signature, "sortie" montre un appel et son résultat, "lignes":true numérote (utile si le texte renvoie à une ligne précise).
   Au plus 26 lignes et 64 caractères par ligne : une fiche montre la fonction qui compte, pas un fichier entier. Commente seulement ce qui ne se devine pas.
 
-=======================================
-7 bis. SI LA LEÇON EST DE L'INFORMATIQUE
+CE QUE DEVIENT LA LEÇON
 - "matiere" vaut "informatique".
 - Toute notion qui s'écrit en code s'écrit en code : une methode décrit la démarche, une rubrique "code" donne le programme. Ne décris pas en douze lignes de prose ce qu'une fonction de huit lignes dit mieux.
 - Le pseudo-code du cours se garde en "langage":"pseudo" ; sa traduction Python se met dans un deuxième bloc, en "langage":"python". Les deux côte à côte valent mieux qu'un long commentaire.

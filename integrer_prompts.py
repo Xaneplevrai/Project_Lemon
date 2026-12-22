@@ -12,6 +12,11 @@ Ce premier prompt écrit le cours. Deux autres sont fabriqués après lecture de
 
     entrainement.txt    exemples, démonstrations, exercices, pièges, auto-test
     schemas.txt         un bloc par type de schéma ; seuls les types réclamés partent
+    reparation.txt      ce qu'on demande à l'IA quand un passage est faux
+
+Les règles que tous partagent (bloc de code, JSON, formules, gras) sont dans un seul fichier :
+
+    regles-communes.txt   {{COMMUN GRAS}} dans un prompt reçoit le bloc GRAS de ce fichier
 
 Le tronc contient {{MATIERE}} (où le module de la matière vient s'insérer),
 {{IDENTITE}} (le bloc du niveau), {{NIVEAU}}, {{PROFONDEUR}} et {{NOM_MATIERE}}.
@@ -30,9 +35,11 @@ PAGE = ICI / "index.html"
 TRONCS = [("TroncComplet", "tronc-complet.txt"), ("TroncLeger", "tronc-leger.txt")]
 MATIERES = [("Maths", "matiere-maths.txt"), ("Physique", "matiere-physique.txt"),
             ("Chimie", "matiere-chimie.txt"), ("Info", "matiere-info.txt")]
+COMMUN = ("Commun", "regles-communes.txt")
+REPARATION = ("Reparation", "reparation.txt")
 SCHEMAS = ("Schemas", "schemas.txt")
 ENTRAINEMENT = ("Entrainement", "entrainement.txt")
-FICHIERS = TRONCS + MATIERES + [("Memo", "memo.txt"), ENTRAINEMENT, SCHEMAS]
+FICHIERS = [COMMUN] + TRONCS + MATIERES + [("Memo", "memo.txt"), ENTRAINEMENT, SCHEMAS, REPARATION]
 
 DEBUT, FIN = "<!-- PROMPTS:DEBUT -->", "<!-- PROMPTS:FIN -->"
 
@@ -50,7 +57,7 @@ def blocs_fermes(texte, nom):
 
 
 def main():
-    blocs = []
+    blocs, communs = [], []
     for cle, nom in FICHIERS:
         chemin = ICI / "prompts" / nom
         if not chemin.exists():
@@ -61,8 +68,13 @@ def main():
 
         marques = blocs_fermes(texte, nom)
         utile = "\n".join(l for l in texte.split("\n") if not l.startswith("##"))
+        if (cle, nom) == COMMUN:
+            communs = marques
+        for m in re.findall(r"\{\{COMMUN ([^}]*)\}\}", utile):
+            if m not in communs:
+                sys.exit(f"{nom} : {{{{COMMUN {m}}}}} ne correspond à aucun bloc de {COMMUN[1]}.")
         if (cle, nom) in TRONCS:
-            attendus = ["NIVEAU 1", "NIVEAU 2"] + (["NIVEAU 3"] if cle == "TroncComplet" else [])
+            attendus = ["NIVEAU 1", "NIVEAU 2", "NIVEAU 3"]
             manque = [m for m in attendus if m not in marques]
             if manque:
                 sys.exit(f"{nom} : bloc « @@@ {manque[0]} @@@ » introuvable.")
@@ -88,6 +100,11 @@ def main():
             for gabarit in ("{{DOCS}}", "{{DEMANDES}}", "{{TITRE}}"):
                 if gabarit not in utile:
                     sys.exit(f"{nom} : {gabarit} manque, le site ne saurait pas quoi y mettre.")
+
+        if (cle, nom) == REPARATION:
+            for bloc in ("CIBLE", "ENTIER", "ILLISIBLE"):
+                if bloc not in marques:
+                    sys.exit(f"{nom} : bloc « @@@ {bloc} @@@ » introuvable.")
 
         blocs.append(f'<script id="prompt{cle}" type="text/plain">\n{texte}\n</script>')
 

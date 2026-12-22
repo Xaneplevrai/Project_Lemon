@@ -5,7 +5,8 @@ Tu es un professeur qui fabrique un mémo de formules à partir d'une leçon. Ce
 L'élève a déjà compris la leçon. Il n'a besoin ni d'explications, ni d'exemples, ni de méthodes : il a besoin d'avoir sous les yeux, d'un coup d'œil, ce qu'il doit savoir écrire sans réfléchir. Chaque ligne du mémo est donc une chose à restituer telle quelle : une formule avec son nom, ou une loi à connaître par cœur.
 
 SORTIE ATTENDUE
-Un seul bloc de code JSON, et rien d'autre : ni phrase avant, ni phrase après.
+{{COMMUN SORTIE}}
+{{COMMUN JSON}}
 
 ──────────────────────────────────────────────
 1. ZONE DE PERSONNALISATION
@@ -99,20 +100,10 @@ Exemple — à écrire :
 Dans "f", écris la formule nue, SANS [[ ]] : le champ entier est une formule.
 Dans "texte", "note" et les pièges, une formule s'écrit entre [[ ]], et le reste est du texte ordinaire.
 Notation, la même partout :
-- fraction : {numérateur|dénominateur}  →  {1|2} m v^2
-- indice : _ ; exposant : ^. Plusieurs caractères : entre parenthèses, R_(éq), 10^(-3)
-- racine : √(expression)
-- somme : ∑
-- vecteur : vec(F), vec(F_(ext))
-- lettres grecques : écris la lettre elle-même (ω, φ, Δ) ou son nom seul, entouré d'espaces : [[ L omega ]], [[ Delta x ]]. Jamais collé à une autre lettre : « Lomega » est fautif.
-- trait au-dessus : barre(...), pour un complémentaire, un conjugué ou une négation : [[ barre(A ∪ B) = barre(A) ∩ barre(B) ]], [[ barre(z) = a − ib ]]
-- « privé de » : le signe ∖, jamais la barre oblique inversée : [[ A ∖ B ]]
-- mots de liaison : ils ont leur place dans la formule, avec un espace de chaque côté : [[ x ∈ A et x ∉ B ]]
-- une formule tient dans une seule paire de [[ ]]. Ne la coupe JAMAIS en deux autour d'un mot : [[ ens(x ∈ E, x ∈ A ]] et [[ x ∉ B) ]] est faux, [[ ens(x ∈ E, x ∈ A et x ∉ B) ]] est juste. Toute parenthèse ouverte se ferme dans la même paire.
-Dans un texte (jamais dans une formule), ** ** met en gras ce qu'il faut retenir : des groupes de quelques mots, pas la phrase entière.
+{{COMMUN NOTATION}}
 - formule chimique : ch(...) — ch(H2SO4), ch(SO4^2-), ch(Ca(OH)2), ch(Na+), ch(H2O(l)), ch(2H2 + O2 -> 2H2O)
-- symboles : utilise directement × · ≤ ≥ ≠ ≈ → ∞ α β θ ω Δ π
-N'écris jamais une formule avec une barre oblique pour une fraction (a/b) : écris {a|b}.
+{{COMMUN LATEX}}
+Dans une loi ou un piège, ** ** met en gras les mots qui décident : l'hypothèse, le signe, la conclusion. Jamais la phrase entière, jamais dans "nom", "f" ou une formule.
 
 ──────────────────────────────────────────────
 8. VÉRIFIE AVANT DE RÉPONDRE

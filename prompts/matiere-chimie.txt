@@ -1,7 +1,7 @@
 @@@ COMPLET @@@
 - Rigueur propre à la chimie : équations équilibrées, états physiques, conditions de réaction, mécanismes quand la leçon les donne.
 
-- equation : une équation chimique ou une réaction, encadrée et centrée. Écrite en notation chimique (section 8), SANS [[ ]].
+- equation : une équation chimique ou une réaction, encadrée et centrée. Écrite en notation chimique (décrite plus bas), SANS [[ ]].
   {"type":"equation","titre":"Énergie réticulaire","eq":["M(s) -> M(g)","M_aX_b(s) -> aM^(b+)(g) + bX^(a-)(g)"],"note":"facultative, 8 mots au plus"}
   "eq" accepte une chaîne ou une liste de lignes (3 au plus). Réserve-la aux équations qu'on doit savoir écrire.
 - seuils : un critère chiffré qui décide d'un cas, tracé en bande graduée. Pour tout énoncé de la forme « si tel rapport est entre … et …, alors … ».

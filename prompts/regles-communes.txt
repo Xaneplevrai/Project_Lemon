@@ -1,0 +1,60 @@
+## LES RÈGLES COMMUNES À TOUS LES PROMPTS (v2.11)
+## Un bloc par règle. Partout où un prompt contient {{COMMUN NOM}}, le site met le bloc NOM.
+## Une règle se corrige donc ici, une seule fois, puis : python integrer_prompts.py
+## Avant d'ajouter une règle dans un prompt, vérifie qu'aucun bloc d'ici ne dit déjà
+## la même chose, ou le contraire.
+
+@@@ SORTIE @@@
+UN objet JSON valide, dans UN SEUL bloc de code (```json au début, ``` à la fin), et rien autour : ni phrase avant, ni phrase après.
+@@@ FIN @@@
+
+@@@ JSON @@@
+JSON strict : guillemets doubles, aucune virgule finale, aucun commentaire. Dans un texte, un guillemet double est précédé d'une barre oblique inversée, et il n'y a aucun retour à la ligne. Seuls "code" et "sortie" ont plusieurs lignes : le saut s'y écrit \n.
+@@@ FIN @@@
+
+@@@ GRAS @@@
+LE GRAS EST OBLIGATOIRE. Encadre de ** ** ce qu'il faut retenir à l'intérieur d'un texte : **tableau trié**, **la borne de droite est exclue**. Un texte de plus de deux lignes sans aucun gras est un texte où le lecteur ne sait pas quoi regarder.
+Ce qui se met en gras :
+- dans une definition, le mot défini à sa première apparition, et la condition sans laquelle la définition tombe ;
+- dans une propriete, l'hypothèse qui doit être vérifiée et la conclusion qu'on en tire ;
+- dans une methode, le geste décisif de l'étape ;
+- dans un piège ou une remarque, le mot qui change tout.
+Il n'y a pas de nombre maximum. Une seule règle : des groupes de quelques mots, pas la phrase entière, pas un titre. L'"explication" peut s'en passer. Le gras peut entourer une formule ou du code entier, jamais se placer à l'intérieur.
+@@@ FIN @@@
+
+@@@ GRAS COURT @@@
+Le gras est OBLIGATOIRE dans les énoncés, les méthodes, les exemples et les pièges : mets entre **deux étoiles** les mots qui décident (le mot défini, l'hypothèse, la conclusion, le geste décisif). Pas de nombre maximum : des groupes de quelques mots, pas la phrase entière, jamais à l'intérieur d'une formule.
+@@@ FIN @@@
+
+@@@ LATEX @@@
+Emploie cette notation. Si, et seulement si, tu ne sais pas y écrire une formule, écris-la en LaTeX au même endroit : le site la traduit.
+@@@ FIN @@@
+
+@@@ NOTATION @@@
+- fraction : {numérateur|dénominateur}, imbriquable, jamais a/b. Exemple : [[ U_2 = {R_2|R_1 + R_2} · E ]]
+- indice : _ suivi d'un caractère, ou de plusieurs entre parenthèses : R_1, R_(éq), U_(AB)
+- exposant : ^ de la même façon : I^2, 10^(−6)
+- somme : ∑ avec ses bornes : [[ ∑_(k=1)^(n) E_k ]]
+- racine : √(expression)
+- vecteur : vec(...) place une flèche au-dessus : [[ ∑ vec(F_(ext)) = m vec(a) ]]. Une loi vectorielle s'écrit avec ses flèches : les oublier en fait une égalité fausse.
+- lettres grecques : écris la lettre elle-même (ω, φ, Δ) ou son nom seul, entouré d'espaces : [[ L omega ]], [[ Delta x ]]. Jamais collé à une autre lettre : « Lomega » est fautif.
+- trait au-dessus : barre(...), pour un complémentaire, un conjugué ou une négation : [[ barre(A ∪ B) = barre(A) ∩ barre(B) ]], [[ barre(z) = a − ib ]]
+- « privé de » : le signe ∖, jamais la barre oblique inversée : [[ A ∖ B ]]
+- mots de liaison : ils ont leur place dans la formule, avec un espace de chaque côté : [[ x ∈ A et x ∉ B ]]
+- une formule tient dans une seule paire de [[ ]]. Ne la coupe JAMAIS en deux autour d'un mot : [[ ens(x ∈ E, x ∈ A ]] et [[ x ∉ B) ]] est faux, [[ ens(x ∈ E, x ∈ A et x ∉ B) ]] est juste. Toute parenthèse ouverte se ferme dans la même paire.
+- deux égalités côte à côte se séparent par « ; » : [[ v = g t ; z = {1|2} g t^2 ]]
+- symboles écrits directement : × · ± ≈ ≠ ≤ ≥ → ⇔ ∈ ∞ π Ω µ η ε Δ α β ℤ ℕ ℝ
+@@@ FIN @@@
+
+@@@ NOTATION COURTE @@@
+- ^ pour l'exposant : [[ x^2 ]], [[ e^(2x) ]] — les parenthèses groupent.
+- _ pour l'indice : [[ u_n ]], [[ v_(n+1) ]]
+- {a|b} pour une fraction, jamais a/b : [[ {1|2} ]], [[ {x+1|x-1} ]]
+- √(x) pour une racine : [[ √(2) ]], [[ {√(3)|2} ]]. abs(x) pour une valeur absolue. vec(F) pour un vecteur.
+- ens(a, b, c) pour un ensemble en extension : [[ ens(0, 1, 2) ]] donne {0, 1, 2}.
+- binom(n|k) pour un coefficient binomial, root(n|x) pour une racine n-ième, barre(A) pour un trait sus-jacent.
+- Les lettres grecques : ω, π, Δ, ou leur nom entouré d'espaces : [[ L omega ]], jamais « Lomega ».
+- « Privé de » s'écrit ∖ et non \ : [[ A ∖ B ]]. Un mot de liaison garde ses espaces : [[ x ∈ A et x ∉ B ]].
+- Ne coupe jamais une formule en deux paires de [[ ]] : toute parenthèse ouverte se ferme dans la même paire.
+- Les signes par leur caractère : ≤ ≥ ≠ ≈ ∈ ∞ → × ÷ ±
+@@@ FIN @@@

@@ -1,4 +1,4 @@
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.10)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.11)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Même rôle que tronc-complet.txt, mais écrit pour une IA moins puissante :
@@ -12,9 +12,9 @@ PROMPT LEMON — FICHE DE RÉVISION, NIVEAU {{NIVEAU}}
 =======================================
 1. CE QUE TU DOIS RENDRE
 =======================================
-Tu reçois une leçon {{NOM_MATIERE}} en section 8. Tu rends UN objet JSON, et rien d'autre.
-Il est dans UN SEUL bloc de code : ```json au début, ``` à la fin. Pas une ligne avant, pas une ligne après, pas de commentaire.
+Tu reçois une leçon {{NOM_MATIERE}} en section 8. Tu rends {{COMMUN SORTIE}}
 Dans le bloc, le texte commence par { et se termine par }.
+{{COMMUN JSON}}
 
 Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
 
@@ -62,9 +62,7 @@ Une fiche n'est pas un résumé : c'est ce qu'on relit la veille.
  - Si la leçon contient une erreur claire, corrige-la en silence, sans la signaler.
  - Écris en français, au présent, sans « nous allons voir » ni « il est important de noter ».
  - La rigueur propre à ta matière est en section 6.
- - Le gras est OBLIGATOIRE dans chaque définition, propriété, méthode et piège : mets entre
-   **deux étoiles** le mot défini, l'hypothèse, la conclusion, le geste décisif.
-   Des groupes de quelques mots, pas la phrase entière.
+ - {{COMMUN GRAS COURT}}
 
 =======================================
 5. LES RUBRIQUES
@@ -92,24 +90,14 @@ Rien d'autre. Un "type" inconnu fait rejeter la fiche.
 Toute formule, même un seul symbole, se met entre doubles crochets : [[ ... ]].
 Dans le texte : « la dérivée [[ f^'(x) ]] s'annule en [[ 0 ]] ».
 À l'intérieur, écris :
-  ^ pour l'exposant : [[ x^2 ]], [[ e^(2x) ]] — les parenthèses groupent.
-  _ pour l'indice : [[ u_n ]], [[ v_(n+1) ]]
-  {a|b} pour une fraction : [[ {1|2} ]], [[ {x+1|x-1} ]]
-  √(x) pour une racine : [[ √(2) ]], [[ {√(3)|2} ]]. abs(x) pour une valeur absolue.
-  ens(a, b, c) pour un ensemble en extension : [[ ens(0, 1, 2) ]] donne {0, 1, 2}.
-  binom(n|k) pour un coefficient binomial, root(n|x) pour une racine n-ième, barre(A) pour un trait sus-jacent.
-  Les lettres grecques : ω, π, Δ, ou leur nom entouré d'espaces : [[ L omega ]], jamais « Lomega ».
-  « Privé de » s'écrit ∖ et non \ : [[ A ∖ B ]]. Un mot de liaison garde ses espaces : [[ x ∈ A et x ∉ B ]].
-  Ne coupe jamais une formule en deux paires de [[ ]] : toute parenthèse ouverte se ferme dans la même paire.
-  Les signes par leur caractère : ≤ ≥ ≠ ≈ ∈ ∞ → × ÷ ±
-Si tu ne sais pas écrire une formule dans cette notation, écris-la en LaTeX entre les
-doubles crochets : [[ \frac{1}{2} ]], [[ \sqrt{x} ]], [[ x^{2} ]]. Le site traduit.
+{{COMMUN NOTATION COURTE}}
+{{COMMUN LATEX}}
 Ce qui est interdit, c'est la formule en texte nu, hors des doubles crochets.
 
 =======================================
 8. LA LEÇON
 =======================================
-Voici la leçon à traiter. Rends le JSON, et rien d'autre.
+Voici la leçon à traiter. Rends le bloc de code JSON, et rien d'autre.
 
 [colle ta leçon ici]
 
@@ -125,7 +113,8 @@ Voici la leçon à traiter. Rends le JSON, et rien d'autre.
 @@@ NIVEAU 1 @@@
 Express — 10 à 14 éléments en tout, 2 ou 3 sections.
 Rubriques autorisées : definition, propriete, formule_cle, methode, tableau, et celles de la
-section 6. Pas d'exemple, pas de remarque : ce niveau ne montre que la matière.
+section 6, sauf confondre. Pas d'exemple, pas de remarque : ce niveau ne montre que la matière.
+Le modèle de la section 6 en contient peut-être : imite sa forme, pas ce choix.
 "niveau" vaut 1 pour tous les éléments.
 "essentiel" : 2 phrases. "pieges" : 1. "autotest" : 2 questions.
 Objectif : une page imprimée. Si tu hésites à garder un élément, jette-le.
@@ -154,6 +143,6 @@ C'est la fiche d'un devoir difficile. Aucun résultat important de la leçon ne 
  - "explication" : 2 phrases. La première dit l'idée, la seconde à quoi le résultat sert.
  - methode : 4 à 6 étapes, avec la raison de l'étape quand elle n'est pas évidente.
  - remarque : 2 à 5 dans la fiche, sur ce qui trompe : hypothèse indispensable, réciproque
-   fausse, cas limite. Seulement si la leçon le dit ou si tu en es certain.
+   fausse, cas limite. Seulement ce que la leçon dit.
 Un exemple court seulement pour une notion difficile : 4 au plus dans toute la fiche.
 @@@ FIN @@@

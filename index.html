@@ -373,6 +373,7 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 .paper .eqcl small{display:block;color:var(--mu);font-size:12.5px;margin-top:3px}
 .paper math.ch,.paper .ch{white-space:nowrap}
 
+.etat .bilan{color:#2e7d4f;margin-bottom:8px}.etat .bilan ul{color:var(--gris,#5f6368)}
 /* ---- Le gras : simplement plus appuyé et plus foncé ---- */
 .paper strong.imp{font-weight:700;color:#0e1218}
 
@@ -716,7 +717,7 @@ body.fige{overflow:hidden}
       </div>
     </details>
 
-    <p class="version">Lemon v2.10.3 · 22 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
+    <p class="version">Lemon v2.11 · 22 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
@@ -880,8 +881,70 @@ body.fige{overflow:hidden}
 </script>
 
 <!-- PROMPTS:DEBUT -->
+<script id="promptCommun" type="text/plain">
+## LES RÈGLES COMMUNES À TOUS LES PROMPTS (v2.11)
+## Un bloc par règle. Partout où un prompt contient {{COMMUN NOM}}, le site met le bloc NOM.
+## Une règle se corrige donc ici, une seule fois, puis : python integrer_prompts.py
+## Avant d'ajouter une règle dans un prompt, vérifie qu'aucun bloc d'ici ne dit déjà
+## la même chose, ou le contraire.
+
+@@@ SORTIE @@@
+UN objet JSON valide, dans UN SEUL bloc de code (```json au début, ``` à la fin), et rien autour : ni phrase avant, ni phrase après.
+@@@ FIN @@@
+
+@@@ JSON @@@
+JSON strict : guillemets doubles, aucune virgule finale, aucun commentaire. Dans un texte, un guillemet double est précédé d'une barre oblique inversée, et il n'y a aucun retour à la ligne. Seuls "code" et "sortie" ont plusieurs lignes : le saut s'y écrit \n.
+@@@ FIN @@@
+
+@@@ GRAS @@@
+LE GRAS EST OBLIGATOIRE. Encadre de ** ** ce qu'il faut retenir à l'intérieur d'un texte : **tableau trié**, **la borne de droite est exclue**. Un texte de plus de deux lignes sans aucun gras est un texte où le lecteur ne sait pas quoi regarder.
+Ce qui se met en gras :
+- dans une definition, le mot défini à sa première apparition, et la condition sans laquelle la définition tombe ;
+- dans une propriete, l'hypothèse qui doit être vérifiée et la conclusion qu'on en tire ;
+- dans une methode, le geste décisif de l'étape ;
+- dans un piège ou une remarque, le mot qui change tout.
+Il n'y a pas de nombre maximum. Une seule règle : des groupes de quelques mots, pas la phrase entière, pas un titre. L'"explication" peut s'en passer. Le gras peut entourer une formule ou du code entier, jamais se placer à l'intérieur.
+@@@ FIN @@@
+
+@@@ GRAS COURT @@@
+Le gras est OBLIGATOIRE dans les énoncés, les méthodes, les exemples et les pièges : mets entre **deux étoiles** les mots qui décident (le mot défini, l'hypothèse, la conclusion, le geste décisif). Pas de nombre maximum : des groupes de quelques mots, pas la phrase entière, jamais à l'intérieur d'une formule.
+@@@ FIN @@@
+
+@@@ LATEX @@@
+Emploie cette notation. Si, et seulement si, tu ne sais pas y écrire une formule, écris-la en LaTeX au même endroit : le site la traduit.
+@@@ FIN @@@
+
+@@@ NOTATION @@@
+- fraction : {numérateur|dénominateur}, imbriquable, jamais a/b. Exemple : [[ U_2 = {R_2|R_1 + R_2} · E ]]
+- indice : _ suivi d'un caractère, ou de plusieurs entre parenthèses : R_1, R_(éq), U_(AB)
+- exposant : ^ de la même façon : I^2, 10^(−6)
+- somme : ∑ avec ses bornes : [[ ∑_(k=1)^(n) E_k ]]
+- racine : √(expression)
+- vecteur : vec(...) place une flèche au-dessus : [[ ∑ vec(F_(ext)) = m vec(a) ]]. Une loi vectorielle s'écrit avec ses flèches : les oublier en fait une égalité fausse.
+- lettres grecques : écris la lettre elle-même (ω, φ, Δ) ou son nom seul, entouré d'espaces : [[ L omega ]], [[ Delta x ]]. Jamais collé à une autre lettre : « Lomega » est fautif.
+- trait au-dessus : barre(...), pour un complémentaire, un conjugué ou une négation : [[ barre(A ∪ B) = barre(A) ∩ barre(B) ]], [[ barre(z) = a − ib ]]
+- « privé de » : le signe ∖, jamais la barre oblique inversée : [[ A ∖ B ]]
+- mots de liaison : ils ont leur place dans la formule, avec un espace de chaque côté : [[ x ∈ A et x ∉ B ]]
+- une formule tient dans une seule paire de [[ ]]. Ne la coupe JAMAIS en deux autour d'un mot : [[ ens(x ∈ E, x ∈ A ]] et [[ x ∉ B) ]] est faux, [[ ens(x ∈ E, x ∈ A et x ∉ B) ]] est juste. Toute parenthèse ouverte se ferme dans la même paire.
+- deux égalités côte à côte se séparent par « ; » : [[ v = g t ; z = {1|2} g t^2 ]]
+- symboles écrits directement : × · ± ≈ ≠ ≤ ≥ → ⇔ ∈ ∞ π Ω µ η ε Δ α β ℤ ℕ ℝ
+@@@ FIN @@@
+
+@@@ NOTATION COURTE @@@
+- ^ pour l'exposant : [[ x^2 ]], [[ e^(2x) ]] — les parenthèses groupent.
+- _ pour l'indice : [[ u_n ]], [[ v_(n+1) ]]
+- {a|b} pour une fraction, jamais a/b : [[ {1|2} ]], [[ {x+1|x-1} ]]
+- √(x) pour une racine : [[ √(2) ]], [[ {√(3)|2} ]]. abs(x) pour une valeur absolue. vec(F) pour un vecteur.
+- ens(a, b, c) pour un ensemble en extension : [[ ens(0, 1, 2) ]] donne {0, 1, 2}.
+- binom(n|k) pour un coefficient binomial, root(n|x) pour une racine n-ième, barre(A) pour un trait sus-jacent.
+- Les lettres grecques : ω, π, Δ, ou leur nom entouré d'espaces : [[ L omega ]], jamais « Lomega ».
+- « Privé de » s'écrit ∖ et non \ : [[ A ∖ B ]]. Un mot de liaison garde ses espaces : [[ x ∈ A et x ∉ B ]].
+- Ne coupe jamais une formule en deux paires de [[ ]] : toute parenthèse ouverte se ferme dans la même paire.
+- Les signes par leur caractère : ≤ ≥ ≠ ≈ ∈ ∞ → × ÷ ±
+@@@ FIN @@@
+</script>
 <script id="promptTroncComplet" type="text/plain">
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION COMPLÈTE (v2.10)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION COMPLÈTE (v2.11)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Le prompt copié est assemblé par le site à partir de trois morceaux :
@@ -890,6 +953,7 @@ body.fige{overflow:hidden}
 ##  - {{IDENTITE}} reçoit le bloc « @@@ NIVEAU n @@@ » correspondant au niveau.
 ##  - {{NIVEAU}} et {{PROFONDEUR}} reçoivent le nom et le numéro du niveau.
 ##  - {{NOM_MATIERE}} reçoit « de mathématiques », « de physique », etc.
+##  - {{COMMUN …}} reçoit une règle de regles-communes.txt, partagée par tous les prompts.
 ##  - {{ETAPE}} vaut « cours » (l'entraînement viendra dans un second prompt) ou « complet » (Express).
 ## Une règle commune se change ici, une fois. Une règle propre à une matière se change dans
 ## son module. Puis : python integrer_prompts.py
@@ -900,11 +964,11 @@ Remplis la section 2, joins la leçon en section 10, envoie le tout à l'IA.
 =======================================
 1. RÔLE ET SORTIE
 =======================================
-Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie (section 10) et tu en produis une fiche de révision de niveau {{NIVEAU}}, au format JSON. Un programme sans IA (le site Lemon) lit ce JSON et fabrique la fiche : mise en page et couleurs sont son affaire, pas la tienne. Les schémas viendront dans une seconde demande : ici, tu signales seulement ceux qu'il faudrait. La tienne est un contenu exact, bien trié, écrit dans le style que fixe la section 3. La justesse prime sur tout.
+Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie (section 10) et tu en produis une fiche de révision de niveau {{NIVEAU}}, au format JSON. Un programme sans IA (le site Lemon) lit ce JSON et fabrique la fiche : mise en page et couleurs sont son affaire, pas la tienne. La tienne est un contenu exact, bien trié, écrit dans le style que fixe la section 3. Les schémas viendront dans une autre demande : ici, tu signales seulement ceux qu'il faudrait. La justesse prime sur tout.
 
-- Réponds UNIQUEMENT par un objet JSON valide, dans UN SEUL bloc de code (```json au début, ``` à la fin). Aucun texte avant ou après.
-- JSON strict : guillemets doubles, aucune virgule finale, aucun commentaire. Un guillemet double dans un texte est précédé d'une barre oblique inversée. Un texte ne contient aucun retour à la ligne.
-- Tout est rédigé en français, sauf les exemples d'une leçon de langue. Dans les textes, la seule mise en forme est le gras ** **, et il est obligatoire (section 8). Aucun autre markdown, aucun repère comme [Déf] : le programme s'en charge.
+- Tu rends {{COMMUN SORTIE}}
+- {{COMMUN JSON}}
+- Tout est rédigé en français, sauf les exemples d'une leçon de langue. Dans les textes, trois écritures seulement : les formules [[ ]] et le gras ** ** (section 8), et le code entre accents graves. Aucun autre markdown, aucun repère comme [Déf] : le programme s'en charge.
 
 =======================================
 2. PERSONNALISATION (À REMPLIR)
@@ -933,11 +997,11 @@ C'est la seule partie de ce prompt qui change d'un niveau à l'autre. Elle fixe 
 Une fiche n'est pas une recopie de la leçon : elle vaut par ce qu'elle a écarté autant que par ce qu'elle garde. Avant d'écrire, soumets chaque élément aux cinq questions suivantes, et retire-le dès qu'une seule réponse est oui.
 1. Est-il trivial ? Un élève qui suit ce cours le sait déjà, ou le devine en lisant le nom de la notion : une définition reprise telle quelle d'un chapitre antérieur, une notation qui ne fait que nommer un objet évident, un exemple dont le calcul est immédiat.
 2. Est-il répétitif ? Un autre élément de la fiche le dit déjà, ou il n'en est qu'un cas particulier immédiat. Garde le plus général, une seule fois, et fusionne deux éléments que le cours avait séparés mais qui disent la même chose.
-3. Fait-il double emploi avec une autre rubrique ? Une remarque qui redit un piège, un exemple qui refait le calcul d'un autre avec d'autres chiffres, une méthode qui n'est que la propriété réécrite à l'impératif, un tableau qui recopie des éléments déjà écrits au lieu de les remplacer.
-4. Ne sert-il jamais ? Aucun exercice du chapitre ne s'en sert, et aucun piège de ta fiche ne le concerne.
+3. Fait-il double emploi avec une autre rubrique ? Une remarque qui redit un énoncé, un exemple qui refait le calcul d'un autre avec d'autres chiffres, une méthode qui n'est que la propriété réécrite à l'impératif, un tableau qui recopie des éléments déjà écrits au lieu de les remplacer.
+4. Ne sert-il jamais ? Aucun exercice du chapitre ne s'en sert, et on ne s'y trompe pas.
 5. Est-ce du remplissage ? Une phrase d'annonce (« nous allons voir »), un commentaire sur l'importance d'une notion, une transition qui ne dit rien.
 
-Ce tri ne retire JAMAIS une hypothèse, une condition d'application, un cas particulier qui change le résultat, ni un piège. La section 3 dit ce qu'il épargne en plus à ce niveau, et jusqu'où il doit serrer.
+Ce tri ne retire JAMAIS une hypothèse, une condition d'application, un cas particulier qui change le résultat, ni une mise en garde. La section 3 dit ce qu'il épargne en plus à ce niveau, et jusqu'où il doit serrer.
 
 Pas de redite :
 - "explication" reformule, elle ne répète pas : elle traduit le "texte" en mots simples, ou dit à quoi la notion sert et quand on l'emploie. Si elle reprend les mêmes mots dans un autre ordre, réécris-la.
@@ -960,6 +1024,7 @@ Pas de redite :
 
 La rigueur propre à ta matière est en section 6 bis.
 
+=======================================
 6. RUBRIQUES ET SCHÉMAS
 =======================================
 Voici les rubriques communes à toutes les matières ; la section 6 bis ajoute celles qui sont propres à la tienne. N'emploie QUE celles que la section 3 autorise à ce niveau. Chacune est un élément de « elements », avec "id", "type" et "niveau" (valeurs en section 3).
@@ -1003,7 +1068,7 @@ Le site construit seul le plan du chapitre à partir des "titre" de sections : n
 =======================================
 {{MATIERE}}
 
-COMMENT RÉCLAMER UN SCHÉMA. Le contenu d'abord : ici, tu ne dessines rien et tu ne décris aucun tracé. Tu dis seulement où un schéma aiderait, lequel, et ce qu'il montre. Une seconde demande, plus tard, s'occupera du tracé.
+COMMENT RÉCLAMER UN SCHÉMA. Le contenu d'abord : ici, tu ne dessines rien et tu ne décris aucun tracé. Tu dis seulement où un schéma aiderait, lequel, et ce qu'il montre. Une autre demande, plus tard, s'occupera du tracé.
 Le champ "schema_voulu" se met sur l'élément concerné, quel que soit son type : {"type":"…","montre":"…"}.
 - "type" : l'un des types listés juste au-dessus.
 - "montre" : 40 mots au plus, en texte simple, sans [[ ]]. Donne TOUTES les valeurs que le dessin doit porter : fonctions, bornes, nombres, angles, noms des points et des composants. Celui qui tracera ne verra que l'élément et cette phrase.
@@ -1027,33 +1092,15 @@ Le champ "schema_voulu" se met sur l'élément concerné, quel que soit son type
 - "schema_voulu" : facultatif, sur n'importe quel élément (section 6 bis).
 - Le nombre de lignes de « essentiel », de « pieges » et de questions d'« autotest » est fixé par la section 3.
 
-8. FORMULES
 =======================================
-Toute formule s'écrit entre [[ et ]], dans cette notation (jamais de LaTeX, jamais de barre oblique pour une fraction) :
-- fraction : {numérateur|dénominateur}, imbriquable. Exemple : [[ U_2 = {R_2|R_1 + R_2} · E ]]
-- indice : _ suivi d'un caractère, ou de plusieurs entre parenthèses : R_1, R_(éq), U_(AB)
-- exposant : ^ de la même façon : I^2, 10^(−6)
-- somme : ∑ avec ses bornes : [[ ∑_(k=1)^(n) E_k ]]
-- racine : √(expression)
-- vecteur : vec(...) place une flèche au-dessus : [[ ∑ vec(F_(ext)) = m vec(a) ]]. Une loi vectorielle s'écrit avec ses flèches : les oublier en fait une égalité fausse.
-- lettres grecques : écris la lettre elle-même (ω, φ, Δ) ou son nom seul, entouré d'espaces : [[ L omega ]], [[ Delta x ]]. Jamais collé à une autre lettre : « Lomega » est fautif.
-- trait au-dessus : barre(...), pour un complémentaire, un conjugué ou une négation : [[ barre(A ∪ B) = barre(A) ∩ barre(B) ]], [[ barre(z) = a − ib ]]
-- « privé de » : le signe ∖, jamais la barre oblique inversée : [[ A ∖ B ]]
-- mots de liaison : ils ont leur place dans la formule, avec un espace de chaque côté : [[ x ∈ A et x ∉ B ]]
-- une formule tient dans une seule paire de [[ ]]. Ne la coupe JAMAIS en deux autour d'un mot : [[ ens(x ∈ E, x ∈ A ]] et [[ x ∉ B) ]] est faux, [[ ens(x ∈ E, x ∈ A et x ∉ B) ]] est juste. Toute parenthèse ouverte se ferme dans la même paire.
-- deux égalités côte à côte se séparent par « ; » : [[ v = g t ; z = {1|2} g t^2 ]]
-- symboles écrits directement : × · ± ≈ ≠ ≤ ≥ → ⇔ ∈ ∞ π Ω µ η ε Δ α β ℤ ℕ ℝ
+8. FORMULES ET GRAS
+=======================================
+Toute formule s'écrit entre [[ et ]], dans cette notation :
+{{COMMUN NOTATION}}
 - les unités s'écrivent hors des [[ ]], juste après : [[ I = 2 ]] mA
-LE GRAS. Encadre de ** ** ce qu'il faut retenir à l'intérieur d'un texte : **tableau trié**, **la borne de droite est exclue**. Le site le fait ressortir.
-C'est une obligation, pas une option : un texte de plus de deux lignes sans aucun gras est un texte où le lecteur ne sait pas quoi regarder.
-Ce qui se met en gras :
-- dans une definition, le mot défini à sa première apparition, et la condition sans laquelle la définition tombe ;
-- dans une propriete, l'hypothèse qui doit être vérifiée et la conclusion qu'on en tire ;
-- dans une methode, le geste décisif de l'étape, pas toute l'étape ;
-- dans un piège ou une remarque, le mot qui change tout ;
-- dans une explication « Autrement dit… », rien : elle est déjà la version courte.
-N'hésite pas à en mettre : il n'y a pas de nombre maximum. Une seule règle : le gras porte sur les mots qui décident, pas sur la phrase entière ni sur un titre.
-Le gras se met dans le texte courant, jamais dans une formule [[ ]] ni dans du code entre accents graves : il n'y ferait rien.
+{{COMMUN LATEX}}
+
+{{COMMUN GRAS}}
 
 =======================================
 9. VÉRIFIE AVANT DE RÉPONDRE
@@ -1065,7 +1112,8 @@ Le gras se met dans le texte courant, jamais dans une formule [[ ]] ni dans du c
 - Les longueurs de la section 3 sont tenues, sauf là où l'énoncé exact l'imposait.
 - Toutes les formules sont entre [[ ]] dans la notation de la section 8 ; chaque "schema_voulu" a un "type" de la liste et un "montre" qui donne toutes les valeurs.
 - Le tri de la section 4 a été fait ; aucune "explication" ne répète son "texte" ; « essentiel » ne recopie aucun énoncé.
-- Aucune erreur de la leçon n'a été reprise, aucun repère ni mise en forme dans les textes.
+- Aucune erreur de la leçon n'a été reprise, aucun repère comme [Déf] n'est resté dans les textes.
+- Chaque énoncé, chaque méthode et chaque piège a son passage en gras.
 - Les vérifications propres au niveau, en fin de section 3, sont faites.
 
 =======================================
@@ -1155,7 +1203,7 @@ Longueurs et exigences :
 @@@ FIN @@@
 </script>
 <script id="promptTroncLeger" type="text/plain">
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.10)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.11)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Même rôle que tronc-complet.txt, mais écrit pour une IA moins puissante :
@@ -1169,9 +1217,9 @@ PROMPT LEMON — FICHE DE RÉVISION, NIVEAU {{NIVEAU}}
 =======================================
 1. CE QUE TU DOIS RENDRE
 =======================================
-Tu reçois une leçon {{NOM_MATIERE}} en section 8. Tu rends UN objet JSON, et rien d'autre.
-Il est dans UN SEUL bloc de code : ```json au début, ``` à la fin. Pas une ligne avant, pas une ligne après, pas de commentaire.
+Tu reçois une leçon {{NOM_MATIERE}} en section 8. Tu rends {{COMMUN SORTIE}}
 Dans le bloc, le texte commence par { et se termine par }.
+{{COMMUN JSON}}
 
 Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
 
@@ -1219,9 +1267,7 @@ Une fiche n'est pas un résumé : c'est ce qu'on relit la veille.
  - Si la leçon contient une erreur claire, corrige-la en silence, sans la signaler.
  - Écris en français, au présent, sans « nous allons voir » ni « il est important de noter ».
  - La rigueur propre à ta matière est en section 6.
- - Le gras est OBLIGATOIRE dans chaque définition, propriété, méthode et piège : mets entre
-   **deux étoiles** le mot défini, l'hypothèse, la conclusion, le geste décisif.
-   Des groupes de quelques mots, pas la phrase entière.
+ - {{COMMUN GRAS COURT}}
 
 =======================================
 5. LES RUBRIQUES
@@ -1249,24 +1295,14 @@ Rien d'autre. Un "type" inconnu fait rejeter la fiche.
 Toute formule, même un seul symbole, se met entre doubles crochets : [[ ... ]].
 Dans le texte : « la dérivée [[ f^'(x) ]] s'annule en [[ 0 ]] ».
 À l'intérieur, écris :
-  ^ pour l'exposant : [[ x^2 ]], [[ e^(2x) ]] — les parenthèses groupent.
-  _ pour l'indice : [[ u_n ]], [[ v_(n+1) ]]
-  {a|b} pour une fraction : [[ {1|2} ]], [[ {x+1|x-1} ]]
-  √(x) pour une racine : [[ √(2) ]], [[ {√(3)|2} ]]. abs(x) pour une valeur absolue.
-  ens(a, b, c) pour un ensemble en extension : [[ ens(0, 1, 2) ]] donne {0, 1, 2}.
-  binom(n|k) pour un coefficient binomial, root(n|x) pour une racine n-ième, barre(A) pour un trait sus-jacent.
-  Les lettres grecques : ω, π, Δ, ou leur nom entouré d'espaces : [[ L omega ]], jamais « Lomega ».
-  « Privé de » s'écrit ∖ et non \ : [[ A ∖ B ]]. Un mot de liaison garde ses espaces : [[ x ∈ A et x ∉ B ]].
-  Ne coupe jamais une formule en deux paires de [[ ]] : toute parenthèse ouverte se ferme dans la même paire.
-  Les signes par leur caractère : ≤ ≥ ≠ ≈ ∈ ∞ → × ÷ ±
-Si tu ne sais pas écrire une formule dans cette notation, écris-la en LaTeX entre les
-doubles crochets : [[ \frac{1}{2} ]], [[ \sqrt{x} ]], [[ x^{2} ]]. Le site traduit.
+{{COMMUN NOTATION COURTE}}
+{{COMMUN LATEX}}
 Ce qui est interdit, c'est la formule en texte nu, hors des doubles crochets.
 
 =======================================
 8. LA LEÇON
 =======================================
-Voici la leçon à traiter. Rends le JSON, et rien d'autre.
+Voici la leçon à traiter. Rends le bloc de code JSON, et rien d'autre.
 
 [colle ta leçon ici]
 
@@ -1282,7 +1318,8 @@ Voici la leçon à traiter. Rends le JSON, et rien d'autre.
 @@@ NIVEAU 1 @@@
 Express — 10 à 14 éléments en tout, 2 ou 3 sections.
 Rubriques autorisées : definition, propriete, formule_cle, methode, tableau, et celles de la
-section 6. Pas d'exemple, pas de remarque : ce niveau ne montre que la matière.
+section 6, sauf confondre. Pas d'exemple, pas de remarque : ce niveau ne montre que la matière.
+Le modèle de la section 6 en contient peut-être : imite sa forme, pas ce choix.
 "niveau" vaut 1 pour tous les éléments.
 "essentiel" : 2 phrases. "pieges" : 1. "autotest" : 2 questions.
 Objectif : une page imprimée. Si tu hésites à garder un élément, jette-le.
@@ -1311,7 +1348,7 @@ C'est la fiche d'un devoir difficile. Aucun résultat important de la leçon ne 
  - "explication" : 2 phrases. La première dit l'idée, la seconde à quoi le résultat sert.
  - methode : 4 à 6 étapes, avec la raison de l'étape quand elle n'est pas évidente.
  - remarque : 2 à 5 dans la fiche, sur ce qui trompe : hypothèse indispensable, réciproque
-   fausse, cas limite. Seulement si la leçon le dit ou si tu en es certain.
+   fausse, cas limite. Seulement ce que la leçon dit.
 Un exemple court seulement pour une notion difficile : 4 au plus dans toute la fiche.
 @@@ FIN @@@
 </script>
@@ -1323,7 +1360,6 @@ Un exemple court seulement pour une notion difficile : 4 au plus dans toute la f
   binom(n|k) pour un coefficient binomial : [[ binom(n|k) ]] donne n au-dessus de k entre parenthèses.
   √(x) pour une racine, et non sqrt(x) : [[ √(2) ]], [[ {√(3)|2} ]], [[ √(b^2 − 4ac) ]].
   root(n|x) pour une racine n-ième : [[ root(3|x) ]], [[ root(n|r) ]]. Jamais un module à côté de la barre.
-  barre(A) pour un trait sus-jacent : complémentaire [[ barre(A) ]], conjugué [[ barre(z) ]].
   ens(x ∈ E | condition) pour un ensemble en compréhension : [[ ens(x ∈ ℝ | x > 0) ]].
 
 - Rigueur propre aux mathématiques : quantificateurs corrects, hypothèses complètes, cas particuliers (0, entiers négatifs, division par zéro), réciproques distinguées des implications.
@@ -1399,6 +1435,9 @@ En électricité, sept dessins sont déjà prêts. S'il en convient un, mets son
 @@@ LEGER @@@
 - Rigueur : unités partout, formules homogènes, domaine de validité des modèles.
 
+- confondre : deux notions voisines en vis-à-vis. "gauche" et "droite" ont chacun "titre" et "texte".
+  {"type":"confondre","titre":"","gauche":{"titre":"","texte":""},"droite":{"titre":"","texte":""}}
+
 LES UNITÉS font partie du résultat : [[ 9,81 ]] m·s⁻² et non [[ 9,81 ]]. Une loi vectorielle garde ses flèches : vec(P) = m vec(g).
 
 LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
@@ -1444,7 +1483,7 @@ Sur la Lune, g vaut environ 1,62 m·s⁻² : une masse de 70 kg y pèse 113 N au
 @@@ COMPLET @@@
 - Rigueur propre à la chimie : équations équilibrées, états physiques, conditions de réaction, mécanismes quand la leçon les donne.
 
-- equation : une équation chimique ou une réaction, encadrée et centrée. Écrite en notation chimique (section 8), SANS [[ ]].
+- equation : une équation chimique ou une réaction, encadrée et centrée. Écrite en notation chimique (décrite plus bas), SANS [[ ]].
   {"type":"equation","titre":"Énergie réticulaire","eq":["M(s) -> M(g)","M_aX_b(s) -> aM^(b+)(g) + bX^(a-)(g)"],"note":"facultative, 8 mots au plus"}
   "eq" accepte une chaîne ou une liste de lignes (3 au plus). Réserve-la aux équations qu'on doit savoir écrire.
 - seuils : un critère chiffré qui décide d'un cas, tracé en bande graduée. Pour tout énoncé de la forme « si tel rapport est entre … et …, alors … ».
@@ -1541,8 +1580,7 @@ deux liaisons et porte deux doublets non liants ; les deux hydrogènes ont chacu
   "titre" nomme la fonction avec sa signature, "sortie" montre un appel et son résultat, "lignes":true numérote (utile si le texte renvoie à une ligne précise).
   Au plus 26 lignes et 64 caractères par ligne : une fiche montre la fonction qui compte, pas un fichier entier. Commente seulement ce qui ne se devine pas.
 
-=======================================
-7 bis. SI LA LEÇON EST DE L'INFORMATIQUE
+CE QUE DEVIENT LA LEÇON
 - "matiere" vaut "informatique".
 - Toute notion qui s'écrit en code s'écrit en code : une methode décrit la démarche, une rubrique "code" donne le programme. Ne décris pas en douze lignes de prose ce qu'une fonction de huit lignes dit mieux.
 - Le pseudo-code du cours se garde en "langage":"pseudo" ; sa traduction Python se met dans un deuxième bloc, en "langage":"python". Les deux côte à côte valent mieux qu'un long commentaire.
@@ -1614,7 +1652,8 @@ Tu es un professeur qui fabrique un mémo de formules à partir d'une leçon. Ce
 L'élève a déjà compris la leçon. Il n'a besoin ni d'explications, ni d'exemples, ni de méthodes : il a besoin d'avoir sous les yeux, d'un coup d'œil, ce qu'il doit savoir écrire sans réfléchir. Chaque ligne du mémo est donc une chose à restituer telle quelle : une formule avec son nom, ou une loi à connaître par cœur.
 
 SORTIE ATTENDUE
-Un seul bloc de code JSON, et rien d'autre : ni phrase avant, ni phrase après.
+{{COMMUN SORTIE}}
+{{COMMUN JSON}}
 
 ──────────────────────────────────────────────
 1. ZONE DE PERSONNALISATION
@@ -1708,20 +1747,10 @@ Exemple — à écrire :
 Dans "f", écris la formule nue, SANS [[ ]] : le champ entier est une formule.
 Dans "texte", "note" et les pièges, une formule s'écrit entre [[ ]], et le reste est du texte ordinaire.
 Notation, la même partout :
-- fraction : {numérateur|dénominateur}  →  {1|2} m v^2
-- indice : _ ; exposant : ^. Plusieurs caractères : entre parenthèses, R_(éq), 10^(-3)
-- racine : √(expression)
-- somme : ∑
-- vecteur : vec(F), vec(F_(ext))
-- lettres grecques : écris la lettre elle-même (ω, φ, Δ) ou son nom seul, entouré d'espaces : [[ L omega ]], [[ Delta x ]]. Jamais collé à une autre lettre : « Lomega » est fautif.
-- trait au-dessus : barre(...), pour un complémentaire, un conjugué ou une négation : [[ barre(A ∪ B) = barre(A) ∩ barre(B) ]], [[ barre(z) = a − ib ]]
-- « privé de » : le signe ∖, jamais la barre oblique inversée : [[ A ∖ B ]]
-- mots de liaison : ils ont leur place dans la formule, avec un espace de chaque côté : [[ x ∈ A et x ∉ B ]]
-- une formule tient dans une seule paire de [[ ]]. Ne la coupe JAMAIS en deux autour d'un mot : [[ ens(x ∈ E, x ∈ A ]] et [[ x ∉ B) ]] est faux, [[ ens(x ∈ E, x ∈ A et x ∉ B) ]] est juste. Toute parenthèse ouverte se ferme dans la même paire.
-Dans un texte (jamais dans une formule), ** ** met en gras ce qu'il faut retenir : des groupes de quelques mots, pas la phrase entière.
+{{COMMUN NOTATION}}
 - formule chimique : ch(...) — ch(H2SO4), ch(SO4^2-), ch(Ca(OH)2), ch(Na+), ch(H2O(l)), ch(2H2 + O2 -> 2H2O)
-- symboles : utilise directement × · ≤ ≥ ≠ ≈ → ∞ α β θ ω Δ π
-N'écris jamais une formule avec une barre oblique pour une fraction (a/b) : écris {a|b}.
+{{COMMUN LATEX}}
+Dans une loi ou un piège, ** ** met en gras les mots qui décident : l'hypothèse, le signe, la conclusion. Jamais la phrase entière, jamais dans "nom", "f" ou une formule.
 
 ──────────────────────────────────────────────
 8. VÉRIFIE AVANT DE RÉPONDRE
@@ -1740,7 +1769,7 @@ N'écris jamais une formule avec une barre oblique pour une fraction (a/b) : éc
 [Colle ici le texte de la leçon, ou joins le fichier.]
 </script>
 <script id="promptEntrainement" type="text/plain">
-## LE DEUXIÈME PROMPT : L'ENTRAÎNEMENT (v2.10)
+## LE DEUXIÈME PROMPT : L'ENTRAÎNEMENT (v2.11)
 ## Le site le fabrique après lecture du cours. Il prend le bloc TRONC, y met le bloc du niveau
 ## ({{NIVEAU_BLOC}}), celui de la matière ({{MATIERE}}), les types de schémas de la matière
 ## ({{TYPES}}, lus dans matiere-*.txt) et la liste des éléments déjà écrits ({{COURS}}).
@@ -1756,7 +1785,7 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
 =======================================
 1. CE QUE TU RENDS
 =======================================
-UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et rien autour. Ne renvoie pas le cours.
+{{COMMUN SORTIE}} Ne renvoie pas le cours.
 
 {"fiche":{{TITRE_JSON}},
  "entrainement":[
@@ -1792,17 +1821,19 @@ UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et 
 =======================================
 4. L'ÉCRITURE
 =======================================
-- Toute formule, même un seul symbole, se met entre [[ et ]] : fraction {a|b}, indice u_n ou v_(n+1), exposant x^2 ou e^(2x), racine √(x), vecteur vec(F), trait barre(A), ensemble ens(0, 1), « privé de » ∖, lettres grecques par leur caractère. Une formule tient dans une seule paire de [[ ]]. Si tu ne sais pas l'écrire ainsi, le LaTeX est accepté à l'intérieur.
+- {{COMMUN JSON}}
+- Toute formule, même un seul symbole, se met entre [[ et ]] :
+{{COMMUN NOTATION COURTE}}
+{{COMMUN LATEX}}
 - Les unités s'écrivent hors des [[ ]] : [[ U = 9 ]] V.
-- Le gras est obligatoire : dans chaque texte de plus de deux lignes, encadre de ** ** les mots qui décident (l'hypothèse utilisée, l'argument clé, le résultat). Des groupes de quelques mots, pas la phrase entière, jamais dans une formule.
-- Un texte ne contient aucun retour à la ligne.
+- {{COMMUN GRAS COURT}}
 - Si un dessin aiderait, ne le trace pas, réclame-le sur l'entrée concernée : "schema_voulu": {"type":"…","montre":"40 mots au plus, avec toutes les valeurs, sans [[ ]]"}. Une dernière demande s'en occupera.
 {{TYPES}}
 
 =======================================
 5. AVANT DE RÉPONDRE, VÉRIFIE
 =======================================
-- Le JSON est valide : guillemets doubles, aucune virgule finale.
+- Le JSON est valide, dans son bloc de code.
 - Chaque "pour" et chaque "section" est un identifiant de la section 6.
 - Chaque calcul a été refait. Aucun énoncé du cours n'a été recopié.
 - Toutes les formules sont entre [[ ]].
@@ -1848,7 +1879,7 @@ Volume. La justesse passe avant la quantité : écris moins d'entrées si tu n'e
 @@@ FIN @@@
 
 @@@ MATHS @@@
-- En mathématiques : hypothèses vérifiées avant d'appliquer un théorème, cas particuliers (0, division par zéro), réciproque distinguée de l'implication. Coefficient binomial : binom(n|k). Racine n-ième : root(n|x).
+- En mathématiques : hypothèses vérifiées avant d'appliquer un théorème, cas particuliers (0, division par zéro), réciproque distinguée de l'implication.
 @@@ FIN @@@
 
 @@@ PHYSIQUE @@@
@@ -1861,11 +1892,11 @@ Volume. La justesse passe avant la quantité : écris moins d'entrées si tu n'e
 
 @@@ INFO @@@
 - En informatique : bornes d'indices, cas de base, code qui tourne tel quel. Un nom de fonction ou un bout de code se met entre accents graves, jamais entre [[ ]] : `len(L)`. La complexité est une formule : [[ O(n) ]].
-- Pour un programme entier, ajoute une entrée {"pour":"e7","type":"code","langage":"python","titre":"somme(n)","code":"def somme(n):\n    …","sortie":">>> somme(5)\n15"}. Les sauts de ligne s'écrivent \n, l'indentation compte, sans [[ ]]. Corrige ainsi un exercice de programmation.
+- Pour un programme entier, ajoute une entrée {"pour":"e7","type":"code","langage":"python","titre":"somme(n)","code":"def somme(n):\n    …","sortie":">>> somme(5)\n15"}. L'indentation compte, et le code s'écrit sans [[ ]]. Corrige ainsi un exercice de programmation.
 @@@ FIN @@@
 </script>
 <script id="promptSchemas" type="text/plain">
-## LE DERNIER PROMPT : LES SCHÉMAS (v2.9)
+## LE DERNIER PROMPT : LES SCHÉMAS (v2.11)
 ## Le site le fabrique après lecture de la fiche. Il prend le bloc TRONC, y met les schémas
 ## que la fiche réclame ({{DEMANDES}}) et la documentation de ces types-là seulement ({{DOCS}}).
 ## Un bloc par type de schéma : pour en corriger un, corrige son bloc, puis lance
@@ -1880,7 +1911,7 @@ Si la leçon est plus haut dans cette conversation, elle fait foi. Sinon, le tex
 =======================================
 1. CE QUE TU RENDS
 =======================================
-UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et rien autour. Sans ce bloc, la messagerie affiche le dessin au lieu de son code, et il est perdu à la copie. Ne renvoie pas la fiche.
+{{COMMUN SORTIE}} Sans ce bloc, la messagerie affiche le dessin au lieu de son code, et il est perdu à la copie. Ne renvoie pas la fiche.
 
 {"fiche":{{TITRE_JSON}},
  "schemas":[
@@ -1907,7 +1938,7 @@ UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et 
 =======================================
 4. AVANT DE RÉPONDRE, VÉRIFIE
 =======================================
-- Le JSON est valide : guillemets doubles, aucune virgule finale. Il y a {{NOMBRE_ENTREES}}.
+- {{COMMUN JSON}} Il y a {{NOMBRE_ENTREES}}.
 - Chaque "type" est celui qui est demandé, chaque "pour" est un identifiant de la section 3.
 - Chaque valeur a été relue dans le texte de l'élément.
 @@@ FIN @@@
@@ -2061,6 +2092,67 @@ NOTATION DES EXPRESSIONS. Dans "f", "x" et "y", une expression s'écrit en notat
   {"pour":"e4","svg":"<svg viewBox='0 0 200 120'>…</svg>"}
   Un seul élément <svg>, viewBox d'environ 200 sur 120 ; uniquement path, line, circle, ellipse, rect, polygon, polyline, text et g. Attributs entre apostrophes. Aucun script, aucun attribut style, aucune image extérieure. Des textes de 11 unités, à distance des traits. Il sera affiché avec la mention « à vérifier ».
   Si l'un des types décrits plus haut convient finalement, sers-t'en plutôt : il sera plus net.
+@@@ FIN @@@
+</script>
+<script id="promptReparation" type="text/plain">
+## LES DEMANDES DE CORRECTION (v2.11)
+## CIBLE     : des passages précis sont faux. L'IA ne renvoie qu'eux, le site les remet à leur place.
+## ENTIER    : le défaut touche la structure du JSON, il faut tout redemander.
+## ILLISIBLE : le JSON ne se lit pas du tout.
+## Le site remplit {{TITRE}}, {{PASSAGES}}, {{DEFAUTS}}… Les lignes en ## ne partent pas dans l'IA.
+
+@@@ CIBLE @@@
+PROMPT LEMON — CORRIGER {{NOMBRE}}
+
+La fiche « {{TITRE}} » est enregistrée. Elle est bonne, sauf {{NOMBRE}} : tu trouveras le détail en section 3. Ne corrige que cela. Ne renvoie pas le reste de la fiche : il serait ignoré.
+
+1. CE QUE TU RENDS
+{{COMMUN SORTIE}}
+
+{"fiche":{{TITRE_JSON}},
+ "corrections":[
+   {"remplace":"e5","par":{ … }},
+   {"remplace":"e9","impossible":"la raison, en une phrase"}
+ ]}
+
+- Une entrée par passage. "remplace" recopie son nom, à la lettre.
+- "par" : le passage entier, corrigé, avec les mêmes champs. Si le passage actuel est un simple texte, "par" est un texte.
+- Corrige seulement le défaut signalé : même contenu, même titre, mêmes valeurs.
+- N'invente rien. Si tu ne peux pas corriger sans inventer, mets "impossible" au lieu de "par".
+
+2. L'ÉCRITURE
+{{COMMUN JSON}}
+Toute formule, même un seul symbole, se met entre [[ et ]], sauf dans les champs "f" et "eq", qui sont déjà des formules :
+{{COMMUN NOTATION COURTE}}
+{{COMMUN LATEX}}
+Le code s'écrit sans [[ ]] ; dans une phrase, il se met entre accents graves.
+{{TYPES}}
+
+3. À CORRIGER
+{{PASSAGES}}
+@@@ FIN @@@
+
+@@@ ENTIER @@@
+Ta réponse précédente est presque bonne, mais le programme qui la lit a relevé {{NOMBRE}}. Corrige-la et renvoie-la en entier.
+{{COMMUN SORTIE}}
+
+DÉFAUTS RELEVÉS
+{{DEFAUTS}}
+
+EN CORRIGEANT
+- Ne change rien d'autre : garde le même contenu, les mêmes titres, les mêmes identifiants.
+- N'ajoute aucune notion, aucun exemple, aucune valeur qui n'y était pas.
+- Si un défaut vient d'un passage que tu ne sais pas corriger sans inventer, supprime l'élément concerné plutôt que de le remplir au hasard.
+- {{COMMUN JSON}}
+- Toute formule, même un seul symbole, se met entre [[ et ]]. {{COMMUN LATEX}}
+@@@ FIN @@@
+
+@@@ ILLISIBLE @@@
+Le programme n'arrive pas à lire ta dernière réponse : {{ERREUR}}
+Renvoie la même réponse en entier, sans rien changer à son contenu, mais bien écrite :
+{{COMMUN SORTIE}}
+{{COMMUN JSON}}
+Vérifie que chaque accolade, chaque crochet et chaque guillemet ouvert est refermé, et que la fin n'est pas coupée.
 @@@ FIN @@@
 </script>
 <!-- PROMPTS:FIN -->
@@ -3715,6 +3807,13 @@ const NOM_MATIERE={maths:"de mathématiques",physique:"de physique",
 const SOURCE_MATIERE={maths:"#promptMaths",physique:"#promptPhysique",
                       chimie:"#promptChimie",info:"#promptInfo"};
 const sansService=t=>t.split("\n").filter(l=>!l.startsWith("##")).join("\n");
+/* Un fichier de prompt, sans ses notes, avec les règles communes à leur place :
+   {{COMMUN GRAS}} reçoit le bloc GRAS de regles-communes.txt. */
+function lirePrompt(sel){
+  const lire=x=>sansService($(x).textContent.replace(/\r/g,"")).trim();
+  const communs=lire("#promptCommun");
+  return lire(sel).replace(/\{\{COMMUN ([^}]+)\}\}/g,(m,n)=>blocPrompt(communs,n)||m);
+}
 function blocPrompt(t,marque){
   const m=t.match(new RegExp("@@@ "+marque+" @@@\\n([\\s\\S]*?)\\n@@@ FIN @@@"));
   return m?m[1].trim():null;
@@ -3723,10 +3822,9 @@ const sansBlocs=t=>t.replace(/\n*@@@ [A-ZÉ0-9 ]+ @@@\n[\s\S]*?\n@@@ FIN @@@\n*/
 function assemblerPrompt(matiere,n,densite){
   matiere=SOURCE_MATIERE[matiere]?matiere:"maths";
   densite=densite==="leger"?"leger":"complet";
-  const tronc=sansService($(densite==="complet"?"#promptTroncComplet":"#promptTroncLeger")
-                          .textContent.replace(/\r/g,""));
+  const tronc=lirePrompt(densite==="complet"?"#promptTroncComplet":"#promptTroncLeger");
   const identite=blocPrompt(tronc,"NIVEAU "+n);
-  const module=blocPrompt(sansService($(SOURCE_MATIERE[matiere]).textContent.replace(/\r/g,"")),
+  const module=blocPrompt(lirePrompt(SOURCE_MATIERE[matiere]),
                           densite==="complet"?"COMPLET":"LEGER");
   if(identite===null||module===null)return sansBlocs(tronc);   /* prompt amputé plutôt qu’absent */
   /* Express tient en un prompt. Au-delà, celui-ci n’écrit que le cours : l’exemple que
@@ -4449,6 +4547,7 @@ function reparer(d){
     d.sections=[{id:"s1",titre:d.meta.titre||"1. La leçon",elements:d.elements}];
     delete d.elements;dire("forme","Les éléments n'étaient pas rangés en sections : réunis en une seule.");
   }
+  if(Array.isArray(d.blocs)){convertirLatexPartout(d,rap);return rap;}      /* un mémo */
   if(!Array.isArray(d.sections))return rap;
   for(const l of ["pieges","autotest","points_incertitude"]){
     if(typeof d[l]==="string")d[l]=[{texte:d[l]}];
@@ -4574,7 +4673,7 @@ const schemasManquants=()=>data&&!estMemo(data)?elementsDe(data).filter(schemaMa
 const APPUI_SCHEMA={panneaux:["courbe"],mesomerie:["lewis"],ressort:["forces"]};
 function promptSchemas(){
   const reste=schemasManquants();if(!reste.length)return "";
-  const src=sansService($("#promptSchemas").textContent.replace(/\r/g,""));
+  const src=lirePrompt("#promptSchemas");
   const types=new Set();
   for(const e of reste){const t=e.schema_voulu.type;types.add(t);(APPUI_SCHEMA[t]||[]).forEach(x=>types.add(x));}
   const docs=[];
@@ -4612,10 +4711,10 @@ function devinerEtape(d){
 const direTexte=x=>String(x==null?"":x).replace(/\*\*/g,"").replace(/\s+/g," ").trim();
 function promptEntrainement(){
   const lot=sectionsAEntrainer(data);if(!lot.length)return "";
-  const src=sansService($("#promptEntrainement").textContent.replace(/\r/g,""));
+  const src=lirePrompt("#promptEntrainement");
   const n=data.meta.profondeur>=3?3:2;
   const cle={maths:"maths",physique:"physique",chimie:"chimie",informatique:"info"}[cleMatiere(data.meta.matiere)]||"";
-  const module=cle?blocPrompt(sansService($(SOURCE_MATIERE[cle]).textContent.replace(/\r/g,"")),"COMPLET")||"":"";
+  const module=cle?blocPrompt(lirePrompt(SOURCE_MATIERE[cle]),"COMPLET")||"":"";
   const types=(/Types disponibles :[\s\S]*?(?=\nExemple :)/.exec(module)||["Types disponibles : courbe, axe, tableau de valeurs dessiné, libre."])[0];
   const cours=lot.map(s=>{
     const illustres=new Set(tab(s.elements).filter(e=>e.type==="exemple").map(e=>e.pour));
@@ -4830,7 +4929,8 @@ function majSchemas(){
 function chargerJson(texte){
   let t=String(texte).trim().replace(/^```(?:json)?\s*/,"").replace(/\s*```$/,"");
   /* une liste nue [{"pour":…}] : l’IA a oublié l’enveloppe des schémas */
-  if(/^\[\s*\{\s*"(?:pour|id)"/.test(t))t='{"schemas":'+t.slice(0,t.lastIndexOf("]")+1)+"}";
+  if(/^\[\s*\{\s*"remplace"/.test(t))t='{"corrections":'+t.slice(0,t.lastIndexOf("]")+1)+"}";
+  else if(/^\[\s*\{\s*"(?:pour|id)"/.test(t))t='{"schemas":'+t.slice(0,t.lastIndexOf("]")+1)+"}";
   const a=t.indexOf("{"),b=t.lastIndexOf("}");
   if(a<0||b<0)throw new Error("Aucun objet JSON trouvé dans la réponse.");
   t=t.slice(a,b+1);
@@ -4892,23 +4992,31 @@ function valider(data){
   }
   for(const rub of ["pieges","autotest"]) for(const x of (data[rub]||[]))
     if(!secIds.has(x.section))err.push(`${rub} : section inconnue « ${x.section} ».`);
-  const tout=JSON.stringify(data);
-  if((tout.match(/\[\[/g)||[]).length!==(tout.match(/\]\]/g)||[]).length)
-    err.push("Les délimiteurs de formules [[ ]] ne sont pas équilibrés.");
-  const textes=[...(data.essentiel||[]),...(data.points_incertitude||[])];
-  for(const sec of data.sections) for(const e of (sec.elements||[])){
-    if(e.type==="code")continue;         /* un programme n’est pas de la prose */
-    textes.push(e.texte||"",e.explication||"",e.solution||"",e.titre||"",...(e.etapes||[]),...textesRubrique(e));
+  /* chaque défaut commence par le nom du passage : la réparation ne redemande que lui */
+  const lieux=[];
+  tab(data.essentiel).forEach((t,i)=>lieux.push([`essentiel ${i+1}`,t,[t]]));
+  tab(data.points_incertitude).forEach((t,i)=>lieux.push([`incertitude ${i+1}`,t,[t&&t.texte||t]]));
+  for(const sec of data.sections){
+    lieux.push([`titre ${sec.id}`,sec.titre||"",[]]);
+    for(const e of (sec.elements||[])){
+      if(e.type==="code")continue;         /* un programme n’est pas de la prose */
+      lieux.push([e.id,e,[e.texte||"",e.explication||"",e.solution||"",e.titre||"",...(e.etapes||[]),...textesRubrique(e)]]);
+    }
   }
-  for(const x of (data.pieges||[]))textes.push(x.texte||"");
-  for(const x of (data.autotest||[]))textes.push(x.question||"",x.reponse||"");
+  tab(data.pieges).forEach((x,i)=>lieux.push([`piège ${i+1}`,x,[x.texte||""]]));
+  tab(data.autotest).forEach((x,i)=>lieux.push([`question ${i+1}`,x,[x.question||"",x.reponse||""]]));
   const hors=/[A-Za-zηε]_[A-Za-z0-9(]|\{[^{}]*\|[^{}]*\}/;
-  for(const t of textes){
+  for(const [ou,objet,textes] of lieux){
+   const brut=JSON.stringify(objet)||"";
+   if(brut.split("[[").length!==brut.split("]]").length)
+     err.push(`${ou} : les [[ ]] ne sont pas équilibrés, une formule n’est pas ouverte ou pas refermée.`);
+   for(const t of textes){
     const reste=String(t).replace(/\[\[[\s\S]+?\]\]/g,"").replace(/`[^`\n]+`/g,"");
     const parts=reste.split("**");
     if(parts.length>1&&parts.length%2===0)
-      err.push(`Un ** n’est pas refermé : « ${String(t).slice(0,60)}… ».`);
-    if(hors.test(reste))err.push(`Formule probablement écrite hors de [[ ]] : « ${reste.slice(0,70)} ».`);
+      err.push(`${ou} : un ** n’est pas refermé, dans « ${String(t).slice(0,60)}… ».`);
+    if(hors.test(reste))err.push(`${ou} : formule probablement écrite hors de [[ ]], dans « ${reste.slice(0,70)} ».`);
+   }
   }
   return err;
 }
@@ -4926,9 +5034,9 @@ function validerMemo(d){
   for(const b of d.blocs){
     if(b.id===undefined||ids.has(String(b.id)))err.push(`Identifiant de bloc manquant ou en double : ${b.id}.`);
     ids.add(String(b.id));
-    for(const it of (b.items||[])){
+    for(const [k,it] of (b.items||[]).entries()){
       n++;
-      const qui=`${b.id} · ${it.nom||"entrée sans nom"}`;
+      const qui=`${b.id}-${k+1} : ${it.nom||"entrée sans nom"}`;
       if(!TYPES_MEMO.includes(it.type)){err.push(`${qui} : type « ${it.type} » inconnu (formule, loi ou def).`);continue;}
       if(!it.nom)err.push(`${qui} : « nom » manquant.`);
       if(it.type==="formule"){
@@ -4949,9 +5057,10 @@ function validerMemo(d){
   }
   if(n>30)err.push(`Mémo trop long : ${n} entrées, 30 au plus pour tenir sur une page.`);
   if((d.pieges||[]).length>3)err.push(`${d.pieges.length} pièges : un mémo en garde 3 au plus.`);
-  const tout=JSON.stringify(d);
-  if((tout.match(/\[\[/g)||[]).length!==(tout.match(/\]\]/g)||[]).length)
-    err.push("Les délimiteurs de formules [[ ]] ne sont pas équilibrés.");
+  const juste=(ou,x)=>{const t=JSON.stringify(x)||"";if(t.split("[[").length!==t.split("]]").length)
+    err.push(`${ou} : les [[ ]] ne sont pas équilibrés, une formule n’est pas ouverte ou pas refermée.`);};
+  for(const b of d.blocs)(b.items||[]).forEach((it,k)=>juste(`${b.id}-${k+1}`,it));
+  tab(d.pieges).forEach((x,i)=>juste(`piège ${i+1}`,x));
   return err;
 }
 function entreeMemo(it){
@@ -5596,7 +5705,7 @@ function listerParties(){
   }).join("");
   zone.querySelectorAll("input").forEach(c=>c.addEventListener("change",rendre));
 }
-function afficherEtat(err,titre,applique){
+function afficherEtat(err,titre,applique,bilan){
   const e=$("#etat");
   if(!err){e.className="etat";e.textContent="Aucune leçon chargée.";$("#zoneEnreg").hidden=true;return;}
   $("#zoneEnreg").hidden=false;
@@ -5612,6 +5721,8 @@ function afficherEtat(err,titre,applique){
       (err.length>8?`<li>… et ${err.length-8} autre(s).</li>`:"")+"</ul>"+blocRapport()+
       `<div class="lignebtn"><button class="btn mini" id="btnReparer">Copier un prompt de réparation</button></div>`;
   }
+  if(bilan)e.insertAdjacentHTML("afterbegin",'<div class="bilan">'+(bilan.poses?`<b>✓ ${bilan.poses} passage${bilan.poses>1?"s corrigés":" corrigé"}</b>`:"")
+    +(bilan.notes.length?`<ul>${bilan.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")+"</div>");
   const br=$("#btnReparer");
   if(br)br.addEventListener("click",copierReparation);
 }
@@ -5696,32 +5807,87 @@ function utiliser(obj,texteBrut){
 /* Le prompt de réparation ne redemande pas la fiche : il demande À L'IA de corriger
    SA réponse, en lui donnant la liste exacte des défauts constatés. */
 /* un défaut de l’entraînement cite un identifiant x3 : la 3e entrée de la deuxième réponse */
-const defautsEntrainement=defauts=>defauts.filter(d=>/^(?:s\d+)?x\d+b* :/.test(d));
+/* ---------- La réparation ciblée ----------
+   Un défaut commence par le nom du passage : « e5 : … », « piège 2 : … », « b1-3 : … ».
+   On ne redemande que ces passages, et eux seuls peuvent être modifiés par la réponse. */
+const nomPassage=x=>String(x==null?"":x).normalize("NFD").replace(/[\u0300-\u036f\s"«»]/g,"").toLowerCase();
+function passages(d){
+  const m=new Map(),dans=(nom,liste,i)=>m.set(nomPassage(nom),{nom,lire:()=>liste[i],ecrire:v=>{liste[i]=v;}});
+  if(estMemo(d))tab(d.blocs).forEach(b=>tab(b.items).forEach((x,i)=>dans(`${b.id}-${i+1}`,b.items,i)));
+  else{
+    tab(d.essentiel).forEach((x,i)=>dans(`essentiel ${i+1}`,d.essentiel,i));
+    tab(d.points_incertitude).forEach((x,i)=>dans(`incertitude ${i+1}`,d.points_incertitude,i));
+    tab(d.autotest).forEach((x,i)=>dans(`question ${i+1}`,d.autotest,i));
+    tab(d.sections).forEach(s=>{dans(`titre ${s.id}`,s,"titre");tab(s.elements).forEach((e,i)=>dans(e.id,s.elements,i));});
+  }
+  tab(d.pieges).forEach((x,i)=>dans(`piège ${i+1}`,d.pieges,i));
+  return m;
+}
+function trierDefauts(defauts,d=data){
+  const connus=d?passages(d):new Map(),cibles=new Map(),autres=[];
+  for(const x of defauts){
+    const i=x.indexOf(" : "),k=nomPassage(x.slice(0,Math.max(i,0)));
+    if(i<0||!connus.has(k)){autres.push(x);continue;}
+    if(!cibles.has(k))cibles.set(k,[]);
+    cibles.get(k).push(x.slice(i+3));
+  }
+  return {cibles,autres,connus};
+}
 function promptReparation(defauts){
-  const ent=defautsEntrainement(defauts);
-  if(ent.length&&ent.length===defauts.length)
-    return `Ta réponse « entraînement » est presque bonne, mais le programme qui la lit a relevé `
-      +`${ent.length} défaut${ent.length>1?"s":""}. Corrige-la et renvoie en entier l’objet qui contient "entrainement", `
-      +`"pieges" et "autotest", dans un seul bloc de code (\`\`\`json), et rien d'autre : ni le cours, ni texte autour.\n\nDÉFAUTS RELEVÉS\n`
-      +ent.map((d,i)=>{const k=/x(\d+)/.exec(d)[1];return `${i+1}. Entrée n° ${k} de "entrainement" — ${d.replace(/^[^:]*: /,"")}`;}).join("\n")
-      +`\n\nNe change rien d'autre, et n'invente aucune valeur. Si une entrée ne peut pas être corrigée, supprime-la.`;
-  if(ent.length)defauts=defauts.filter(d=>!ent.includes(d));      /* le cours d’abord ; l’entraînement est conservé */
-  const deux=data&&tab(data.sections).some(x=>x.entrainement==="fait")
-    ?" Si ces passages viennent de ta réponse « entraînement », c’est elle que tu renvoies, pas le cours.":"";
-  return `Ta réponse précédente est presque bonne, mais le programme qui la lit a relevé `
-    +`${defauts.length} défaut${defauts.length>1?"s":""}. Corrige-la et renvoie le JSON entier, `
-    +`corrigé, dans un seul bloc de code (\`\`\`json), et rien d'autre : pas de texte avant, pas de texte après.${deux}\n\n`
-    +`DÉFAUTS RELEVÉS\n`
-    +defauts.map((d,i)=>`${i+1}. ${d}`).join("\n")
-    +`\n\nRÈGLES À RESPECTER EN CORRIGEANT\n`
-    +` - Ne change rien d'autre : garde le même contenu, les mêmes titres, les mêmes identifiants.\n`
-    +` - N'ajoute aucune notion, aucun exemple, aucune valeur qui n'y était pas.\n`
-    +` - Si un défaut vient d'un passage que tu ne sais pas corriger sans inventer, supprime\n`
-    +`   l'élément concerné plutôt que de le remplir au hasard.\n`
-    +` - Toute formule, même un seul symbole, se met entre doubles crochets : [[ x^2 ]].\n`
-    +`   Le LaTeX est accepté à l'intérieur : [[ \\frac{1}{2} ]].\n`
-    +` - Le code et le pseudo-code s'écrivent sans [[ ]] ; le code dans une phrase va entre accents graves.\n`
-    +`\nRends uniquement le JSON corrigé, dans son bloc de code.`;
+  const src=lirePrompt("#promptReparation"),{cibles,autres,connus}=trierDefauts(defauts);
+  const mettre=(bloc,o)=>blocPrompt(src,bloc).replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>o[k]===undefined?m:o[k]).replace(/\n{3,}/g,"\n\n");
+  if(!cibles.size)return mettre("ENTIER",{NOMBRE:`${autres.length} défaut${autres.length>1?"s":""}`,DEFAUTS:autres.map((d,i)=>`${i+1}. ${d}`).join("\n")});
+  const liste=[...cibles].map(([k,l],i)=>{
+    let v=connus.get(k).lire();
+    if(v&&typeof v==="object"){
+      v={...v};delete v.entrainement;delete v.schema_voulu;
+      if(!l.some(x=>/sch[ée]ma|SVG/.test(x))){delete v.schema;delete v.svg;}
+    }
+    return `${i+1}. "remplace": "${connus.get(k).nom}"\n   Défaut : ${l.join(" ")}\n   Actuel : ${JSON.stringify(v)}`;});
+  const n=cibles.size,titre=(data.meta&&data.meta.titre)||"Leçon sans titre";
+  const inconnu=defauts.some(x=>/type (?:inconnu|«)/.test(x));
+  return mettre("CIBLE",{NOMBRE:`${n} passage${n>1?"s":""}`,TITRE:titre,TITRE_JSON:JSON.stringify(titre),PASSAGES:liste.join("\n\n"),
+    TYPES:inconnu?`Valeurs possibles de "type" : ${(estMemo(data)?TYPES_MEMO:TYPES).join(", ")}.`:""}).replace("Le code s'écrit sans",()=>(cleMatiere((data.meta||{}).matiere)==="chimie"?"Une formule chimique s'écrit ch(...) dans les [[ ]] : [[ch(H2SO4)]], [[ch(SO4^2-)]].\n":"")+"Le code s'écrit sans");
+}
+function recevoirCorrections(obj){
+  if(!data)throw new Error("ces corrections portent sur une fiche. Ouvre d’abord la fiche.");
+  if(!memeFiche(obj.fiche,"Ces corrections portent"))return false;
+  const controler=d=>estMemo(d)?validerMemo(d):valider(d);
+  const bilan={poses:0,notes:[]};
+  const attendus=trierDefauts(controler(data)).cibles;
+  let l=obj.corrections;
+  if(!Array.isArray(l))l=Object.entries(l||{}).map(([remplace,par])=>({remplace,par}));
+  for(const x of l){
+    if(!x||typeof x!=="object")continue;
+    const qui=x.remplace||x.id||x.pour,k=nomPassage(qui);
+    if(!attendus.has(k)){bilan.notes.push(`${qui||"Une entrée sans nom"} : pas à corriger, laissé tel quel.`);continue;}
+    if(x.impossible){bilan.notes.push(`${qui} : l’IA ne peut pas le corriger (${String(x.impossible).replace(/[.\s]+$/,"")}).`);continue;}
+    let par=x.par;
+    if(par===undefined){par={...x};delete par.remplace;}
+    /* on essaie sur une copie : la fiche ne change que si le passage va mieux, et rien d’autre plus mal */
+    const essai=JSON.parse(JSON.stringify(data)),lieu=passages(essai).get(k),vieux=lieu.lire();
+    if(vieux&&typeof vieux==="object"){
+      if(typeof par==="string")par={texte:par};
+      const neuf={...vieux,...par};
+      for(const c of ["id","niveau","entrainement","section"])if(vieux[c]!==undefined)neuf[c]=vieux[c];
+      for(const c of Object.keys(neuf))if(neuf[c]===null)delete neuf[c];
+      lieu.ecrire(neuf);
+    }else{
+      if(par&&typeof par==="object")par=par.texte||par.titre;
+      if(typeof par!=="string"||!par.trim()){bilan.notes.push(`${qui} : la correction est vide.`);continue;}
+      lieu.ecrire(par);
+    }
+    const avant=controler(data);reparer(essai);
+    const apres=controler(essai),reste=trierDefauts(apres,essai).cibles.get(k)||[];
+    if(reste.length>=attendus.get(k).length||apres.length>=avant.length){
+      bilan.notes.push(`${qui} : correction refusée, ${reste[0]||"elle abîme un autre passage."}`);continue;}
+    data=essai;bilan.poses++;
+  }
+  derniersDefauts=controler(data);dernierRapport=[];
+  memoriser("lecon",JSON.stringify(data));
+  afficherEtat(derniersDefauts,(data.meta&&data.meta.titre)||"sans titre",null,bilan);
+  rendre();
+  return bilan;
 }
 async function copierReparation(){
   if(!derniersDefauts.length)return;
@@ -5745,6 +5911,12 @@ function lireTexte(txt){
       const lot=recevoirSchemas(obj);
       if(!lot)return;
       if(lot.poses)toast(lot.poses>1?`${lot.poses} schémas posés sur la fiche.`:"Schéma posé sur la fiche.");
+      $("#json").value="";majEtapes(true);return;
+    }
+    if(obj&&obj.corrections&&!obj.sections&&!obj.blocs){   /* la réponse au prompt de réparation */
+      const b=recevoirCorrections(obj);
+      if(!b)return;
+      if(b.poses)toast(b.poses>1?`${b.poses} passages corrigés.`:"Passage corrigé.");
       $("#json").value="";majEtapes(true);return;
     }
     dernierLot=null;
@@ -5786,7 +5958,10 @@ function lireTexte(txt){
     z.innerHTML="⚠ JSON illisible : "+esc(e.message)+
       "<ul><li>Vérifie que tu as copié tout le bloc, de la première accolade à la dernière.</li>"
       +(avait?"<li>La leçon en cours est conservée : tu peux recoller une réponse correcte.</li>":"")
-      +"</ul>";
+      +"</ul>"
+      +(e instanceof SyntaxError?`<div class="lignebtn"><button class="btn mini" id="btnIllisible">Copier une demande de correction</button></div>`:"");
+    if(e instanceof SyntaxError)$("#btnIllisible").addEventListener("click",()=>
+      copierPrompt(blocPrompt(lirePrompt("#promptReparation"),"ILLISIBLE").replace("{{ERREUR}}",()=>e.message),"Demande de correction"));
     $("#zoneEnreg").hidden=!avait;
     majEtapes(false);$("#detColler").open=true;
   }
@@ -5943,7 +6118,7 @@ $("#fichier").addEventListener("change",ev=>{
 $("#btnPrompt").addEventListener("click",async()=>{
   const memo=formatChoisi()==="memo",niveau=profondeurChoisie();
   const mat=matiereChoisie(),dens=densiteChoisie();
-  let txt=memo?$("#promptMemo").textContent.trim():assemblerPrompt(mat,niveau,dens);
+  let txt=memo?lirePrompt("#promptMemo"):assemblerPrompt(mat,niveau,dens);
   try{await navigator.clipboard.writeText(txt);
     const quoi=memo?"Mémo"
       :`${MATIERES.find(m=>m.cle===mat).nom} · ${NOM_NIV[niveau]}${dens==="leger"?" · version légère":""}`;
@@ -6018,7 +6193,9 @@ function majEtapes(replier){
   e2.classList.toggle("fait",charge&&!$("#etat").classList.contains("ko"));
   e3.classList.toggle("fait",false);
   majSchemas();
-  const suite=charge?etapeSuivante():"",reste=!!suite;        /* la fiche attend sa suite */
+  const suite=charge?etapeSuivante():"";
+  /* la fiche attend sa suite, ou il y a quelque chose à lire : le panneau reste ouvert */
+  const reste=!!suite||(charge&&($("#etat").classList.contains("ko")||!!$("#etat .bilan")));
   for(const [el,on] of [[e1,!promptCopie&&!charge],[e2,(promptCopie&&!charge)||reste],[e3,charge&&!reste]])el.classList.toggle("active",on);
   e1.querySelector(".num").textContent=e1.classList.contains("fait")?"✓":"1";
   e2.querySelector(".num").textContent=e2.classList.contains("fait")?"✓":"2";
@@ -6026,8 +6203,8 @@ function majEtapes(replier){
   $("#res1").textContent=memo?"Mémo"
     :`${mt?mt.nom:"Fiche"} · ${NOM_NIV[profondeurChoisie()]}`
      +(densiteChoisie()==="leger"?" · léger":"");
-  $("#res2").textContent=suite==="entrainement"?"entraînement à ajouter":reste?"schémas à tracer":charge?((data.meta&&data.meta.titre)||"leçon chargée"):"";
-  $("#json").placeholder=suite==="entrainement"?"Colle ici la réponse au prompt d’entraînement":reste?"Colle ici la réponse au prompt des schémas":'{ "meta": { "titre": … }, "sections": [ … ] }';
+  $("#res2").textContent=suite==="entrainement"?"entraînement à ajouter":suite?"schémas à tracer":charge&&$("#etat").classList.contains("ko")?"à corriger":charge?((data.meta&&data.meta.titre)||"leçon chargée"):"";
+  $("#json").placeholder=suite==="entrainement"?"Colle ici la réponse au prompt d’entraînement":suite?"Colle ici la réponse au prompt des schémas":reste?"Colle ici la réponse corrigée":'{ "meta": { "titre": … }, "sections": [ … ] }';
   $("#res3").textContent=charge?"":"après la lecture";
   if(replier){
     if(charge){e1.open=false;e2.open=reste;e3.open=!reste;}

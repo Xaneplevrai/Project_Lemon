@@ -1,4 +1,4 @@
-LEMON v2.10.3 — site de fiches de révision (tout en HTML)
+LEMON v2.11 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -91,9 +91,21 @@ Le site redresse tout seul ce qu’il peut sans rien inventer : identifiants
 manquants, niveau absent déduit du type, LaTeX traduit, clôtures ``` retirées
 d’un code, renvois dans le vide, lignes de tableau incomplètes. Un rapport
 dépliable dit exactement ce qui a été corrigé, chaque formule traduite comprise.
-Ce qu’aucun programme ne peut deviner reste signalé, et un bouton copie alors un
-prompt de réparation : il donne à l’IA la liste des défauts, lui demande de
-corriger sa propre réponse, et lui interdit d’ajouter quoi que ce soit.
+Ce qu’aucun programme ne peut deviner reste signalé, avec le nom du passage : « e5 »,
+« piège 2 », « question 3 ». Le bouton « Copier un prompt de réparation » n’envoie à
+l’IA que ces passages. Elle ne renvoie qu’eux, et le site les remet à leur place :
+  - un passage qui n’était pas à corriger ne peut pas être modifié ;
+  - une correction qui ne règle rien, ou qui abîme autre chose, est refusée ;
+  - les schémas et l’entraînement déjà en place sont gardés.
+Si c’est la structure du JSON qui est fausse, le site redemande la réponse entière. Si
+le JSON est illisible, un bouton copie la demande à envoyer à l’IA.
+
+LES RÈGLES COMMUNES
+-------------------
+Le bloc de code, le JSON, la notation des formules et le gras sont écrits une seule fois,
+dans prompts/regles-communes.txt. Dans un prompt, {{COMMUN GRAS}} reçoit le bloc GRAS.
+Pour changer une de ces règles partout, corrige ce fichier, puis lance
+integrer_prompts.py.
 
 UNE LEÇON TRÈS LONGUE
 ---------------------
@@ -316,6 +328,8 @@ prompts/              ce que le site donne à l’IA
   matiere-*.txt       ce qui est propre à chaque matière, en deux versions
   entrainement.txt    le deuxième prompt : exemples, démonstrations, exercices, pièges
   schemas.txt         le dernier prompt : un bloc par type de schéma
+  reparation.txt      les demandes de correction
+  regles-communes.txt les règles partagées par tous les prompts
   memo.txt            le prompt du mémo
   fiche.txt           l’ancien prompt unique, gardé pour mémoire (v2.5)
 

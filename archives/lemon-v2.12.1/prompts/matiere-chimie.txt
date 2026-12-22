@@ -1,0 +1,88 @@
+@@@ COMPLET @@@
+- Rigueur propre à la chimie : équations équilibrées, états physiques, conditions de réaction, mécanismes quand la leçon les donne.
+
+- equation : une équation chimique ou une réaction, encadrée et centrée. Écrite en notation chimique (décrite plus bas), SANS [[ ]].
+  {"type":"equation","titre":"Énergie réticulaire","eq":["M(s) -> M(g)","M_aX_b(s) -> aM^(b+)(g) + bX^(a-)(g)"],"note":"facultative, 8 mots au plus"}
+  "eq" accepte une chaîne ou une liste de lignes (3 au plus). Réserve-la aux équations qu'on doit savoir écrire.
+- seuils : un critère chiffré qui décide d'un cas, tracé en bande graduée. Pour tout énoncé de la forme « si tel rapport est entre … et …, alors … ».
+  {"type":"seuils","grandeur":"[[r/R]] (cation sur anion)","bornes":["0,225","0,414","0,732"],"zones":["pas d'insertion","type ZnS","type NaCℓ","type CsCℓ"],"note":"facultative"}
+  Il y a toujours UNE zone de plus que de bornes, et les bornes vont en croissant. Les zones sont courtes : 5 mots au plus.
+- carte_type : les mêmes champs répétés pour 2 à 4 cas qu'on doit comparer ligne à ligne. Remplace un tableau quand les valeurs sont longues.
+  {"type":"carte_type","titre":"Les structures-types AB","champs":["Réseau des anions","Site du cation","Coordinence"],"cartes":[{"nom":"Type CsCℓ","valeurs":["cubique simple","cubique (tous)","[8-8]"]},{"nom":"Type NaCℓ","valeurs":["cubique faces centrées","octaédrique (tous)","[6-6]"]}]}
+  Chaque carte a exactement autant de "valeurs" que de "champs", dans le même ordre. 3 à 6 champs.
+
+FORMULES CHIMIQUES. Une formule chimique s'écrit ch(...) à l'intérieur des [[ ]] : [[ch(H2SO4)]], [[ch(SO4^2-)]], [[ch(Ca(OH)2)]].
+- les indices s'écrivent collés : ch(H2O) donne H₂O ; un indice littéral prend un souligné : ch(M_aX_b).
+- la charge se colle au symbole : ch(Na+), ch(Cl-), ch(Ca2+), ou avec ^ : ch(SO4^2-), ch(M^(b+)).
+- l'état physique entre parenthèses : ch(H2O(l)), et aussi (s), (g), (aq).
+- les flèches : -> pour une réaction, <=> pour un équilibre, <-> entre deux formes mésomères.
+- le coefficient se met devant, séparé de rien : ch(2H2O -> 2H2 + O2) ; les signes + entre espèces prennent une espace de chaque côté.
+Les symboles d'éléments restent droits, c'est le site qui s'en charge. N'écris JAMAIS une formule chimique en texte nu : « NH_4Cℓ » hors de [[ ]] sera signalé comme une erreur.
+
+Exceptions : le champ "f" d'une formule_cle est déjà une formule (sans [[ ]]) ; le champ "eq" d'une equation est déjà en notation chimique (sans [[ ]] et sans ch).
+
+SCHÉMAS. Types disponibles :
+ · lewis : schéma de Lewis d'une molécule ou d'un ion
+ · mesomerie : formes mésomères et déplacements de doublets
+ · vsepr : géométrie AXnEm en représentation de Cram
+ · cases : cases quantiques d'une configuration électronique
+ · maille : maille cubique CS, CC ou CFC, sites, tangence
+ · orbitales : diagramme d'orbitales d'une molécule diatomique homonucléaire
+ · empilement : couches compactes ABAB ou ABCABC
+ · phase : diagramme de phases (P, T)
+ · courbe : repère et courbes de fonctions
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"lewis","montre":"HNO₃ : N central chargé +, un O double liaison à 2 doublets, un O⁻ à 3 doublets, un O–H à 2 doublets"}
+@@@ FIN @@@
+
+@@@ LEGER @@@
+- Rigueur : équations équilibrées, états physiques, conditions de réaction.
+
+LES FORMULES CHIMIQUES s'écrivent ch(...) à l'intérieur des [[ ]] :
+  [[ch(H2SO4)]] donne H₂SO₄, [[ch(SO4^2-)]] donne SO₄²⁻, [[ch(Na+)]], [[ch(Ca(OH)2)]], [[ch(H2O(l))]].
+  Les indices se collent, la charge se colle au symbole, l'état va entre parenthèses : (s), (l), (g), (aq).
+  Les flèches : -> pour une réaction, <=> pour un équilibre.
+  N'écris JAMAIS une formule chimique en texte nu : « NH4Cl » hors de [[ ]] sera signalé comme une erreur.
+
+- equation : une équation de réaction, encadrée. Le champ "eq" est déjà en notation chimique : ni [[ ]], ni ch.
+  {"type":"equation","titre":"Combustion","eq":"CH4 + 2O2 -> CO2 + 2H2O","note":"facultative"}
+
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+Types disponibles :
+ · lewis : schéma de Lewis d'une molécule ou d'un ion
+ · mesomerie : formes mésomères et déplacements de doublets
+ · vsepr : géométrie AXnEm en représentation de Cram
+ · cases : cases quantiques d'une configuration électronique
+ · maille : maille cubique CS, CC ou CFC, sites, tangence
+ · orbitales : diagramme d'orbitales d'une molécule diatomique homonucléaire
+ · empilement : couches compactes ABAB ou ABCABC
+ · phase : diagramme de phases (P, T)
+ · courbe : repère et courbes de fonctions
+ · libre : tout autre dessin, en dernier recours
+Exemple : "schema_voulu": {"type":"lewis","montre":"HNO₃ : N central chargé +, un O double liaison à 2 doublets, un O⁻ à 3 doublets, un O–H à 2 doublets"}
+
+EXEMPLE COMPLET. Voici une petite leçon, et le JSON qu'elle doit donner. Imite cette forme.
+
+Leçon : « Une liaison covalente résulte de la mise en commun d'une paire d'électrons de valence
+par deux atomes. Chaque atome tend à s'entourer de huit électrons de valence : c'est la règle de
+l'octet, que l'hydrogène remplace par la règle du duet. Dans la molécule d'eau, l'oxygène forme
+deux liaisons et porte deux doublets non liants ; les deux hydrogènes ont chacun un duet. »
+
+{"meta":{"titre":"La liaison covalente","matiere":"chimie","niveau":"","source":"","profondeur":2},
+ "essentiel":["Une liaison covalente, c'est **une paire d'électrons mise en commun**.",
+              "Règle de l'**octet**, sauf l'hydrogène qui suit celle du **duet**."],
+ "sections":[{"id":"s1","titre":"1. La liaison covalente","elements":[
+   {"id":"e1","type":"definition","niveau":1,"titre":"Liaison covalente",
+    "texte":"Liaison résultant de **la mise en commun d'une paire d'électrons de valence** par deux atomes.",
+    "explication":"Autrement dit, deux atomes se partagent deux électrons."},
+   {"id":"e2","type":"propriete","niveau":1,"titre":"Règle de l'octet",
+    "texte":"Chaque atome tend à s'entourer de **huit électrons de valence**. L'hydrogène fait exception et suit la **règle du duet**.",
+    "explication":"Autrement dit, les atomes se lient jusqu'à compléter leur couche externe."},
+   {"id":"e3","type":"exemple","niveau":2,"priorite":1,"pour":"e2",
+    "texte":"Dans [[ch(H2O)]], l'oxygène forme **deux liaisons** et porte **deux doublets non liants** ; chaque hydrogène atteint son duet.",
+    "schema_voulu":{"type":"lewis","montre":"H₂O : O central portant 2 doublets, lié à deux H par des liaisons simples"}}]}],
+ "pieges":[{"section":"s1","texte":"L'hydrogène ne suit **jamais** la règle de l'octet : deux électrons lui suffisent."}],
+ "autotest":[{"section":"s1","question":"Combien de doublets non liants porte l'oxygène dans [[ch(H2O)]] ?",
+              "reponse":"Deux : il forme deux liaisons, ce qui lui laisse quatre électrons non liants."}],
+ "points_incertitude":[]}
+@@@ FIN @@@

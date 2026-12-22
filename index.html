@@ -384,7 +384,10 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
 .paper .corr>div{border-radius:12px;padding:9px 12px;font-size:15px}
 .paper .corr .faux{background:#fbeeea;color:#7d3522}.paper .corr .juste{background:#eaf3ec;color:#2f5a3a}
 .paper .corr b{display:block;font:700 10.5px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.paper .corr .faux math{text-decoration:line-through;text-decoration-color:rgba(125,53,34,.45)}
+/* la copie fausse est barrée d’un bout à l’autre, le trait passe derrière les signes */
+.paper .corr .barre-tout{--tr:rgba(150,62,42,.34);-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(var(--tr),var(--tr)) 0 56%/100% 1px no-repeat}
+.paper .corr .barre-tout code{-webkit-box-decoration-break:clone;box-decoration-break:clone;background-image:linear-gradient(var(--tr),var(--tr));background-position:0 56%;background-size:100% 1px;background-repeat:no-repeat}
 @media (max-width:520px){.paper .corr{grid-template-columns:1fr}}
 /* vrai ou faux : la réponse se dévoile au survol, elle est imprimée en clair */
 .paper .vfl{margin-top:6px}
@@ -599,6 +602,134 @@ body.fige{overflow:hidden}
   .paper .vfl .rep{filter:none;--vf-v:#e4f1e7;--vf-vt:#2f5a3a;--vf-f:#f6e3dc;--vf-ft:#7d3522}
 }
 </style>
+<style id="v3Css">
+/* ================= LA PAGE EN DEUX SECTIONS (v3.0) =================
+   Tout est réservé à l’écran : l’impression garde les règles d’avant. */
+@media screen{
+html,body{height:100%}
+body{background:#e6e3d8;background-attachment:scroll}
+.cadre{position:relative;display:flex;height:calc(100vh - 36px);margin:18px;min-height:480px;border-radius:38px;overflow:hidden;
+  background:radial-gradient(420px 260px at 0 0,#ffe88f,rgba(255,232,143,0)),#f4f0e1;box-shadow:0 30px 60px -44px rgba(70,56,10,.55)}
+.panel.cote{position:relative;top:auto;flex:0 0 376px;display:flex;flex-direction:column;gap:16px;padding:20px 14px 14px 20px;overflow:hidden auto;scrollbar-width:none;
+  background:none;border:0;border-radius:0;box-shadow:none;transition:margin .28s ease,visibility .28s}
+.cote::-webkit-scrollbar{display:none}
+.replie .cote{margin-left:-376px;visibility:hidden}
+.cote>*{flex:none}
+.vue{position:relative;flex:1;min-width:0;background:#fff;border-radius:38px;overflow:hidden}
+.defil{height:100%;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#d9d6ca transparent}
+.poignee{position:absolute;left:-1px;top:50%;margin-top:-86px;width:27px;height:172px;padding:0;border:0;background:none;z-index:6}
+.poignee svg{display:block}.poignee i{position:absolute;left:8px;top:68px;width:4px;height:36px;border-radius:4px;background:#b9b29a}.poignee:hover i{background:var(--encre)}
+.verre{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 0 0 1px rgba(40,36,20,.06),0 12px 28px -16px rgba(40,36,20,.4)}
+/* en-tête de la barre */
+.marq{display:flex;align-items:center;gap:6px}.marq .marque{gap:9px}.marq .logo{width:28px;height:28px;filter:none}.marq .nom{font-size:19px}
+.marq .btn.fin{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:0;border-radius:99px;font-size:13.5px;color:var(--encre)}
+.marq .btn.fin:hover,.marq .menu[open]>summary{background:#fff}
+.deroule{border:0;border-radius:24px;padding:10px;box-shadow:0 20px 44px -18px rgba(40,36,20,.45),0 0 0 1px rgba(40,36,20,.07)}.deroule .item{border-radius:14px;padding:10px 12px}
+.deroule .sous{font:600 13px/1.2 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;margin:8px 12px 4px}
+.lecon h2{font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.lecon p{margin:7px 0 0;display:flex;align-items:center;gap:9px;min-height:26px;font-size:13.5px;color:#5d5a4e}.lecon p span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.puce{flex:none;padding:3px 11px;border-radius:99px;background:var(--citron);color:#3d2f00;font-weight:600;font-size:13px}.puce:empty{display:none}
+/* la carte des étapes : son fond est découpé pour laisser la place du bouton */
+.carte3{position:relative;padding:18px 20px 54px;margin-bottom:18px}
+.carte3>.fc{position:absolute;inset:0;border-radius:30px;background:rgba(255,255,255,.8);
+  --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='284' height='36' viewBox='0 0 284 36'%3E%3Cpath d='M0 0H284V36C258 36 262 1 226 1H58C22 1 26 36 0 36Z'/%3E%3C/svg%3E");
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 35.5px) no-repeat,var(--m) bottom center/284px 36px no-repeat,linear-gradient(#000 0 0) left bottom/calc(50% - 141.5px) 36px no-repeat,linear-gradient(#000 0 0) right bottom/calc(50% - 141.5px) 36px no-repeat;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 35.5px) no-repeat,var(--m) bottom center/284px 36px no-repeat,linear-gradient(#000 0 0) left bottom/calc(50% - 141.5px) 36px no-repeat,linear-gradient(#000 0 0) right bottom/calc(50% - 141.5px) 36px no-repeat}
+.carte3>*:not(.fc){position:relative}
+.ligne3{display:grid;grid-template-columns:repeat(3,1fr);margin:0 -6px 12px}
+.ligne3::before{content:"";position:absolute;left:16.6%;right:16.6%;top:20px;height:2px;background:#ddd5b8}
+.ligne3::after{content:"";position:absolute;left:16.6%;width:calc(66.8%*var(--av,0));top:20px;height:2px;background:var(--citron-fonce)}
+.ligne3 button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:70px;padding:0;border:0;background:none;font-size:13px;color:#5d5a4e}
+.ligne3 i{display:grid;place-items:center;width:42px;height:42px}
+.ligne3 b{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;border:3px solid #cfc7a8;background:#fffdf4;color:#2b2000}
+.ligne3 .passe b{border-color:var(--citron-fonce);background:var(--citron-fonce)}.ligne3 svg{display:none}
+.ligne3 .ici{font-weight:600;color:var(--encre)}.ligne3 .ici b{width:42px;height:42px;border:0;background:var(--citron)}.ligne3 .ici svg{display:block}
+.act3{position:absolute!important;left:50%;bottom:-20px;width:196px;margin-left:-98px;min-height:46px;padding:0 10px;border:0;border-radius:99px;background:var(--citron);color:#2b2000;font-weight:650;font-size:14.5px}
+.act3:hover:not(:disabled){background:#ffca1a}.act3:disabled{background:#e9e3cb;color:#6d674f;cursor:default}
+/* le contenu des étapes, sans leurs anciens en-têtes */
+.etape,.etape.active{border:0;background:none}.etape:not([open]){display:none}.etape>summary{display:none!important}.etape .corps{padding:0}
+#btnPrompt,#btnLire,#btnEntrainement,#btnSuite,#btnSchemas,#btnReparer{display:none}
+.mini-lbl{margin:12px 0 6px;font:600 13px/1.4 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;color:#5d5a4e}
+.seg{padding:4px;border:0;border-radius:99px;background:rgba(120,108,60,.11)}.seg span{padding:7px 4px;border-radius:99px;font-size:13.5px;color:#55524a}
+.seg input:checked+span{background:#fff;color:var(--encre);font-weight:600;box-shadow:0 2px 6px -2px rgba(40,36,20,.35)}
+.hint,.etape .hint{color:#5d5a4e}
+.cote textarea{min-height:112px;padding:13px 16px;border:0;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px #ddd6bf}
+.etat{border-radius:20px;padding:11px 16px;background:rgba(255,255,255,.7)}
+.zsch{border:0;border-radius:22px;padding:14px 16px;background:var(--citron-pale)}
+.fil li{border-top-width:4px}
+.btn{border-radius:99px;padding:9px 16px}.btn.mini{padding:7px 13px}
+.fessai,.fvue{border-radius:16px}.fpal button{border-radius:10px}
+details.plus{border-top:1px solid rgba(120,108,60,.16)}
+/* les trois versions de la fiche */
+.versions{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:v}.versions[hidden]{display:none}
+.versions li{counter-increment:v;display:grid;grid-template-columns:25px 1fr;column-gap:11px;font-size:14px;line-height:1.35}
+.versions li::before{content:counter(v);grid-row:1/3;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#ffe88f;color:#5c4400;font-size:12.5px;font-weight:600}
+.versions b{font-weight:600}.versions span{font-size:13px;color:#5d5a4e}
+/* les parties : des pastilles à allumer */
+#parties{gap:0;margin:0 -8px}#parties .coche{position:relative;gap:11px;min-height:35px;padding:3px 10px 3px 8px;border-radius:20px;font-size:14px;line-height:1.3;color:#77736a}
+#parties .coche:hover{background:rgba(255,255,255,.85)}#parties input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+#parties .pn{flex:none;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #cfc8b0;font-size:12.5px;font-weight:600}
+#parties .n{margin-left:auto;font-size:13px;color:#77736a}
+#parties input:checked~*{color:var(--encre)}#parties input:checked~.pn{background:#ffe88f;box-shadow:none;color:#5c4400}#parties input:checked~.n{color:#77736a}
+#parties input:focus-visible~.pn{outline:2px solid var(--encre);outline-offset:2px}#parties .vide{padding:0 8px}
+#zoneModifs{padding:0;border:0}
+.cote>#zoneEnreg{margin:-4px 0 0;justify-content:center}.cote>#zoneEnreg[hidden]{display:none}.cote>#zoneEnreg .btn{border:0;background:rgba(255,255,255,.75);box-shadow:none}.cote>#zoneEnreg .btn:hover{background:#fff}
+.paper .plan{margin-top:12px}
+/* mes leçons */
+.tit3{display:flex;align-items:center;gap:8px;margin-bottom:9px}.tit3 h3{font-size:17px;font-weight:600}.tit3 span{color:#77736a;font-size:13.5px}
+.tit3 button{margin-left:auto;min-height:36px;padding:0 14px;border:0;border-radius:99px;background:rgba(255,255,255,.75);font-size:13.5px;font-weight:600}
+.cote .biblio{gap:8px;margin:0}.cote .biblio .item{position:relative;display:block}.cote .biblio:not(.tout) .item:nth-child(n+3){display:none}
+.cote .biblio .item>button.ouvrir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;width:100%;padding:10px 44px 11px 18px;border-radius:24px;background:rgba(255,255,255,.62);font-size:14.5px;font-weight:600}
+.cote .biblio .item>button.ouvrir:hover{background:#fff}.ouvrir>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ouvrir small{grid-column:1/-1;font-size:13px;font-weight:400;color:#5d5a4e}
+.pts3{display:flex;align-items:center;gap:4px}.pts3 i{width:16px;height:4px;border-radius:4px;background:#ddd5b8}.pts3 .f{background:var(--citron-fonce)}
+.cote .biblio .croix{position:absolute;right:9px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%}
+.version{margin-top:auto!important;padding:4px 4px 0;border:0;color:#6d6955}
+/* la fiche */
+/* le flou du haut : une seule couche, estompée vers le bas (quatre couches faisaient ramer le défilement) */
+.flou{position:absolute;inset:0 0 auto;height:90px;z-index:4;pointer-events:none}
+.flou i{position:absolute;inset:0;-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b));-webkit-mask:var(--g);mask:var(--g)}
+.flou i{--b:7px;--g:linear-gradient(#000 45%,transparent)}
+.flou::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.45) 45%,rgba(255,255,255,0))}
+/* une lumière très douce derrière la fiche : c’est elle que le verre laisse passer */
+.vue{background:radial-gradient(520px 420px at 92% 12%,rgba(255,226,110,.2),transparent),radial-gradient(560px 460px at 10% 62%,rgba(150,180,225,.17),transparent),radial-gradient(520px 420px at 88% 96%,rgba(170,205,165,.17),transparent),#fff}
+.paper{background:none}
+.outils3{position:absolute;top:18px;right:22px;z-index:5;display:flex;gap:4px;padding:4px;border-radius:99px}
+.outils3 .btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:0;background:transparent;box-shadow:none;font-size:14px}.outils3 .btn:hover:not(:disabled){background:#fff}
+.outils3 .btn::before{content:"";width:17px;height:17px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#btnModifier{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M4 16l.8-3.5L13 4.300l2.700 2.700-8.200 8.200z'/%3E%3C/svg%3E")}
+#btnHtml{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.500v9M6.300 9l3.700 3.700L13.700 9M4 16.500h12'/%3E%3C/svg%3E")}
+#btnPrint{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M6 7V3.500h8V7M6 14H3.500V7h13v7H14M6 11.500h8v5H6z'/%3E%3C/svg%3E")}
+.cadre:not(.replie) #btnPrint{display:none}
+#btnModifier[aria-pressed=true]{background:var(--encre);color:#fff}
+.ou3{position:absolute;left:40px;top:18px;z-index:5;display:flex;align-items:center;gap:8px;max-width:calc(100% - 400px);min-height:50px;padding:0 20px 0 13px;border-radius:99px;font-size:14px;font-weight:600}
+.ou3[hidden]{display:none}.ou3 b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--citron);font-size:12.5px}.ou3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ou3 em{flex:none;font-style:normal;font-weight:500;color:#62676f}
+.paper{max-width:820px;border:0;border-radius:0;box-shadow:none;padding:92px 54px 80px}
+.paper h2[id]{scroll-margin-top:92px}
+.paper .k,.paper .u,.paper .fcle{border-radius:24px}.paper .k{padding:16px 22px 18px}.paper h2>i{min-width:32px;height:32px;border-radius:99px}
+.enedition{border-radius:24px}.editeur{border-radius:26px;padding:18px 20px}.editeur input,.editeur textarea,.editeur select{border-radius:14px}
+.paper .k,.paper .u,.paper .fcle,.paper .eqcl,.paper .ml,.paper .mf{--v:#26334d;
+  background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.08) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.42)),color-mix(in srgb,var(--v) var(--dose,5%),rgba(255,255,255,.5));
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.65),0 0 0 1px color-mix(in srgb,var(--v) 15%,transparent),0 14px 26px -20px color-mix(in srgb,var(--v) 65%,transparent)}
+.paper .k{--dose:11%}.paper .k.d,.paper .ml{--v:var(--d)}.paper .k.p,.paper .mf{--v:var(--p)}.paper .k.m{--v:var(--m)}
+.paper .u{--v:currentColor}.paper .u.es,.paper .u.mne{--v:#e8b800;--dose:15%}.paper .u.pie{--v:var(--pie);--dose:9%}.paper .fcle{--v:var(--fc);--dose:3%}
+.paper .u:not(.exe):not(.pie){border-color:transparent}
+.paper .u.exe{box-shadow:inset 0 1px 0 #fff,0 14px 26px -20px color-mix(in srgb,var(--v) 65%,transparent)}
+.accueil{padding:13vh 10px 34px}.accueil .tranche{width:56px;height:56px}.accueil .btn.fin{background:#f4f0e1;color:var(--encre)}
+.bibboite{border-radius:34px;overflow:hidden}
+}
+@media screen and (max-width:900px){
+html,body{height:auto}.cadre{flex-direction:column;height:auto;margin:10px;border-radius:32px}.panel.cote{flex:none;padding:18px 16px;overflow:visible}
+.vue{border-radius:32px}.defil{height:auto;overflow:visible}.poignee,.ou3,.flou{display:none}
+/* sur téléphone, les actions flottent en bas de l’écran, à portée de pouce */
+.outils3{position:fixed;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);z-index:40;background:rgba(255,255,255,.78)}
+.outils3:has(#btnHtml:disabled){display:none}.toast{bottom:calc(80px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.cadre:not(.replie) #btnPrint{display:inline-flex}.outils3 .btn{padding:0 12px;gap:7px;font-size:13.5px}
+.paper{padding:30px 20px 96px}.accueil{padding:34px 0}}
+@media screen and (max-width:374px){.outils3 .btn::before{display:none}}
+@media screen and (prefers-reduced-motion:reduce){.panel.cote{transition:none}}
+@media print{.cadre,.vue,.defil{display:block}}
+</style>
 </head>
 <body>
 
@@ -612,36 +743,7 @@ body.fige{overflow:hidden}
 <symbol id="sc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M1 12h22"/></symbol>
 </defs></svg>
 
-<header class="bar">
-  <div class="marque">
-    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffd43b"/><circle cx="24" cy="24" r="22" fill="none" stroke="#f0b400" stroke-width="1.4"/><circle cx="24" cy="24" r="18.6" fill="#fffbe3"/><path d="M27.39 24.30L39.54 25.36A15.6 15.6 0 0 1 35.95 34.03L26.60 26.19ZM26.19 26.60L34.03 35.95A15.6 15.6 0 0 1 25.36 39.54L24.30 27.39ZM23.70 27.39L22.64 39.54A15.6 15.6 0 0 1 13.97 35.95L21.81 26.60ZM21.40 26.19L12.05 34.03A15.6 15.6 0 0 1 8.46 25.36L20.61 24.30ZM20.61 23.70L8.46 22.64A15.6 15.6 0 0 1 12.05 13.97L21.40 21.81ZM21.81 21.40L13.97 12.05A15.6 15.6 0 0 1 22.64 8.46L23.70 20.61ZM24.30 20.61L25.36 8.46A15.6 15.6 0 0 1 34.03 12.05L26.19 21.40ZM26.60 21.81L35.95 13.97A15.6 15.6 0 0 1 39.54 22.64L27.39 23.70Z" fill="#ffe36e" stroke="#ffe36e" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 15.5a13 13 0 0 1 6-4.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="24" cy="24" r="1.7" fill="#fffbe3"/></svg>
-    <h1 class="nom">L<em>e</em>mon</h1>
-    <span class="slogan">Fiches de révision personnalisées</span>
-  </div>
-  <nav class="outils noprint" aria-label="Outils">
-    <button class="btn fin" id="btnBiblio">Bibliothèque</button>
-    <details class="menu" id="menuEx">
-      <summary class="btn fin">Exemples<span class="chev" aria-hidden="true"></span></summary>
-      <div class="deroule">
-        <p class="sous">Fiches</p>
-        <button class="item" id="btnExempleM">Mathématiques · fonctions</button>
-        <button class="item" id="btnExempleP">Physique · dynamique du point</button>
-        <button class="item" id="btnExemple">Physique · circuits électriques</button>
-        <button class="item" id="btnExempleC">Chimie · architecture et cristallographie</button>
-        <p class="sous">Mémo</p>
-        <button class="item" id="btnExempleMemo">Mémo · dynamique du point</button>
-      </div>
-    </details>
-    <details class="menu" id="grpBiblio" hidden>
-      <summary class="btn fin">Mes leçons<span class="chev" aria-hidden="true"></span></summary>
-      <div class="deroule"><div class="biblio" id="biblio"></div>
-        <p class="sous note">Gardées dans ce navigateur, sur cet appareil.</p></div>
-    </details>
-    <button class="btn" id="btnModifier" aria-pressed="false" disabled>Modifier</button>
-    <button class="btn" id="btnHtml" disabled>Télécharger</button>
-    <button class="btn jus" id="btnPrint" disabled>Imprimer / PDF</button>
-  </nav>
-</header>
+
 
 <div class="bibpan noprint" id="bibPan" hidden>
   <div class="bibfond" id="bibFond"></div>
@@ -662,11 +764,31 @@ body.fige{overflow:hidden}
   </div>
 </div>
 
-<div class="layout">
+<div class="cadre" id="cadre">
 
   <!-- ===================== PANNEAU : trois étapes ===================== -->
-  <aside class="panel noprint" aria-label="Fabriquer une fiche">
-    <div class="tete"><h2>Ta fiche en trois étapes</h2></div>
+  <aside class="panel cote noprint" aria-label="Fabriquer une fiche">
+    <div class="marq"><div class="marque">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffd43b"/><circle cx="24" cy="24" r="22" fill="none" stroke="#f0b400" stroke-width="1.4"/><circle cx="24" cy="24" r="18.6" fill="#fffbe3"/><path d="M27.39 24.30L39.54 25.36A15.6 15.6 0 0 1 35.95 34.03L26.60 26.19ZM26.19 26.60L34.03 35.95A15.6 15.6 0 0 1 25.36 39.54L24.30 27.39ZM23.70 27.39L22.64 39.54A15.6 15.6 0 0 1 13.97 35.95L21.81 26.60ZM21.40 26.19L12.05 34.03A15.6 15.6 0 0 1 8.46 25.36L20.61 24.30ZM20.61 23.70L8.46 22.64A15.6 15.6 0 0 1 12.05 13.97L21.40 21.81ZM21.81 21.40L13.97 12.05A15.6 15.6 0 0 1 22.64 8.46L23.70 20.61ZM24.30 20.61L25.36 8.46A15.6 15.6 0 0 1 34.03 12.05L26.19 21.40ZM26.60 21.81L35.95 13.97A15.6 15.6 0 0 1 39.54 22.64L27.39 23.70Z" fill="#ffe36e" stroke="#ffe36e" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 15.5a13 13 0 0 1 6-4.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="24" cy="24" r="1.7" fill="#fffbe3"/></svg>
+    <h1 class="nom">L<em>e</em>mon</h1>
+  </div>
+      <button class="btn fin verre" id="btnBiblio">Bibliothèque</button>
+      <details class="menu" id="menuEx">
+      <summary class="btn fin verre">Exemples<span class="chev" aria-hidden="true"></span></summary>
+      <div class="deroule">
+        <p class="sous">Fiches</p>
+        <button class="item" id="btnExempleM">Mathématiques · fonctions</button>
+        <button class="item" id="btnExempleP">Physique · dynamique du point</button>
+        <button class="item" id="btnExemple">Physique · circuits électriques</button>
+        <button class="item" id="btnExempleC">Chimie · architecture et cristallographie</button>
+        <p class="sous">Mémo</p>
+        <button class="item" id="btnExempleMemo">Mémo · dynamique du point</button>
+      </div>
+    </details>
+    </div>
+    <div class="lecon"><h2 id="v3Titre">Prépare le prompt</h2><p><span class="puce" id="v3Puce"></span><span id="v3Nom"></span></p></div>
+    <section class="carte3" aria-label="Ta fiche en trois étapes"><div class="fc"></div>
+    <div class="ligne3" id="ligne3" role="group" aria-label="Étapes"><button type="button"><i><b><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2.5"/><path d="M4.500 12.500A1.500 1.500 0 0 1 3.500 11V5a1.500 1.500 0 0 1 1.500-1.500h6a1.500 1.500 0 0 1 1.500 1"/></svg></b></i>Prompt</button><button type="button"><i><b><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="13" rx="2.5"/><path d="M7.500 4.500V3h5v1.500M7 9h6M7 12.500h4"/></svg></b></i>Réponse</button><button type="button"><i><b><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.500h7M14 6.500h3M3 13.500h3M10 13.500h7"/><circle cx="12" cy="6.500" r="2"/><circle cx="8" cy="13.500" r="2"/></svg></b></i>Réglages</button></div>
 
     <details class="etape" id="etape1" open>
       <summary><span class="num">1</span><span class="titre">Copier le prompt</span><span class="resume" id="res1"></span></summary>
@@ -684,11 +806,15 @@ body.fige{overflow:hidden}
             <label><input type="radio" name="mat" value="info"><span>Info</span></label>
           </div>
         </div>
-        <div class="seg" id="prof" role="radiogroup" aria-label="Profondeur">
-          <label><input type="radio" name="prof" value="1"><span>Express</span></label>
-          <label><input type="radio" name="prof" value="2" checked><span>Standard</span></label>
-          <label><input type="radio" name="prof" value="3"><span>Approfondi</span></label>
+        <div class="seg" id="prof" hidden>
+          <label><input type="radio" name="prof" value="1"></label><label><input type="radio" name="prof" value="2"></label><label><input type="radio" name="prof" value="3" checked></label>
         </div>
+        <p class="mini-lbl" id="lblNiv">Ta fiche grandit en trois prompts</p>
+        <ol class="versions" id="versions">
+          <li><b>Express</b><span>le cours et ses démonstrations</span></li>
+          <li><b>Quasi-complète</b><span>+ exemples, exercices, pièges</span></li>
+          <li><b>Complète</b><span>+ les schémas</span></li>
+        </ol>
         <p class="hint" id="profHint"></p>
         <div id="grpIa">
           <p class="mini-lbl" id="lblIa">Ton IA</p>
@@ -723,17 +849,12 @@ body.fige{overflow:hidden}
           <div class="lignebtn"><button class="btn mini" id="btnCopieF">Copier la formule</button></div>
           <p class="hint">Elle se copie avec ses crochets, prête à coller dans le JSON de la fiche.</p>
         </details>
-        <div class="lignebtn" id="zoneEnreg" hidden>
-          <button class="btn mini" id="btnEnreg">Enregistrer dans mes leçons</button>
-          <button class="btn mini" id="btnJson">Télécharger le JSON</button>
-        </div>
       </div>
     </details>
 
     <details class="etape" id="etape3">
       <summary><span class="num">3</span><span class="titre">Ajuster la fiche</span><span class="resume" id="res3"></span></summary>
       <div class="corps">
-        <p class="hint">Pour corriger la fiche, clique sur « Modifier », en haut de la page.</p>
         <div id="grpEx">
           <p class="mini-lbl" id="lbl3">Exemples</p>
           <div class="seg" id="ex" role="radiogroup" aria-labelledby="lbl3">
@@ -751,19 +872,38 @@ body.fige{overflow:hidden}
             <label class="coche"><input type="checkbox" id="optSchemas" checked><span>Schémas</span></label>
             <label class="coche"><input type="checkbox" id="optPlan" checked><span>Plan du chapitre</span></label>
             <label class="coche"><input type="checkbox" id="optPieges" checked><span>Pièges</span></label>
-            <label class="coche"><input type="checkbox" id="optTest"><span>Auto-test <span class="n">(questions + réponses)</span></span></label>
+            <label class="coche"><input type="checkbox" id="optTest" checked><span>Auto-test <span class="n">(questions + réponses)</span></span></label>
             <label class="coche"><input type="checkbox" id="optHors" checked><span>Mention « hors périmètre »</span></label>
           </div>
         </details>
       </div>
     </details>
 
+    <button class="act3" id="act3">Copier le prompt</button>
+    </section>
+        <div class="lignebtn" id="zoneEnreg" hidden>
+          <button class="btn mini" id="btnEnreg">Enregistrer la leçon</button>
+          <button class="btn mini" id="btnJson">Télécharger le JSON</button>
+        </div>
     <div id="zoneModifs" hidden></div>
-    <p class="version">Lemon v2.12.1 · 22 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
+    <section id="grpBiblio" aria-label="Mes leçons" hidden>
+      <div class="tit3"><h3>Mes leçons</h3><span id="nbLecons"></span><button type="button" id="toutVoir">Tout voir</button></div>
+      <div class="biblio" id="biblio"></div>
+    </section>
+    <p class="version">Lemon v3.0 · 22 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
-  <main class="stage">
+  <main class="stage vue">
+    <button class="poignee noprint" id="poignee" aria-expanded="true" aria-label="Replier la barre"><svg width="27" height="172" viewBox="0 0 27 172" aria-hidden="true"><path d="M0 0C0 42 25 44 25 86C25 128 0 130 0 172Z" fill="#f4f0e1"/></svg><i></i></button>
+    <div class="flou noprint" aria-hidden="true"><i></i></div>
+    <div class="ou3 verre noprint" id="ou3" hidden><b></b><span></span><em></em></div>
+    <div class="outils3 verre noprint" role="group" aria-label="Actions sur la fiche">
+      <button class="btn" id="btnModifier" aria-pressed="false" disabled>Modifier</button>
+      <button class="btn" id="btnHtml" disabled>Télécharger</button>
+      <button class="btn" id="btnPrint" disabled>Imprimer</button>
+    </div>
+    <div class="defil" id="defil">
     <article class="paper" id="fiche">
       <div class="accueil">
         <svg class="tranche" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffd43b"/><circle cx="24" cy="24" r="22" fill="none" stroke="#f0b400" stroke-width="1.4"/><circle cx="24" cy="24" r="18.6" fill="#fffbe3"/><path d="M27.39 24.30L39.54 25.36A15.6 15.6 0 0 1 35.95 34.03L26.60 26.19ZM26.19 26.60L34.03 35.95A15.6 15.6 0 0 1 25.36 39.54L24.30 27.39ZM23.70 27.39L22.64 39.54A15.6 15.6 0 0 1 13.97 35.95L21.81 26.60ZM21.40 26.19L12.05 34.03A15.6 15.6 0 0 1 8.46 25.36L20.61 24.30ZM20.61 23.70L8.46 22.64A15.6 15.6 0 0 1 12.05 13.97L21.40 21.81ZM21.81 21.40L13.97 12.05A15.6 15.6 0 0 1 22.64 8.46L23.70 20.61ZM24.30 20.61L25.36 8.46A15.6 15.6 0 0 1 34.03 12.05L26.19 21.40ZM26.60 21.81L35.95 13.97A15.6 15.6 0 0 1 39.54 22.64L27.39 23.70Z" fill="#ffe36e" stroke="#ffe36e" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 15.5a13 13 0 0 1 6-4.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="24" cy="24" r="1.7" fill="#fffbe3"/></svg>
@@ -775,6 +915,7 @@ body.fige{overflow:hidden}
         </p>
       </div>
     </article>
+    </div>
   </main>
 </div>
 
@@ -986,27 +1127,27 @@ Emploie cette notation. Si, et seulement si, tu ne sais pas y écrire une formul
 @@@ FIN @@@
 </script>
 <script id="promptTroncComplet" type="text/plain">
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION COMPLÈTE (v2.11)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION COMPLÈTE (v3.0)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Le prompt copié est assemblé par le site à partir de trois morceaux :
-##   ce tronc  +  le module de la matière (matiere-*.txt)  +  le bloc du niveau choisi.
+##   ce tronc  +  le module de la matière (matiere-*.txt)  +  le bloc EXPRESS.
 ##  - {{MATIERE}} marque l'endroit où le module de la matière vient s'insérer.
-##  - {{IDENTITE}} reçoit le bloc « @@@ NIVEAU n @@@ » correspondant au niveau.
-##  - {{NIVEAU}} et {{PROFONDEUR}} reçoivent le nom et le numéro du niveau.
+##  - {{IDENTITE}} reçoit le bloc « @@@ EXPRESS @@@ », en bas de ce fichier.
 ##  - {{NOM_MATIERE}} reçoit « de mathématiques », « de physique », etc.
 ##  - {{COMMUN …}} reçoit une règle de regles-communes.txt, partagée par tous les prompts.
-##  - {{ETAPE}} vaut « cours » (l'entraînement viendra dans un second prompt) ou « complet » (Express).
+## Il n'y a plus de niveau à choisir : la fiche grandit en trois demandes.
+##   1. Express (ce prompt)  2. Quasi-complète (entrainement.txt)  3. Complète (schemas.txt)
 ## Une règle commune se change ici, une fois. Une règle propre à une matière se change dans
 ## son module. Puis : python integrer_prompts.py
-PROMPT LEMON — FICHE DE RÉVISION, NIVEAU {{NIVEAU}}
+PROMPT LEMON — FICHE DE RÉVISION, 1re DEMANDE SUR 3 : L'EXPRESS
 Ce prompt fait produire à l'IA le JSON que le site Lemon transforme en fiche. Il est réglé pour une leçon {{NOM_MATIERE}}.
 Remplis la section 2, joins la leçon en section 10, envoie le tout à l'IA.
 
 =======================================
 1. RÔLE ET SORTIE
 =======================================
-Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie (section 10) et tu en produis une fiche de révision de niveau {{NIVEAU}}, au format JSON. Un programme sans IA (le site Lemon) lit ce JSON et fabrique la fiche : mise en page et couleurs sont son affaire, pas la tienne. La tienne est un contenu exact, bien trié, écrit dans le style que fixe la section 3. Les schémas viendront dans une autre demande : ici, tu signales seulement ceux qu'il faudrait. La justesse prime sur tout.
+Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie (section 10) et tu en produis la fiche Express, au format JSON : les énoncés, les méthodes et les démonstrations. Un programme sans IA (le site Lemon) lit ce JSON et fabrique la fiche : mise en page et couleurs sont son affaire, pas la tienne. La tienne est un contenu exact, bien trié, écrit dans le style que fixe la section 3. Les schémas viendront dans une autre demande : ici, tu signales seulement ceux qu'il faudrait. La justesse prime sur tout.
 
 - Tu rends {{COMMUN SORTIE}}
 - {{COMMUN JSON}}
@@ -1024,31 +1165,30 @@ Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie 
   · aucune : tu n'utilises que la leçon fournie.
   · dans la leçon : tu réponds à partir de la leçon seule ; ce qui n'y est pas va dans « points_incertitude ».
   · sur le web : tu complètes seulement ce qui manque, avec des sources officielles, universitaires ou des manuels. Ces éléments prennent le type « ajout » et leur texte commence par « Source externe : » suivi du titre et du lien.
-- Les réglages propres au niveau {{NIVEAU}} sont en section 3, avec leurs valeurs par défaut.
+- Programme ou concours visé : [facultatif]
 
 =======================================
-3. FICHE D'IDENTITÉ DU NIVEAU {{NIVEAU}}
+3. CE QUE CONTIENT LA FICHE EXPRESS
 =======================================
-C'est la seule partie de ce prompt qui change d'un niveau à l'autre. Elle fixe ce que la fiche contient et comment elle s'écrit. Tout le reste s'applique tel quel.
-
 {{IDENTITE}}
 
 =======================================
 4. LE TRI ET LA REDITE
 =======================================
-Une fiche n'est pas une recopie de la leçon : elle vaut par ce qu'elle a écarté autant que par ce qu'elle garde. Avant d'écrire, soumets chaque élément aux cinq questions suivantes, et retire-le dès qu'une seule réponse est oui.
-1. Est-il trivial ? Un élève qui suit ce cours le sait déjà, ou le devine en lisant le nom de la notion : une définition reprise telle quelle d'un chapitre antérieur, une notation qui ne fait que nommer un objet évident, un exemple dont le calcul est immédiat.
-2. Est-il répétitif ? Un autre élément de la fiche le dit déjà, ou il n'en est qu'un cas particulier immédiat. Garde le plus général, une seule fois, et fusionne deux éléments que le cours avait séparés mais qui disent la même chose.
-3. Fait-il double emploi avec une autre rubrique ? Une remarque qui redit un énoncé, un exemple qui refait le calcul d'un autre avec d'autres chiffres, une méthode qui n'est que la propriété réécrite à l'impératif, un tableau qui recopie des éléments déjà écrits au lieu de les remplacer.
-4. Ne sert-il jamais ? Aucun exercice du chapitre ne s'en sert, et on ne s'y trompe pas.
-5. Est-ce du remplissage ? Une phrase d'annonce (« nous allons voir »), un commentaire sur l'importance d'une notion, une transition qui ne dit rien.
+La fiche doit aider sur TOUT le chapitre. Fais d'abord la liste de ce que la leçon contient d'important : définitions, théorèmes, formules, méthodes, conditions, cas particuliers, valeurs à connaître. Tout cela figure dans la fiche.
+AUCUN PLAFOND. Le nombre d'éléments dépend de la leçon, pas d'un quota : une leçon qui a sept formules importantes donne sept formules clés. Entre garder et retirer un résultat, garde-le. Les longueurs indiquées sont des repères de clarté : dépasse-les dès qu'il le faut pour être compris.
 
-Ce tri ne retire JAMAIS une hypothèse, une condition d'application, un cas particulier qui change le résultat, ni une mise en garde. La section 3 dit ce qu'il épargne en plus à ce niveau, et jusqu'où il doit serrer.
+Le tri ne vise que le superflu. Retire un élément seulement si une de ces réponses est clairement oui ; dans le doute, garde-le.
+1. Est-il trivial ? Un élève qui suit ce cours le sait déjà, ou le devine en lisant le nom de la notion : une définition reprise telle quelle d'un chapitre antérieur, une notation qui ne fait que nommer un objet évident.
+2. Est-il répétitif ? Un autre élément de la fiche le dit déjà, ou il n'en est qu'un cas particulier immédiat. Garde le plus général, une seule fois, et fusionne deux éléments que le cours avait séparés mais qui disent la même chose.
+3. Fait-il double emploi avec une autre rubrique ? Une remarque qui redit un énoncé, une méthode qui n'est que la propriété réécrite à l'impératif, un tableau qui recopie des éléments déjà écrits au lieu de les remplacer.
+4. Est-ce du remplissage ? Une phrase d'annonce (« nous allons voir »), un commentaire sur l'importance d'une notion, une transition qui ne dit rien.
+
+Ce tri ne retire JAMAIS une hypothèse, une condition d'application, un cas particulier qui change le résultat, ni une mise en garde. Il retire du remplissage, pas du contenu.
 
 Pas de redite :
 - "explication" reformule, elle ne répète pas : elle traduit le "texte" en mots simples, ou dit à quoi la notion sert et quand on l'emploie. Si elle reprend les mêmes mots dans un autre ordre, réécris-la.
 - "titre" ne se répète pas dans le "texte" qu'il coiffe.
-- Un exemple n'est pas une paraphrase de la propriété : il porte des valeurs, un calcul mené jusqu'au bout, un résultat.
 - "essentiel" n'est pas un résumé de la fiche : ce sont les réflexes qui doivent rester quand tout le reste est oublié. Il ne recopie aucun énoncé déjà présent dans les éléments.
 - Quand un tableau dit mieux une comparaison que trois paragraphes, écris le tableau et pas les paragraphes.
 
@@ -1056,34 +1196,33 @@ Pas de redite :
 5. RÈGLES DE RIGUEUR (NON NÉGOCIABLES)
 =======================================
 1. Exactitude : chaque définition, théorème ou règle est complet (hypothèses, conditions d'application, exceptions). Aucun raccourci silencieux.
-2. Fidélité : n'invente rien. Tout élément qui ne vient pas de la leçon (précision, exemple de remplacement, réponse) prend le type « ajout ».
+2. Fidélité : n'invente rien. Tout élément qui ne vient pas de la leçon (précision, complément) prend le type « ajout », sauf une démonstration ajoutée (section 3).
 3. Corrections : si la leçon contient une erreur ou une coquille certaine (calcul faux, énoncé incomplet, notation incohérente), corrige-la directement, sans commentaire et sans la signaler. Recalcule toi-même chaque calcul avant de l'écrire. Si tu n'es pas sûr qu'il s'agisse d'une erreur, ne corrige pas : mets le doute dans « points_incertitude ».
 4. Cohérence : notations uniques et celles de la leçon, vocabulaire stable, aucune notion employée avant d'être définie.
 5. Honnêteté : si un point est illisible, ambigu ou invérifiable (scan, extraction de PDF), ne devine pas en silence ; liste le doute dans « points_incertitude ».
-6. Complétude : rien d'important de ce que le niveau retient ne manque.
-7. Bons exemples : typiques de la notion, simples à suivre, menés étape par étape et recalculés.
-8. Pas de limite qui mutile : si l'énoncé exact ne tient pas dans une longueur de la section 3, garde l'énoncé exact. Une propriété amputée d'une hypothèse est fausse.
+6. Complétude : aucun résultat important de la leçon ne manque.
+7. Pas de limite qui mutile : si l'énoncé exact ne tient pas dans une longueur de la section 3, garde l'énoncé exact. Une propriété amputée d'une hypothèse est fausse.
 
 La rigueur propre à ta matière est en section 6 bis.
 
 =======================================
 6. RUBRIQUES ET SCHÉMAS
 =======================================
-Voici les rubriques communes à toutes les matières ; la section 6 bis ajoute celles qui sont propres à la tienne. N'emploie QUE celles que la section 3 autorise à ce niveau. Chacune est un élément de « elements », avec "id", "type" et "niveau" (valeurs en section 3).
+Voici les rubriques communes à toutes les matières ; la section 6 bis ajoute celles qui sont propres à la tienne. N'en emploie aucune autre. Chacune est un élément de « elements », avec "id", "type" et "niveau" (valeurs en section 3).
 
 Rubriques de texte :
 - definition : une définition. "titre", "texte", "explication" obligatoires.
 - propriete : propriété, théorème, loi ou formule. "titre", "texte", "explication" obligatoires.
 - methode : comment on s'y prend. "titre" et "etapes" (liste de phrases à l'impératif, 2e personne du singulier) au lieu de "texte".
 - remarque : ce qui évite une confusion ou nuance un énoncé. "texte".
-- exemple : un cas chiffré et détaillé. "texte", "pour" (l'id de la notion illustrée), "priorite" (toujours 1 ici).
+- demonstration : la preuve d'une propriété, expliquée simplement. "texte" (l'idée), "etapes" (la preuve pas à pas), "pour" (l'id de la propriété démontrée). Se place juste après cette propriété.
 - ajout : ce que tu ajoutes et qui ne vient pas de la leçon. "texte", "pour" facultatif.
 
 Rubriques de forme (v2) — chacune remplace des paragraphes quand le contenu s'y prête :
-- formule_cle : LA formule centrale, encadrée au milieu de la fiche. 1 à 3 par fiche au plus, jamais plus.
+- formule_cle : une formule à connaître, encadrée au milieu de la fiche. TOUTES les formules importantes de la leçon en ont une, chacune à côté de la notion qu'elle résume.
   {"type":"formule_cle","titre":"Loi d'Ohm","f":"U = R I","note":"convention récepteur"}
-  "f" est la formule nue, SANS [[ ]]. "note" : facultative, 8 mots au plus, réservée à une condition de validité.
-- tableau : comparaison, récapitulatif, propriétés par cas. 2 à 5 colonnes, 2 à 8 lignes.
+  "f" est la formule nue, SANS [[ ]]. "note" : ce que désignent les lettres, l'unité, la condition de validité, dès que ce n'est pas évident.
+- tableau : comparaison, récapitulatif, propriétés par cas. 5 colonnes au plus pour tenir dans la page ; autant de lignes qu'il en faut.
   {"type":"tableau","titre":"Série ou parallèle","colonnes":["","Série","Parallèle"],
    "lignes":[["Courant","le même","se partage"],["Tension","s'ajoute","la même"]]}
   Chaque ligne a autant de cases que "colonnes". Une première colonne vide dans "colonnes" fait de la première case de chaque ligne un intitulé. Les formules s'y écrivent entre [[ ]].
@@ -1091,17 +1230,17 @@ Rubriques de forme (v2) — chacune remplace des paragraphes quand le contenu s'
   {"type":"vocabulaire","titre":"Environnement","entrees":[{"mot":"to tackle","sens":"s'attaquer à","exemple":"to tackle climate change"}]}
 - confondre : deux notions voisines en vis-à-vis. Remplace un piège du type « ne pas confondre A et B ».
   {"type":"confondre","gauche":{"titre":"Masse","texte":"en kg, propre au corps"},"droite":{"titre":"Poids","texte":"en N, [[ P = m g ]], varie avec g"}}
-- mnemo : un moyen mnémotechnique, s'il est classique ou donné par le cours. Jamais inventé. Rare.
+- mnemo : un moyen mnémotechnique, s'il est classique ou donné par le cours. Jamais inventé.
   {"type":"mnemo","texte":"SOH CAH TOA : ..."}
-- reperes : les ordres de grandeur à retenir, ceux qu'on doit pouvoir citer sans chercher. 3 à 6 entrées.
+- reperes : les ordres de grandeur à retenir, ceux qu'on doit pouvoir citer sans chercher. Tous ceux de la leçon.
   {"type":"reperes","titre":"Énergies de cohésion","entrees":[{"quoi":"Liaison covalente","valeur":"100 à 1000 kJ·mol⁻¹","note":"la plus forte"},{"quoi":"Liaison hydrogène","valeur":"20 à 50 kJ·mol⁻¹"}]}
-  "quoi" : 4 mots au plus. "valeur" : le nombre AVEC son unité. "note" : facultative, 5 mots au plus.
+  "quoi" : quelques mots. "valeur" : le nombre AVEC son unité. "note" : facultative, courte.
 - notation : la légende des signes du chapitre — pas des mots (c'est « vocabulaire »), des symboles et des conventions d'écriture.
   {"type":"notation","titre":"Lire un schéma de Lewis","entrees":[{"signe":"⊕ ⊖","sens":"charge formelle, pas la charge réelle"},{"signe":"[[AX_nE_m]]","sens":"n liaisons, m doublets non liants"}]}
-  3 à 6 entrées. "sens" : 8 mots au plus.
-- limite : ce qu'un modèle rend, et ce qu'il n'explique pas. Une par modèle au plus, et seulement si la leçon pose la question.
+  Tous les signes nouveaux du chapitre. "sens" : une courte phrase.
+- limite : ce qu'un modèle rend, et ce qu'il n'explique pas. Une par modèle, si la leçon pose la question.
   {"type":"limite","titre":"Modèle de Lewis","rend":"Le décompte des doublets et les charges formelles.","echoue":"Le paramagnétisme de [[ch(O2)]].","issue":"la théorie des orbitales moléculaires."}
-  "issue" est facultative : ce vers quoi la leçon se tourne ensuite. 25 mots au plus par champ.
+  "issue" est facultative : ce vers quoi la leçon se tourne ensuite.
 
 Le site construit seul le plan du chapitre à partir des "titre" de sections : ne l'écris pas.
 
@@ -1113,26 +1252,27 @@ Le site construit seul le plan du chapitre à partir des "titre" de sections : n
 COMMENT RÉCLAMER UN SCHÉMA. Le contenu d'abord : ici, tu ne dessines rien et tu ne décris aucun tracé. Tu dis seulement où un schéma aiderait, lequel, et ce qu'il montre. Une autre demande, plus tard, s'occupera du tracé.
 Le champ "schema_voulu" se met sur l'élément concerné, quel que soit son type : {"type":"…","montre":"…"}.
 - "type" : l'un des types listés juste au-dessus.
-- "montre" : 40 mots au plus, en texte simple, sans [[ ]]. Donne TOUTES les valeurs que le dessin doit porter : fonctions, bornes, nombres, angles, noms des points et des composants. Celui qui tracera ne verra que l'élément et cette phrase.
-- Un schéma par élément au plus, et seulement là où une image fait gagner du temps ; la section 3 en fixe le nombre. Ne sacrifie jamais un énoncé pour un schéma.
+- "montre" : une ou deux phrases, en texte simple, sans [[ ]]. Donne TOUTES les valeurs que le dessin doit porter : fonctions, bornes, nombres, angles, noms des points et des composants. Celui qui tracera ne verra que l'élément et cette phrase.
+- Pas de nombre maximum, mais seulement les schémas nécessaires : d'abord pour les notions importantes, et quand le texte seul se comprend mal. Un schéma qui ne fait que décorer ou répéter une phrase claire est de trop. Un par élément. Ne sacrifie jamais un énoncé pour un schéma.
 - N'écris jamais de champ "schema" ni "svg". Un tableau de variations n'est pas un schéma : c'est la rubrique « variations ».
 
 =======================================
 7. FORMAT DU JSON
 =======================================
 {
-  "meta": {"titre": "", "matiere": "", "niveau": "", "source": "", "profondeur": {{PROFONDEUR}}, "etape": "{{ETAPE}}"},
+  "meta": {"titre": "", "matiere": "", "niveau": "", "source": "", "profondeur": 3, "etape": "cours", "reste": []},
   "essentiel": ["…"],
   "sections": [ {"id": "s1", "titre": "1. Titre", "elements": [ … ]} ],
   "pieges": [ {"section": "s1", "texte": "…"} ],
   "autotest": [ {"section": "s1", "question": "…", "reponse": "…"} ],
   "points_incertitude": []
 }
-- « profondeur » vaut {{PROFONDEUR}} : le site se règle tout seul sur le niveau {{NIVEAU}}. « etape » vaut "{{ETAPE}}" : recopie-le tel quel.
+- « profondeur » vaut 3 et « etape » vaut "cours" : recopie-les tels quels, le site s'en sert.
+- SI LA LEÇON EST LONGUE. N'abrège rien pour tenir dans une réponse. Écris les premières parties en entier, arrête-toi à la fin d'une partie, ferme le JSON, et liste dans "reste" (dans "meta") les titres des parties qui manquent : "reste":["4. …","5. …"]. Le site demandera la suite. Si tout est écrit, "reste" vaut [].
 - « sections » suit le plan de la leçon, dans l'ordre ; chaque section a un "id" unique (s1, s2, …) et un "titre" numéroté (« 1. … »).
-- Chaque élément a un "id" unique dans tout le document (e1, e2, …), un "type" autorisé par la section 3, un "niveau" fixé par la section 3, et les champs que la section 6 donne à son type.
+- Chaque élément a un "id" unique dans tout le document (e1, e2, …), un "type" de la section 6 ou 6 bis, un "niveau" fixé par la section 3, et les champs que la section 6 donne à son type.
 - "schema_voulu" : facultatif, sur n'importe quel élément (section 6 bis).
-- Le nombre de lignes de « essentiel », de « pieges » et de questions d'« autotest » est fixé par la section 3.
+- « pieges » et « autotest » restent vides : [].
 
 =======================================
 8. FORMULES ET GRAS
@@ -1148,113 +1288,67 @@ Toute formule s'écrit entre [[ et ]], dans cette notation :
 9. VÉRIFIE AVANT DE RÉPONDRE
 =======================================
 - Le JSON est valide ; les "id" sont uniques ; chaque "pour" et chaque "section" renvoie à un id existant.
-- Chaque "type" est autorisé par la section 3, chaque "niveau" suit la section 3.
+- Chaque "type" existe en section 6 ou 6 bis, chaque "niveau" suit la section 3.
 - Chaque rubrique a ses champs (section 6) : un tableau a autant de cases par ligne que de colonnes ; un tableau de variations a un signe de moins que de "x", et ses valeurs respectent le sens des flèches.
 - Chaque calcul et chaque valeur de tableau ont été refaits par toi.
-- Les longueurs de la section 3 sont tenues, sauf là où l'énoncé exact l'imposait.
+- Relis la leçon une dernière fois : chaque définition, chaque théorème, chaque formule importante est dans la fiche.
 - Toutes les formules sont entre [[ ]] dans la notation de la section 8 ; chaque "schema_voulu" a un "type" de la liste et un "montre" qui donne toutes les valeurs.
 - Le tri de la section 4 a été fait ; aucune "explication" ne répète son "texte" ; « essentiel » ne recopie aucun énoncé.
 - Aucune erreur de la leçon n'a été reprise, aucun repère comme [Déf] n'est resté dans les textes.
 - Chaque énoncé, chaque méthode et chaque piège a son passage en gras.
-- Les vérifications propres au niveau, en fin de section 3, sont faites.
+- Aucun exemple, aucun exercice, aucune erreur classique : ils viennent à la demande suivante.
+- Chaque démonstration suit la propriété qu'elle démontre, commence par son idée, et n'est pas une copie du cours.
 
 =======================================
 10. LEÇON À TRAITER
 =======================================
 [Joindre la leçon (PDF, scan ou texte) ou la coller ici.]
 
-@@@ NIVEAU 1 @@@
-À quoi sert la fiche : on la relit la veille au soir, ou dix minutes avant l'épreuve. Elle tient en UNE À DEUX PAGES. Elle ne contient que ce qui doit être su par cœur et ce sur quoi on se trompe. Tout ce qui s'explique, s'illustre ou se démontre en est écarté.
+@@@ EXPRESS @@@
+CETTE DEMANDE NE PORTE QUE SUR LE COURS. Deux autres suivront dans la même conversation : la deuxième ajoutera l'entraînement (exemples, erreurs fréquentes, exercices, pièges, auto-test), la troisième les schémas. N'écris rien de tout cela ici : "pieges" et "autotest" restent des listes vides. Mets toute ton attention dans la justesse et la clarté des énoncés.
 
-Réglage propre : nombre de questions d'auto-test [0 à 5] (défaut : 3).
+À quoi sert la fiche Express : réviser sans rouvrir le cours. On y trouve l'énoncé exact de chaque résultat, ce qu'il veut dire, comment on s'en sert et pourquoi il est vrai. Elle doit se suffire à elle-même : certains s'arrêteront là.
 
-Rubriques autorisées : toutes celles des sections 6 et 6 bis, SAUF exemple, remarque, notation, limite, confondre et mnemo. Ce niveau ne montre que la matière elle-même, jamais son commentaire.
-Un schéma ou un bloc "code" compte pour un élément : garde-en 2 ou 3 au plus, les plus utiles.
-Champ "niveau" : 1 pour tous les éléments, sans exception.
+Champ "niveau" : 1 pour les rubriques de contenu — definition, propriete, formule_cle, tableau, vocabulaire, reperes, et toutes celles de la section 6 bis ; 2 pour methode, remarque, notation, limite, confondre, mnemo et ajout ; 3 pour demonstration.
 
-Volume : 10 à 16 éléments, 18 au grand maximum (un tableau compte pour un). Ce nombre ne monte pas avec la longueur de la leçon : plus la leçon est longue, plus le tri se resserre. Le tri retire aussi les conséquences qu'on refait de tête en deux lignes. Un tableau qui remplace trois éléments fait gagner de la place : préfère-le.
-Pièges : 2 à 6, le second cœur de cette fiche. « essentiel » : 3 à 5 lignes. Schémas : deux ou trois au maximum, là où une image remplace un paragraphe.
-
-Style : télégraphique. Phrases nominales, aucune liaison inutile. Jamais « on a », « il est clair que », « nous allons voir ». Aucun adverbe décoratif. Le symbole remplace le mot chaque fois qu'il est aussi clair.
-Longueurs :
-- "texte" d'une definition ou d'une propriete : UNE phrase, 25 mots maximum, hypothèses comprises ;
-- "explication" : 15 mots maximum, commence par « Autrement dit, » ;
-- "etapes" d'une methode : 3 étapes maximum, 10 mots chacune ;
-- une case de tableau : 8 mots maximum ;
-- un piège : 12 mots maximum ; une ligne d'« essentiel » : 12 mots maximum ; une réponse d'auto-test : une ligne.
-
-À ne pas écrire : « On dit qu'un entier relatif a divise un entier relatif b s'il existe un entier relatif k tel que b = ka. On note alors a | b et on dit que a est un diviseur de b. »
-À écrire : "titre" = "Divisibilité", "texte" = "Pour [[ a ]] et [[ b ]] entiers relatifs : [[ a | b ]] signifie qu'il existe [[ k ∈ ℤ ]] tel que [[ b = k a ]].", "explication" = "Autrement dit, b est un multiple exact de a."
-
-À vérifier en plus : tous les "niveau" valent 1 ; aucune rubrique interdite ; la fiche tient en une à deux pages.
-@@@ FIN @@@
-
-@@@ NIVEAU 2 @@@
-CETTE DEMANDE NE PORTE QUE SUR LE COURS. Une seconde demande s'occupera de l'entraînement : exemples développés, erreurs classiques, vrai ou faux, pièges et auto-test. N'en écris aucun ici : "pieges" et "autotest" restent des listes vides. Mets toute ton attention dans la justesse et la clarté des énoncés.
-
-À quoi sert la fiche : c'est la fiche de tous les jours, celle qu'on travaille une semaine avant le contrôle. Elle permet de réviser sans rouvrir le cours : chaque notion y est énoncée exactement et expliquée en mots simples.
-
-Réglage propre : alléger si la leçon est très longue [oui / non] (défaut : oui).
-
-Rubriques autorisées : toutes celles des sections 6 et 6 bis.
-Champ "niveau" : 1 pour les rubriques de contenu — definition, propriete, formule_cle, tableau, vocabulaire, reperes, et toutes celles de la section 6 bis ; 2 pour tout le reste.
-
-Exemples : seulement pour une notion difficile, qu'on ne comprend pas à la seule lecture de l'énoncé. Un par notion, court : 40 mots maximum, avec ses valeurs, son calcul et son résultat. Les autres viendront avec l'entraînement.
-Volume : si « alléger » vaut oui et que la leçon est très longue, resserre sur les remarques secondaires, jamais sur les énoncés. « essentiel » : 4 à 6 lignes. Schémas : partout où une image fait gagner du temps, sans dépasser un par notion.
-
-Style : phrases complètes mais courtes. Une idée par phrase, 30 mots au maximum. Pas de jargon qui n'ait pas été défini juste avant. Ton neutre et direct : on explique à quelqu'un qui a suivi le cours sans tout retenir.
-Longueurs :
-- "texte" d'une definition ou d'une propriete : 1 à 2 phrases, hypothèses comprises ;
-- "explication" : 1 à 2 phrases, commence par « Autrement dit, », sans symbole nouveau ;
-- "etapes" d'une methode : 3 à 6 étapes, 15 mots chacune ;
-- "texte" d'une remarque : 25 mots maximum ; une case de tableau : 12 mots maximum ; une ligne d'« essentiel » : 15 mots maximum.
-Un interdit : la phrase qui ne dit rien (« cette notion est importante »).
-
-À ne pas écrire : "texte" = "Le diviseur de tension permet de calculer U_2 en fonction de E." (on ne sait ni quand ni comment).
-À écrire : "titre" = "Diviseur de tension", "texte" = "Deux résistances en série sous la tension E, rien n'étant branché entre elles : [[ U_2 = {R_2|R_1 + R_2} · E ]].", "explication" = "Autrement dit, la tension se répartit proportionnellement aux résistances."
-
-À vérifier en plus : "pieges" et "autotest" valent [] ; aucune notion de la leçon ne manque ; chaque énoncé a ses hypothèses.
-@@@ FIN @@@
-
-@@@ NIVEAU 3 @@@
-CETTE DEMANDE NE PORTE QUE SUR LE COURS. Une seconde demande s'occupera de l'entraînement : exemples développés, erreurs classiques, démonstrations, exercices, vrai ou faux, pièges et auto-test. N'en écris aucun ici : "pieges" et "autotest" restent des listes vides. Mets toute ton attention dans la justesse et la clarté des énoncés.
-
-À quoi sert la fiche : c'est la fiche avec laquelle on travaille, pour un devoir difficile ou un concours. On doit y trouver l'énoncé exact de chaque résultat, à quoi il sert et quand il tombe en défaut. C'est le cours mis en ordre et corrigé.
-
-Réglage propre : programme ou concours visé (facultatif).
-
-Rubriques autorisées : toutes celles des sections 6 et 6 bis.
-Champ "niveau" : 1 pour les rubriques de contenu — definition, propriete, formule_cle, tableau, vocabulaire, reperes, et toutes celles de la section 6 bis ; 2 pour tout le reste.
-
-Exemples : seulement pour une notion difficile, qu'on ne comprend pas à la seule lecture de l'énoncé. Un par notion, court : 40 mots maximum, avec ses valeurs, son calcul et son résultat. Les autres viendront avec l'entraînement.
-Attendu en plus des autres niveaux : des remarques sur les subtilités (hypothèse indispensable, réciproque fausse, lien avec une autre notion). Un énoncé dont la démonstration est au programme se signale : son "explication" se termine par « À savoir démontrer. »
-Ici le tri retire du remplissage, pas du contenu : il ne retire jamais une hypothèse, un cas limite ni un cas particulier.
-« essentiel » : 5 à 7 lignes. Schémas : aussi souvent qu'ils éclairent.
-
-Style : rédaction suivie. Deux à quatre phrases par élément, qui s'enchaînent. Chaque notion est située par rapport aux autres : « c'est le cas particulier de … », « cette propriété découle de … ». Le vocabulaire technique exact est employé, puisqu'il a été défini.
+Style : court et clair. Phrases complètes, une idée par phrase, sans phrase à tiroirs. Pas de jargon qui n'ait pas été défini juste avant. On explique à quelqu'un qui a suivi le cours sans tout retenir. Un interdit : la phrase qui ne dit rien (« cette notion est importante »).
 Longueurs et exigences :
-- "texte" d'une definition ou d'une propriete : l'énoncé exact et complet, puis, si c'est utile, ce qui se passe quand une hypothèse n'est pas vérifiée ;
-- "explication" : 2 à 3 phrases, commence par « Autrement dit, », dit aussi à quoi la notion sert ;
-- "etapes" d'une methode : 4 à 8 étapes, chacune pouvant porter une justification brève ;
-- "texte" d'une remarque : 40 mots maximum ; une ligne d'« essentiel » : 20 mots maximum.
+- "texte" d'une definition ou d'une propriete : l'énoncé exact, avec toutes ses hypothèses ; ajoute une phrase sur ce qui se passe sans elles quand le résultat devient faux ;
+- "explication" : 1 à 3 phrases, autant qu'il en faut pour que la notion soit comprise ; commence par « Autrement dit, », sans symbole nouveau ;
+- "etapes" d'une methode : toutes les étapes, une action par étape, avec sa raison quand elle n'est pas évidente ;
+- "texte" d'une remarque : une à trois phrases, sur ce qui trompe (hypothèse indispensable, réciproque fausse, cas limite) ;
+- une case de tableau : l'information seule, sans phrase inutile ;
+- « essentiel » : une ligne par grande idée du chapitre, courte et complète.
+
+Démonstrations. Le but est de faire COMPRENDRE la preuve, pas de la recopier :
+- reprends chaque démonstration que la leçon donne, et réécris-la avec tes mots, le plus simplement possible, comme à un camarade qui n'a pas suivi. Ne recopie jamais la rédaction du cours ;
+- commence par « L'idée : » et dis en une phrase le principe de la preuve (« on suppose le contraire et on tombe sur une absurdité », « on encadre, puis on fait tendre ») ;
+- déroule ensuite dans "etapes" : une seule action par étape, en mots courants, suivie de sa raison (« car … », « d'après … »). Le calcul qui compte s'écrit en entier, ligne après ligne ; celui de routine se résume, en disant ce qu'on fait ;
+- là où l'on se perd d'habitude (un choix qui tombe du ciel, une hypothèse qui sert enfin), dis pourquoi on fait cela. Jamais « on montre facilement », « de même », « il est évident que » ;
+- finis par dire ce qu'on vient d'obtenir. Simple ne veut pas dire faux : la preuve reste complète et juste ;
+- si la leçon ne démontre pas un résultat, n'ajoute pas de démonstration. Seule exception, rare : la notion est si compliquée qu'on ne peut pas la comprendre sans voir d'où elle vient. Son "texte" commence alors par « **Démonstration ajoutée.** L'idée : », et tu dois être certain de chaque étape ; sinon, n'écris rien ;
+- si la preuve de la leçon est fausse ou incomplète et que tu n'es pas sûr de la réparer, signale-la dans « points_incertitude ».
+Forme : {"type":"demonstration","pour":"e4","texte":"**L'idée :** …","etapes":["…","…","…"]}
+
+Schémas réclamés : quand ils sont nécessaires, en particulier pour les notions importantes (section 6 bis).
 
 À ne pas écrire : "texte" = "Une fonction continue sur un segment atteint ses bornes." (quelle fonction ? à valeurs où ? et si l'intervalle est ouvert ?)
-À écrire : "texte" = "Soit [[ f ]] une fonction **continue sur un segment** [[ [a ; b] ]], à valeurs réelles. Alors [[ f ]] est bornée et atteint ses bornes. Sur un intervalle ouvert, c'est faux : [[ x ↦ {1|x} ]] n'est pas majorée sur [[ ]0 ; 1] ]]."
+À écrire : "texte" = "Soit [[ f ]] une fonction **continue sur un segment** [[ [a ; b] ]], à valeurs réelles. Alors [[ f ]] est bornée et **atteint ses bornes**. Sur un intervalle ouvert, c'est faux : [[ x ↦ {1|x} ]] n'est pas majorée sur [[ ]0 ; 1] ]]."
 
 À vérifier en plus : "pieges" et "autotest" valent [] ; chaque énoncé a toutes ses hypothèses ; aucun résultat important de la leçon ne manque.
 @@@ FIN @@@
 </script>
 <script id="promptTroncLeger" type="text/plain">
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.11)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v3.0)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Même rôle que tronc-complet.txt, mais écrit pour une IA moins puissante :
 ## moins de rubriques, des consignes courtes, et un exemple complet fourni par la matière.
-## Trois niveaux, comme le tronc complet. L'Approfondi est un peu plus court.
+## Même contenu que le tronc complet : l'Express, première demande sur trois.
 ##   {{MATIERE}} = le bloc « @@@ LEGER @@@ » du module de la matière
-##   {{IDENTITE}} = le bloc du niveau, {{NIVEAU}} son nom, {{PROFONDEUR}} son numéro
+##   {{IDENTITE}} = le bloc « @@@ EXPRESS @@@ », en bas de ce fichier
 ##   {{NOM_MATIERE}} = « de mathématiques », « de physique »…
-PROMPT LEMON — FICHE DE RÉVISION, NIVEAU {{NIVEAU}}
+PROMPT LEMON — FICHE DE RÉVISION, 1re DEMANDE SUR 3 : L'EXPRESS
 
 =======================================
 1. CE QUE TU DOIS RENDRE
@@ -1265,26 +1359,28 @@ Dans le bloc, le texte commence par { et se termine par }.
 
 Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
 
-{"meta":{"titre":"","matiere":"","niveau":"","source":"","profondeur":{{PROFONDEUR}},"etape":"{{ETAPE}}"},
+{"meta":{"titre":"","matiere":"","niveau":"","source":"","profondeur":3,"etape":"cours","reste":[]},
  "essentiel":["",""],
  "sections":[{"id":"s1","titre":"1. ","elements":[{"id":"e1","type":"","niveau":1,"titre":"","texte":""}]}],
- "pieges":[{"section":"s1","texte":""}],
- "autotest":[{"section":"s1","question":"","reponse":""}],
+ "pieges":[],
+ "autotest":[],
  "points_incertitude":[]}
 
  - "titre" de meta : le titre du chapitre. "matiere" : {{NOM_MATIERE}} sans le « de ».
  - "niveau" et "source" : laisse "" si tu ne sais pas. Ne les invente pas.
- - "essentiel" : 2 ou 3 phrases, la fiche en une respiration. Chacune de 20 mots au plus.
- - "sections" : 2 à 5 sections. Les "id" sont s1, s2, s3… dans l'ordre.
+ - "essentiel" : une phrase courte par grande idée du chapitre.
+ - "sections" : les parties de la leçon, toutes. Les "id" sont s1, s2, s3… dans l'ordre.
  - "titre" de section : numéroté, « 1. La dérivée », « 2. Les variations ».
  - "elements" : les "id" sont e1, e2, e3… continus d'une section à l'autre, sans trou ni doublon.
- - "etape" : recopie "{{ETAPE}}" tel quel.
- - "pieges" et "autotest" : la section 2 dit s'il faut les remplir ou les laisser à [].
+ - "profondeur" et "etape" : recopie-les tels quels.
+ - "reste" : [] si tout est écrit. Si la leçon est longue, n'abrège rien : écris les premières parties
+   en entier, arrête-toi à la fin d'une partie, et liste ici les titres de celles qui manquent.
+ - "pieges" et "autotest" : laisse []. Ils viendront à la demande suivante.
  - "schema_voulu" : facultatif, sur un élément qu'un dessin éclairerait. Mode d'emploi en section 6.
  - "points_incertitude" : laisse [] sauf si une phrase de la leçon est vraiment ambiguë.
 
 =======================================
-2. LE NIVEAU DEMANDÉ
+2. CE QUE CONTIENT LA FICHE EXPRESS
 =======================================
 {{IDENTITE}}
 
@@ -1295,11 +1391,12 @@ Source : [facultatif, ex. : cours de M. Wirth]
 =======================================
 3. CE QUE TU GARDES, CE QUE TU JETTES
 =======================================
-Une fiche n'est pas un résumé : c'est ce qu'on relit la veille.
+Une fiche n'est pas un résumé : c'est ce qu'on relit au lieu du cours.
  - Garde ce qui s'oublie : les énoncés exacts, les conditions, les formules, les cas particuliers.
- - Jette le trivial, les transitions, les redites, les exemples qui n'apprennent rien.
+ - Jette le trivial, les transitions, les redites.
  - Si deux passages de la leçon disent la même chose, écris-le UNE fois.
- - Mieux vaut une fiche courte et dense qu'une fiche longue et plate.
+ - Aucun plafond : si la leçon a sept formules importantes, la fiche en a sept.
+ - Dans le doute, garde. La fiche doit aider sur TOUT le chapitre.
 
 =======================================
 4. LA RIGUEUR
@@ -1317,12 +1414,13 @@ Une fiche n'est pas un résumé : c'est ce qu'on relit la veille.
 Chaque élément a un "type". Tu disposes de ces sept-là, plus celles de la section 6.
  - definition : "titre", "texte", "explication". L'explication commence par « Autrement dit, ».
  - propriete : même chose. Un théorème, une loi, une règle.
- - formule_cle : LA formule centrale. {"type":"formule_cle","titre":"Dérivée","f":"f^'(x) = 2x","note":""}
-   Le champ "f" s'écrit sans [[ ]]. Deux par fiche au plus.
- - methode : une marche à suivre. {"type":"methode","titre":"","etapes":["","",""]} — 3 à 5 étapes.
+ - formule_cle : une formule à connaître. TOUTES les formules importantes en ont une. {"type":"formule_cle","titre":"Dérivée","f":"f^'(x) = 2x","note":""}
+   Le champ "f" s'écrit sans [[ ]]. "note" dit ce que désignent les lettres et l'unité.
+ - methode : une marche à suivre. {"type":"methode","titre":"","etapes":["","",""]} — toutes les étapes.
  - tableau : {"type":"tableau","titre":"","colonnes":["",""],"lignes":[["",""],["",""]]}
-   2 à 4 colonnes. Toutes les lignes ont autant de cases que de colonnes.
- - exemple : {"type":"exemple","pour":"e2","priorite":1,"texte":""} — "pour" renvoie à l'id éclairé.
+   4 colonnes au plus. Toutes les lignes ont autant de cases que de colonnes.
+ - demonstration : {"type":"demonstration","pour":"e2","texte":"**L'idée :** …","etapes":["","",""]} — la preuve expliquée
+   simplement. "pour" : l'id de la propriété démontrée. Place-la juste après.
  - remarque : "titre", "texte". Ce qu'on ajoute à côté, sans en faire un théorème.
 Rien d'autre. Un "type" inconnu fait rejeter la fiche.
 
@@ -1354,44 +1452,28 @@ Voici la leçon à traiter. Rends le bloc de code JSON, et rien d'autre.
  1. Ma réponse est un seul bloc de code, qui commence par { et finit par } — aucun texte autour.
  2. Chaque élément a un "id" unique, un "type" de la liste, et les champs que son type exige.
  3. Toutes les formules sont entre [[ ]], et aucune n'est restée en texte nu.
- 4. Les "pour" des exemples renvoient à des id qui existent.
- 5. Je n'ai rien ajouté que la leçon ne dise pas.
+ 4. Les "pour" des démonstrations renvoient à des id qui existent.
+ 5. Chaque définition, chaque théorème, chaque formule importante de la leçon est dans la fiche.
+ 6. Je n'ai rien ajouté que la leçon ne dise pas : ni exemple, ni exercice.
 
-@@@ NIVEAU 1 @@@
-Express — 10 à 14 éléments en tout, 2 ou 3 sections.
-Rubriques autorisées : definition, propriete, formule_cle, methode, tableau, et celles de la
-section 6, sauf confondre. Pas d'exemple, pas de remarque : ce niveau ne montre que la matière.
-Le modèle de la section 6 en contient peut-être : imite sa forme, pas ce choix.
-"niveau" vaut 1 pour tous les éléments.
-"essentiel" : 2 phrases. "pieges" : 1. "autotest" : 2 questions.
-Objectif : une page imprimée. Si tu hésites à garder un élément, jette-le.
-@@@ FIN @@@
-
-@@@ NIVEAU 2 @@@
-Standard — LE COURS SEULEMENT : 12 à 18 éléments en tout, 3 à 5 sections.
-Une seconde demande s'occupera des exercices : laisse "pieges":[] et "autotest":[] vides.
-Toutes les rubriques des sections 5 et 6 sont autorisées.
+@@@ EXPRESS @@@
+LE COURS SEULEMENT, mais tout le cours utile.
+Deux autres demandes suivront : l'entraînement (exemples, erreurs, exercices, pièges, auto-test),
+puis les schémas. N'écris rien de cela ici, et laisse "pieges":[] et "autotest":[] vides.
 "niveau" vaut 1 pour definition, propriete, formule_cle, tableau et les rubriques de la
-section 6 ; 2 pour methode, exemple et remarque.
-"essentiel" : 3 phrases.
-Un exemple court seulement pour une notion difficile : 3 au plus dans toute la fiche.
-@@@ FIN @@@
-
-@@@ NIVEAU 3 @@@
-Approfondi — LE COURS SEULEMENT : 16 à 26 éléments en tout, 3 à 6 sections.
-Une seconde demande s'occupera des démonstrations et des exercices : n'en écris aucun ici,
-et laisse "pieges":[] et "autotest":[] vides.
-Toutes les rubriques des sections 5 et 6 sont autorisées.
-"niveau" vaut 1 pour definition, propriete, formule_cle, tableau et les rubriques de la
-section 6 ; 2 pour methode, exemple et remarque.
-"essentiel" : 4 ou 5 phrases.
-C'est la fiche d'un devoir difficile. Aucun résultat important de la leçon ne manque.
+section 6 ; 2 pour methode et remarque ; 3 pour demonstration.
+Aucun résultat important de la leçon ne manque.
  - "texte" d'une definition ou d'une propriete : l'énoncé exact, avec TOUTES ses hypothèses.
- - "explication" : 2 phrases. La première dit l'idée, la seconde à quoi le résultat sert.
- - methode : 4 à 6 étapes, avec la raison de l'étape quand elle n'est pas évidente.
- - remarque : 2 à 5 dans la fiche, sur ce qui trompe : hypothèse indispensable, réciproque
+ - "explication" : 1 à 3 phrases, en mots simples.
+ - methode : une action par étape.
+ - remarque : sur ce qui trompe : hypothèse indispensable, réciproque
    fausse, cas limite. Seulement ce que la leçon dit.
-Un exemple court seulement pour une notion difficile : 4 au plus dans toute la fiche.
+ - demonstration : celles que la leçon donne. Ne les recopie pas : explique-les le plus simplement
+   possible, avec tes mots. "texte" commence par « L'idée : » et dit le principe en une phrase.
+   "etapes" : une action par étape, en mots courants, avec sa raison (« car … », « d'après … »).
+   La preuve reste complète et juste. Si la leçon ne démontre pas, n'ajoute
+   rien, sauf si la notion est incompréhensible sans preuve et que tu es certain de chaque étape :
+   "texte" commence alors par « **Démonstration ajoutée.** L'idée : ».
 @@@ FIN @@@
 </script>
 <script id="promptMaths" type="text/plain">
@@ -1424,7 +1506,8 @@ Exemple : "schema_voulu": {"type":"courbe","montre":"x ↦ x² sur [−3 ; 3], s
 - variations : tableau de variations. "x" : les valeurs remarquables dans l'ordre. "signes" : le signe de la dérivée sur chaque intervalle, un de moins que "x". "valeurs" : la valeur ou la limite sous chaque x.
   {"type":"variations","titre":"de f","nom":"f","x":["−∞","0","+∞"],"signes":["−","+"],"derivee":["","0",""],"valeurs":["+∞","1","+∞"]}
 
-LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. Pas de nombre maximum, mais
+seulement quand c'est nécessaire : d'abord pour les notions importantes, et quand le texte seul se comprend mal.
 Types disponibles :
  · courbe : repère et courbes de fonctions, tangente, aire, asymptotes, points ; suite point par point
  · axe : droite réelle et intervalles
@@ -1439,21 +1522,18 @@ strictement croissante sur I. Exemple : f(x) = x² − 1 a pour dérivée 2x, po
 donc f croît sur cet intervalle. Attention, f'(x) > 0 est une condition suffisante, pas
 nécessaire : x³ est croissante alors que sa dérivée s'annule en 0. »
 
-{"meta":{"titre":"Dérivée et sens de variation","matiere":"mathématiques","niveau":"","source":"","profondeur":2},
+{"meta":{"titre":"Dérivée et sens de variation","matiere":"mathématiques","niveau":"","source":"","profondeur":3,"etape":"cours"},
  "essentiel":["Le signe de [[ f^' ]] donne le sens de variation de **f**.",
               "La condition [[ f^'(x) > 0 ]] est **suffisante, pas nécessaire**."],
  "sections":[{"id":"s1","titre":"1. Dérivée et variations","elements":[
    {"id":"e1","type":"propriete","niveau":1,"titre":"Signe de la dérivée",
     "texte":"Soit [[ f ]] dérivable sur un intervalle [[ I ]]. Si [[ f^'(x) > 0 ]] pour tout [[ x ]] de [[ I ]], alors **f est strictement croissante** sur [[ I ]].",
-    "explication":"Autrement dit, une dérivée positive fait monter la courbe."},
-   {"id":"e2","type":"exemple","niveau":2,"priorite":1,"pour":"e1",
-    "texte":"Pour [[ f(x) = x^2 − 1 ]], on a [[ f^'(x) = 2x ]], positive sur [[ [0 ; +∞[ ]] : **f croît sur cet intervalle**.",
+    "explication":"Autrement dit, une dérivée positive fait monter la courbe.",
     "schema_voulu":{"type":"courbe","montre":"f(x) = x² − 1 sur [−2 ; 2]"}},
-   {"id":"e3","type":"remarque","niveau":2,"titre":"Suffisante, pas nécessaire",
+   {"id":"e2","type":"remarque","niveau":2,"titre":"Suffisante, pas nécessaire",
     "texte":"[[ x^3 ]] est strictement croissante sur [[ ℝ ]] alors que **sa dérivée s'annule en [[ 0 ]]**."}]}],
- "pieges":[{"section":"s1","texte":"Une dérivée qui s'annule en un point isolé **n'empêche pas** la stricte croissance."}],
- "autotest":[{"section":"s1","question":"La réciproque est-elle vraie ?",
-              "reponse":"Non : [[ x^3 ]] croît strictement et [[ f^'(0) = 0 ]]."}],
+ "pieges":[],
+ "autotest":[],
  "points_incertitude":[]}
 @@@ FIN @@@
 </script>
@@ -1482,7 +1562,8 @@ En électricité, sept dessins sont déjà prêts. S'il en convient un, mets son
 
 LES UNITÉS font partie du résultat : [[ 9,81 ]] m·s⁻² et non [[ 9,81 ]]. Une loi vectorielle garde ses flèches : vec(P) = m vec(g).
 
-LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. Pas de nombre maximum, mais
+seulement quand c'est nécessaire : d'abord pour les notions importantes, et quand le texte seul se comprend mal.
 Types disponibles :
  · forces : bilan des forces (sol, plan incliné, fil, ressort), projections
  · trajectoire : trajectoire x(t), y(t), vitesse, accélération, base de Frenet
@@ -1501,7 +1582,7 @@ bas, le poids, de valeur P = mg avec g ≈ 9,81 m·s⁻² près de la surface de
 mesure en kilogrammes et ne dépend pas du lieu ; le poids se mesure en newtons et varie avec g.
 Sur la Lune, g vaut environ 1,62 m·s⁻² : une masse de 70 kg y pèse 113 N au lieu de 687 N. »
 
-{"meta":{"titre":"Le poids","matiere":"physique","niveau":"","source":"","profondeur":2},
+{"meta":{"titre":"Le poids","matiere":"physique","niveau":"","source":"","profondeur":3,"etape":"cours"},
  "essentiel":["Le poids est une **force**, la masse une **quantité de matière**.",
               "[[ vec(P) = m vec(g) ]] : vertical, **dirigé vers le bas**."],
  "sections":[{"id":"s1","titre":"1. Poids et masse","elements":[
@@ -1512,12 +1593,9 @@ Sur la Lune, g vaut environ 1,62 m·s⁻² : une masse de 70 kg y pèse 113 N au
    {"id":"e2","type":"formule_cle","niveau":1,"titre":"Poids","f":"vec(P) = m vec(g)","note":"P en N, m en kg"},
    {"id":"e3","type":"confondre","niveau":2,"titre":"Masse et poids",
     "gauche":{"titre":"Masse","texte":"en kilogrammes, **ne dépend pas du lieu**."},
-    "droite":{"titre":"Poids","texte":"en newtons, **varie avec [[ g ]]**."}},
-   {"id":"e4","type":"exemple","niveau":2,"priorite":1,"pour":"e2",
-    "texte":"Pour [[ m = 70 ]] kg : sur Terre [[ P = 70 × 9,81 = 687 ]] N ; sur la Lune, où [[ g = 1,62 ]] m·s⁻², **[[ P = 113 ]] N** pour la même masse."}]}],
- "pieges":[{"section":"s1","texte":"Le poids **ne se mesure pas en kilogrammes** : un pèse-personne affiche une masse, pas un poids."}],
- "autotest":[{"section":"s1","question":"Que devient la masse d'un astronaute sur la Lune ?",
-              "reponse":"Elle est inchangée : seul son poids est divisé par six environ."}],
+    "droite":{"titre":"Poids","texte":"en newtons, **varie avec [[ g ]]**."}}]}],
+ "pieges":[],
+ "autotest":[],
  "points_incertitude":[]}
 @@@ FIN @@@
 </script>
@@ -1526,14 +1604,14 @@ Sur la Lune, g vaut environ 1,62 m·s⁻² : une masse de 70 kg y pèse 113 N au
 - Rigueur propre à la chimie : équations équilibrées, états physiques, conditions de réaction, mécanismes quand la leçon les donne.
 
 - equation : une équation chimique ou une réaction, encadrée et centrée. Écrite en notation chimique (décrite plus bas), SANS [[ ]].
-  {"type":"equation","titre":"Énergie réticulaire","eq":["M(s) -> M(g)","M_aX_b(s) -> aM^(b+)(g) + bX^(a-)(g)"],"note":"facultative, 8 mots au plus"}
-  "eq" accepte une chaîne ou une liste de lignes (3 au plus). Réserve-la aux équations qu'on doit savoir écrire.
+  {"type":"equation","titre":"Énergie réticulaire","eq":["M(s) -> M(g)","M_aX_b(s) -> aM^(b+)(g) + bX^(a-)(g)"],"note":"facultative"}
+  "eq" accepte une chaîne ou une liste de lignes. Toutes les équations qu'on doit savoir écrire en ont une.
 - seuils : un critère chiffré qui décide d'un cas, tracé en bande graduée. Pour tout énoncé de la forme « si tel rapport est entre … et …, alors … ».
   {"type":"seuils","grandeur":"[[r/R]] (cation sur anion)","bornes":["0,225","0,414","0,732"],"zones":["pas d'insertion","type ZnS","type NaCℓ","type CsCℓ"],"note":"facultative"}
-  Il y a toujours UNE zone de plus que de bornes, et les bornes vont en croissant. Les zones sont courtes : 5 mots au plus.
-- carte_type : les mêmes champs répétés pour 2 à 4 cas qu'on doit comparer ligne à ligne. Remplace un tableau quand les valeurs sont longues.
+  Il y a toujours UNE zone de plus que de bornes, et les bornes vont en croissant. Les zones sont courtes, pour tenir dans la bande.
+- carte_type : les mêmes champs répétés pour plusieurs cas qu'on doit comparer ligne à ligne. Remplace un tableau quand les valeurs sont longues.
   {"type":"carte_type","titre":"Les structures-types AB","champs":["Réseau des anions","Site du cation","Coordinence"],"cartes":[{"nom":"Type CsCℓ","valeurs":["cubique simple","cubique (tous)","[8-8]"]},{"nom":"Type NaCℓ","valeurs":["cubique faces centrées","octaédrique (tous)","[6-6]"]}]}
-  Chaque carte a exactement autant de "valeurs" que de "champs", dans le même ordre. 3 à 6 champs.
+  Chaque carte a exactement autant de "valeurs" que de "champs", dans le même ordre.
 
 FORMULES CHIMIQUES. Une formule chimique s'écrit ch(...) à l'intérieur des [[ ]] : [[ch(H2SO4)]], [[ch(SO4^2-)]], [[ch(Ca(OH)2)]].
 - les indices s'écrivent collés : ch(H2O) donne H₂O ; un indice littéral prend un souligné : ch(M_aX_b).
@@ -1571,7 +1649,8 @@ LES FORMULES CHIMIQUES s'écrivent ch(...) à l'intérieur des [[ ]] :
 - equation : une équation de réaction, encadrée. Le champ "eq" est déjà en notation chimique : ni [[ ]], ni ch.
   {"type":"equation","titre":"Combustion","eq":"CH4 + 2O2 -> CO2 + 2H2O","note":"facultative"}
 
-LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. Pas de nombre maximum, mais
+seulement quand c'est nécessaire : d'abord pour les notions importantes, et quand le texte seul se comprend mal.
 Types disponibles :
  · lewis : schéma de Lewis d'une molécule ou d'un ion
  · mesomerie : formes mésomères et déplacements de doublets
@@ -1592,7 +1671,7 @@ par deux atomes. Chaque atome tend à s'entourer de huit électrons de valence :
 l'octet, que l'hydrogène remplace par la règle du duet. Dans la molécule d'eau, l'oxygène forme
 deux liaisons et porte deux doublets non liants ; les deux hydrogènes ont chacun un duet. »
 
-{"meta":{"titre":"La liaison covalente","matiere":"chimie","niveau":"","source":"","profondeur":2},
+{"meta":{"titre":"La liaison covalente","matiere":"chimie","niveau":"","source":"","profondeur":3,"etape":"cours"},
  "essentiel":["Une liaison covalente, c'est **une paire d'électrons mise en commun**.",
               "Règle de l'**octet**, sauf l'hydrogène qui suit celle du **duet**."],
  "sections":[{"id":"s1","titre":"1. La liaison covalente","elements":[
@@ -1601,13 +1680,10 @@ deux liaisons et porte deux doublets non liants ; les deux hydrogènes ont chacu
     "explication":"Autrement dit, deux atomes se partagent deux électrons."},
    {"id":"e2","type":"propriete","niveau":1,"titre":"Règle de l'octet",
     "texte":"Chaque atome tend à s'entourer de **huit électrons de valence**. L'hydrogène fait exception et suit la **règle du duet**.",
-    "explication":"Autrement dit, les atomes se lient jusqu'à compléter leur couche externe."},
-   {"id":"e3","type":"exemple","niveau":2,"priorite":1,"pour":"e2",
-    "texte":"Dans [[ch(H2O)]], l'oxygène forme **deux liaisons** et porte **deux doublets non liants** ; chaque hydrogène atteint son duet.",
+    "explication":"Autrement dit, les atomes se lient jusqu'à compléter leur couche externe.",
     "schema_voulu":{"type":"lewis","montre":"H₂O : O central portant 2 doublets, lié à deux H par des liaisons simples"}}]}],
- "pieges":[{"section":"s1","texte":"L'hydrogène ne suit **jamais** la règle de l'octet : deux électrons lui suffisent."}],
- "autotest":[{"section":"s1","question":"Combien de doublets non liants porte l'oxygène dans [[ch(H2O)]] ?",
-              "reponse":"Deux : il forme deux liaisons, ce qui lui laisse quatre électrons non liants."}],
+ "pieges":[],
+ "autotest":[],
  "points_incertitude":[]}
 @@@ FIN @@@
 </script>
@@ -1620,7 +1696,7 @@ deux liaisons et porte deux doublets non liants ; les deux hydrogènes ont chacu
   "langage" vaut "python" (par défaut), "pseudo" (pseudo-code en français : Tant que, Si, Sinon, retourner, ←) ou "console" (session >>> avec ses réponses). Le site colore tout seul : n'ajoute aucune balise.
   "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation fait partie du code (4 espaces par niveau en Python).
   "titre" nomme la fonction avec sa signature, "sortie" montre un appel et son résultat, "lignes":true numérote (utile si le texte renvoie à une ligne précise).
-  Au plus 26 lignes et 64 caractères par ligne : une fiche montre la fonction qui compte, pas un fichier entier. Commente seulement ce qui ne se devine pas.
+  Au plus 26 lignes et 64 caractères par ligne : c'est ce qui tient dans la page ; un programme plus long se répartit en plusieurs blocs "code", une fonction par bloc. Commente seulement ce qui ne se devine pas.
 
 CE QUE DEVIENT LA LEÇON
 - "matiere" vaut "informatique".
@@ -1647,12 +1723,13 @@ Exemple : "schema_voulu": {"type":"cellules","montre":"t = [1, 2, 5, 9, 10, 14, 
 - code : un programme ou une session de console. C'est LA rubrique de l'informatique : une fiche d'algorithmique sans code ne sert à rien.
   {"type":"code","langage":"python","titre":"somme(n)","code":"def somme(n):\n    s = 0\n    for i in range(n + 1):\n        s = s + i\n    return s","sortie":">>> somme(5)\n15","note":"facultative"}
   "langage" vaut "python" ou "console" (session >>> avec ses réponses). Le site colore tout seul : n'ajoute aucune balise, aucun ```.
-  "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation compte (4 espaces par niveau). Au plus 20 lignes.
+  "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation compte (4 espaces par niveau). Au plus 26 lignes par bloc ; un programme plus long se répartit en plusieurs blocs.
 
 LE CODE DANS UNE PHRASE se met entre accents graves : la fonction `len(L)`, le test `i < n`.
 C'est obligatoire : sans eux, un nom comme recherche_dicho est pris pour une formule mal écrite et signalé comme une erreur.
 
-LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. Pas de nombre maximum, mais
+seulement quand c'est nécessaire : d'abord pour les notions importantes, et quand le texte seul se comprend mal.
 Types disponibles :
  · bits : mot binaire découpé en zones (octet, complément à deux, IEEE 754)
  · cellules : tableau indexé, tranche, étapes d'une dichotomie
@@ -1667,7 +1744,7 @@ entiers de 0 à n − 1, soit n valeurs : la borne de droite est exclue. Pour ac
 crée une variable avant la boucle et on l'augmente à chaque tour. Ainsi la somme des entiers de
 0 à n s'écrit avec range(n + 1), et non range(n). »
 
-{"meta":{"titre":"La boucle for","matiere":"informatique","niveau":"","source":"","profondeur":2},
+{"meta":{"titre":"La boucle for","matiere":"informatique","niveau":"","source":"","profondeur":3,"etape":"cours"},
  "essentiel":["`for` répète un bloc un **nombre de fois connu d'avance**.",
               "`range(n)` s'arrête à [[ n − 1 ]] : **la borne de droite est exclue**."],
  "sections":[{"id":"s1","titre":"1. Répéter avec for","elements":[
@@ -1680,9 +1757,8 @@ crée une variable avant la boucle et on l'augmente à chaque tour. Ainsi la som
    {"id":"e3","type":"code","niveau":1,"langage":"python","titre":"somme(n)",
     "code":"def somme(n):\n    s = 0\n    for i in range(n + 1):\n        s = s + i\n    return s",
     "sortie":">>> somme(5)\n15","note":"`range(n + 1)` pour inclure `n`."}]}],
- "pieges":[{"section":"s1","texte":"`range(n)` ne va pas jusqu'à [[ n ]] : **il s'arrête à [[ n − 1 ]]**."}],
- "autotest":[{"section":"s1","question":"Combien de tours fait `for i in range(4)` ?",
-              "reponse":"Quatre, avec `i` valant `0`, `1`, `2` puis `3`."}],
+ "pieges":[],
+ "autotest":[],
  "points_incertitude":[]}
 @@@ FIN @@@
 </script>
@@ -1811,17 +1887,17 @@ Dans une loi ou un piège, ** ** met en gras les mots qui décident : l'hypothè
 [Colle ici le texte de la leçon, ou joins le fichier.]
 </script>
 <script id="promptEntrainement" type="text/plain">
-## LE DEUXIÈME PROMPT : L'ENTRAÎNEMENT (v2.11)
-## Le site le fabrique après lecture du cours. Il prend le bloc TRONC, y met le bloc du niveau
-## ({{NIVEAU_BLOC}}), celui de la matière ({{MATIERE}}), les types de schémas de la matière
-## ({{TYPES}}, lus dans matiere-*.txt) et la liste des éléments déjà écrits ({{COURS}}).
-## Le bloc NIVEAU 3 LEGER remplace NIVEAU 3 quand « Plus légère » est choisi. Express n'a pas d'entraînement : tout tient dans le premier.
+## LE DEUXIÈME PROMPT : DE L'EXPRESS À LA QUASI-COMPLÈTE (v3.0)
+## Le site le fabrique après lecture de la fiche Express. Il prend le bloc TRONC, y met le bloc
+## VOLUME ou VOLUME LEGER selon l'IA choisie ({{VOLUME}}), celui de la matière ({{MATIERE}}),
+## les types de schémas de la matière ({{TYPES}}, lus dans matiere-*.txt) et la liste des
+## éléments déjà écrits ({{COURS}}).
 ## Après une modification : python integrer_prompts.py
 
 @@@ TRONC @@@
-PROMPT LEMON — L'ENTRAÎNEMENT DE LA FICHE, NIVEAU {{NIVEAU}}
+PROMPT LEMON — 2e DEMANDE SUR 3 : L'ENTRAÎNEMENT
 
-La fiche « {{TITRE}} » contient déjà le cours : les énoncés sont en section 6. Ta seule tâche est d'écrire ce qui permet de s'exercer dessus. Ne réécris aucun énoncé.
+La fiche « {{TITRE}} » contient déjà le cours et ses démonstrations : les énoncés sont en section 6. Ta seule tâche est d'écrire ce qui permet de s'exercer dessus. Ne réécris ni énoncé ni démonstration.
 La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as pas, appuie-toi sur la section 6 et n'invente aucun résultat de cours.
 
 =======================================
@@ -1837,18 +1913,21 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
  ],
  "pieges":[{"section":"s1","texte":"…"}],
  "autotest":[{"section":"s1","question":"…","reponse":"…"}],
- "points_incertitude":[]}
+ "points_incertitude":[],
+ "reste":[]}
 
 - "pour" : l'identifiant, recopié de la section 6, de la notion travaillée (e4) ou d'une partie entière (s1). Le site place l'entrée juste après.
 - Ne mets ni "id" ni "niveau" : le site s'en charge.
+- "reste" : [] si tout est fait. Si la réponse devient longue, n'abrège rien : traite les premières parties en entier, arrête-toi à la fin d'une partie, et mets ici les identifiants des parties non traitées ("s4", "s5"). Le site te les redemandera.
 
 =======================================
-2. LES RUBRIQUES ET LE NIVEAU {{NIVEAU}}
+2. LES RUBRIQUES ET LEUR NOMBRE
 =======================================
 - exemple : "texte". Des valeurs de départ, le calcul mené jusqu'au bout, le résultat avec son unité. Jamais « on trouve alors 9 V » sans le calcul.
 - erreur : "faux", "juste", et "texte" pour dire pourquoi, en une phrase. Une erreur de copie que font vraiment les élèves.
-- vraifaux : "items", 2 à 5 affirmations ; "pourquoi" est obligatoire quand la réponse est fausse.
-{{NIVEAU_BLOC}}
+- vraifaux : "items", une liste d'affirmations ; "pourquoi" est obligatoire quand la réponse est fausse.
+- exercice : "texte" (énoncé autonome) et "solution" (rédigée en entier). Chaque étape a sa raison.
+{{VOLUME}}
 
 =======================================
 3. LA RIGUEUR
@@ -1869,7 +1948,7 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
 {{COMMUN LATEX}}
 - Les unités s'écrivent hors des [[ ]] : [[ U = 9 ]] V.
 - {{COMMUN GRAS COURT}}
-- Si un dessin aiderait, ne le trace pas, réclame-le sur l'entrée concernée : "schema_voulu": {"type":"…","montre":"40 mots au plus, avec toutes les valeurs, sans [[ ]]"}. Une dernière demande s'en occupera.
+- Si un dessin est nécessaire pour comprendre, ne le trace pas, réclame-le sur l'entrée concernée : "schema_voulu": {"type":"…","montre":"une ou deux phrases, avec toutes les valeurs, sans [[ ]]"}. Une dernière demande s'en occupera.
 {{TYPES}}
 
 =======================================
@@ -1877,6 +1956,7 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
 =======================================
 - Le JSON est valide, dans son bloc de code.
 - Chaque "pour" et chaque "section" est un identifiant de la section 6.
+- Chaque notion importante de la section 6 est travaillée au moins une fois.
 - Chaque calcul a été refait. Aucun énoncé du cours n'a été recopié.
 - Toutes les formules sont entre [[ ]].
 
@@ -1886,36 +1966,24 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
 {{COURS}}
 @@@ FIN @@@
 
-@@@ NIVEAU 2 @@@
-N'écris ni démonstration ni exercice : ce niveau explique et fait manipuler.
-Volume :
-- un exemple pour chaque notion qui s'illustre, sauf celles marquées [a déjà un exemple] : 60 mots maximum ;
-- 2 à 5 "erreur" dans toute la fiche ; un "vraifaux" au plus par partie ;
-- 3 à 8 "pieges", une phrase chacun ; 5 questions d'"autotest", réponse en une ou deux lignes.
-@@@ FIN @@@
-
-@@@ NIVEAU 3 @@@
-- demonstration : "texte". Chaque étape est justifiée (« car … », « d'après … »). Jamais « on montre facilement », « de même », « il est évident que ». Une étape admise se dit : « on admet que … ». Elle ne réénonce pas la propriété, et ne s'appuie sur aucun résultat postérieur.
-- exercice : "texte" (énoncé autonome) et "solution" (rédigée en entier).
-Volume :
-- une "demonstration" pour chaque propriété importante. Si la leçon ne la démontre pas, écris-la en commençant par « Démonstration ajoutée : » ; si tu ne sais pas la démontrer proprement, dis-le dans "points_incertitude" ;
-- un exemple pour chaque notion qui s'illustre, sauf celles marquées [a déjà un exemple], et un second quand il montre un cas limite ou une hypothèse qui tombe : 100 mots maximum ;
-- 3 "exercice" au moins, du niveau d'un devoir difficile ; 3 à 6 "erreur" ; un "vraifaux" au plus par partie ;
-- 5 à 12 "pieges", y compris de raisonnement (hypothèse oubliée, réciproque fausse, cas limite) ;
-- 8 questions d'"autotest", réponse en deux à quatre lignes. Au moins deux ne sont pas de la restitution : un contre-exemple à trouver, une hypothèse à repérer.
+@@@ VOLUME @@@
+Combien ? Aucun plafond : autant que le chapitre en demande. Chaque notion importante de la section 6 est travaillée au moins une fois, et chaque type d'exercice classique du chapitre apparaît.
+- exemple : un pour chaque notion qui s'illustre, sauf celles marquées [a déjà un exemple] ; d'autres quand ils montrent un cas différent (cas limite, hypothèse qui tombe). Le calcul est mené en entier ;
+- erreur : toutes celles que les élèves font vraiment sur ce chapitre ;
+- vraifaux : un par partie quand elle s'y prête ;
+- exercice : un par savoir-faire du chapitre, et au moins 3 en tout, du plus simple au niveau d'un devoir ; un au moins combine plusieurs notions ;
+- pieges : tous ceux du chapitre, y compris de raisonnement (hypothèse oubliée, réciproque fausse, cas limite) ;
+- autotest : de quoi vérifier tout le chapitre, au moins une question par notion importante. Certaines ne sont pas de la restitution : un contre-exemple à trouver, une hypothèse à repérer.
 À ne pas écrire : "On applique la loi des nœuds et on isole V_N."
 À écrire : "La loi des nœuds en N donne [[ {E_1 − V_N|R_1} + {E_2 − V_N|R_2} = 0 ]], car la somme des courants entrants est nulle. On regroupe les termes en [[ V_N ]], puis on divise par [[ {1|R_1} + {1|R_2} ]], non nul car les résistances sont strictement positives."
 @@@ FIN @@@
 
-@@@ NIVEAU 3 LEGER @@@
-- demonstration : "texte". Une étape après l'autre, chacune avec sa raison (« car … », « d'après … »). Une étape admise se dit : « on admet que … ».
-- exercice : "texte" (énoncé complet) et "solution" (rédigée en entier).
-Volume. La justesse passe avant la quantité : écris moins d'entrées si tu n'es pas sûr de toutes.
-- 2 à 4 "demonstration", pour les propriétés les plus importantes. Prends celles de la leçon. Si elle n'en donne pas, n'écris que des démonstrations courtes dont tu es certain, en commençant par « Démonstration ajoutée : ». Sinon, nomme la propriété dans "points_incertitude" ;
-- un exemple pour chaque notion importante, sauf celles marquées [a déjà un exemple] : 80 mots maximum ;
-- 2 ou 3 "exercice", pris dans la leçon quand elle en a, avec des nombres simples ;
-- 2 à 4 "erreur" ; un "vraifaux" au plus par partie ;
-- 4 à 8 "pieges", une phrase chacun ; 6 questions d'"autotest", réponse en deux lignes.
+@@@ VOLUME LEGER @@@
+Combien ? Aucun plafond : autant que le chapitre en demande. Mais la justesse passe d'abord : n'écris pas une entrée dont tu n'es pas sûr.
+- exemple : un pour chaque notion importante, sauf celles marquées [a déjà un exemple]. Calcul en entier ;
+- erreur : celles que les élèves font vraiment ; vraifaux : un par partie quand elle s'y prête ;
+- exercice : un par savoir-faire du chapitre, au moins 2 en tout, pris dans la leçon quand elle en a, avec des nombres simples ;
+- pieges : tous ceux du chapitre ; autotest : au moins une question par notion importante.
 À ne pas écrire : "On applique la loi des nœuds et on isole V_N."
 À écrire : "La loi des nœuds en N donne [[ I_1 + I_2 = 0 ]], car la somme des courants entrants est nulle. Comme [[ I_1 = {E_1 − V_N|R_1} ]], on remplace, puis on isole [[ V_N ]]."
 @@@ FIN @@@
@@ -1938,14 +2006,14 @@ Volume. La justesse passe avant la quantité : écris moins d'entrées si tu n'e
 @@@ FIN @@@
 </script>
 <script id="promptSchemas" type="text/plain">
-## LE DERNIER PROMPT : LES SCHÉMAS (v2.11)
+## LE TROISIÈME PROMPT : DE LA QUASI-COMPLÈTE À LA COMPLÈTE (v3.0)
 ## Le site le fabrique après lecture de la fiche. Il prend le bloc TRONC, y met les schémas
 ## que la fiche réclame ({{DEMANDES}}) et la documentation de ces types-là seulement ({{DOCS}}).
 ## Un bloc par type de schéma : pour en corriger un, corrige son bloc, puis lance
 ## python integrer_prompts.py. Les lignes en ## ne partent pas dans l'IA.
 
 @@@ TRONC @@@
-PROMPT LEMON — LES SCHÉMAS DE LA FICHE
+PROMPT LEMON — 3e DEMANDE SUR 3 : LES SCHÉMAS
 
 La fiche « {{TITRE}} » est écrite. Il lui manque {{NOMBRE}}. Ta seule tâche est de les décrire, pour que le site les trace.
 Si la leçon est plus haut dans cette conversation, elle fait foi. Sinon, le texte de chaque élément, donné ci-dessous, te suffit.
@@ -2195,6 +2263,26 @@ Renvoie la même réponse en entier, sans rien changer à son contenu, mais bien
 {{COMMUN SORTIE}}
 {{COMMUN JSON}}
 Vérifie que chaque accolade, chaque crochet et chaque guillemet ouvert est refermé, et que la fin n'est pas coupée.
+@@@ FIN @@@
+
+@@@ SUITE @@@
+La fiche « {{TITRE}} » n'est pas finie : il reste {{RESTE}}.
+Écris la suite, avec les mêmes règles, le même style et le même format JSON que ta réponse précédente.
+- Ne renvoie pas les parties déjà écrites ({{FAITES}}). La première nouvelle partie porte l'id "{{PROCHAINE}}", et la numérotation continue.
+- "titre" dans "meta" vaut exactement {{TITRE_JSON}} : le site s'en sert pour coudre les morceaux.
+- "essentiel" ne porte que sur les parties de cette réponse. "pieges" et "autotest" restent [].
+- N'abrège rien. S'il reste encore des parties après celles-ci, liste leurs titres dans "reste" ; sinon "reste" vaut [].
+{{COMMUN SORTIE}}
+@@@ FIN @@@
+
+@@@ SUITE @@@
+La fiche « {{TITRE}} » n'est pas finie : il reste {{RESTE}}.
+Écris la suite, avec les mêmes règles, le même style et le même format JSON que ta réponse précédente.
+- Ne renvoie pas les parties déjà écrites ({{FAITES}}). La première nouvelle partie porte l'id "{{PROCHAINE}}", et la numérotation continue.
+- "titre" dans "meta" vaut exactement {{TITRE_JSON}} : le site s'en sert pour coudre les morceaux.
+- "essentiel" ne porte que sur les parties de cette réponse. "pieges" et "autotest" restent [].
+- N'abrège rien. S'il reste encore des parties après celles-ci, liste leurs titres dans "reste" ; sinon "reste" vaut [].
+{{COMMUN SORTIE}}
 @@@ FIN @@@
 </script>
 <!-- PROMPTS:FIN -->
@@ -3836,12 +3924,18 @@ const PLURIELS= {remarque:"remarques",methode:"méthodes",demonstration:"démons
                  equation:"équations",reperes:"ordres de grandeur",seuils:"critères chiffrés",
                  carte_type:"cartes d’identité",notation:"notations",limite:"limites de modèle",
                  code:"programmes"};
-const NOM_NIV = {1:"Express",2:"Standard",3:"Approfondi"};
-const DESC_NIV= {1:"Écrit au plus court : l’indispensable et les pièges. Pour la veille au soir.",
-                 2:"Rédigé court : énoncés expliqués, puis un exemple par notion.",
-                 3:"Rédigé complet : le cours, puis démonstrations, exercices et cas limites."};
+/* Plus de niveau à choisir : une fiche est Express, puis Quasi-complète, puis Complète,
+   selon les demandes déjà faites. « profondeur » reste dans le JSON pour les anciennes leçons. */
+const STADES=["Express","Quasi-complète","Complète"];
+function rangStade(d){
+  if(!d||!d.meta)return 0;
+  if(d.meta.etape!=="cours"&&d.meta.profondeur===1)return 0;
+  if(d.meta.etape==="cours"&&!tab(d.sections).every(x=>x.entrainement==="fait"))return 0;
+  return elementsDe(d).some(e=>e.schema_voulu&&!e.schema&&!e.svg&&!e.schema_voulu.refus)?1:2;
+}
+const nomStade=d=>STADES[rangStade(d)];
 /* Le prompt de fiche est assemblé en trois morceaux, au moment de le copier :
-     le tronc (complet ou léger) + le module de la matière + le bloc du niveau.
+     le tronc (complet ou léger) + le module de la matière + le bloc EXPRESS.
    Une règle commune se change une fois, dans le tronc ; une règle propre à une
    matière, dans son module. Voir prompts/ et integrer_prompts.py. */
 const NOM_MATIERE={maths:"de mathématiques",physique:"de physique",
@@ -3861,22 +3955,16 @@ function blocPrompt(t,marque){
   return m?m[1].trim():null;
 }
 const sansBlocs=t=>t.replace(/\n*@@@ [A-ZÉ0-9 ]+ @@@\n[\s\S]*?\n@@@ FIN @@@\n*/g,"\n").trim();
-function assemblerPrompt(matiere,n,densite){
+function assemblerPrompt(matiere,densite){
   matiere=SOURCE_MATIERE[matiere]?matiere:"maths";
   densite=densite==="leger"?"leger":"complet";
   const tronc=lirePrompt(densite==="complet"?"#promptTroncComplet":"#promptTroncLeger");
-  const identite=blocPrompt(tronc,"NIVEAU "+n);
+  const identite=blocPrompt(tronc,"EXPRESS");
   const module=blocPrompt(lirePrompt(SOURCE_MATIERE[matiere]),
                           densite==="complet"?"COMPLET":"LEGER");
   if(identite===null||module===null)return sansBlocs(tronc);   /* prompt amputé plutôt qu’absent */
-  /* Express tient en un prompt. Au-delà, celui-ci n’écrit que le cours : l’exemple que
-     la version légère donne à imiter doit alors avoir ses pièges et son auto-test vides. */
-  const etape=n===1?"complet":"cours";
-  const imite=module.replace(/"profondeur":\d\}/,`"profondeur":${n},"etape":"${etape}"}`);
-  const modele=n===1?imite:imite.replace(/"pieges":\[\{[\s\S]*?\n "points_incertitude"/,'"pieges":[],"autotest":[],\n "points_incertitude"');
   return sansBlocs(tronc)
-    .replace("{{IDENTITE}}",()=>identite).replace("{{MATIERE}}",()=>modele).replaceAll("{{ETAPE}}",etape)
-    .replaceAll("{{NIVEAU}}",NOM_NIV[n]).replaceAll("{{PROFONDEUR}}",String(n))
+    .replace("{{IDENTITE}}",()=>identite).replace("{{MATIERE}}",()=>module)
     .replaceAll("{{NOM_MATIERE}}",NOM_MATIERE[matiere]);
 }
 const matiereChoisie=()=>(document.querySelector("input[name=mat]:checked")||{value:"maths"}).value;
@@ -4747,26 +4835,25 @@ const sectionsAEntrainer=d=>parEtapes(d)?(d.sections||[]).filter(s=>!s.entrainem
 function devinerEtape(d){
   if(!d||estMemo(d)||!d.meta||typeof d.meta!=="object"||d.meta.etape||!(d.meta.profondeur>=2))return;
   const l=elementsDe(d);
-  if(l.length>=5&&!tab(d.pieges).length&&!tab(d.autotest).length&&!l.some(e=>e.type!=="exemple"&&TYPES_ENTRAINEMENT.has(e.type)))
+  if(l.length>=5&&!tab(d.pieges).length&&!tab(d.autotest).length&&!l.some(e=>e.type!=="exemple"&&e.type!=="demonstration"&&TYPES_ENTRAINEMENT.has(e.type)))
     d.meta.etape="cours";
 }
 const direTexte=x=>String(x==null?"":x).replace(/\*\*/g,"").replace(/\s+/g," ").trim();
 function promptEntrainement(){
   const lot=sectionsAEntrainer(data);if(!lot.length)return "";
   const src=lirePrompt("#promptEntrainement");
-  const n=data.meta.profondeur>=3?3:2;
   const cle={maths:"maths",physique:"physique",chimie:"chimie",informatique:"info"}[cleMatiere(data.meta.matiere)]||"";
   const module=cle?blocPrompt(lirePrompt(SOURCE_MATIERE[cle]),"COMPLET")||"":"";
   const types=(/Types disponibles :[\s\S]*?(?=\nExemple :)/.exec(module)||["Types disponibles : courbe, axe, tableau de valeurs dessiné, libre."])[0];
   const cours=lot.map(s=>{
     const illustres=new Set(tab(s.elements).filter(e=>e.type==="exemple").map(e=>e.pour));
-    return `${s.id} — ${direTexte(s.titre)}\n`+tab(s.elements).filter(e=>e&&!e.entrainement&&!(e.type==="exemple"&&e.pour)).map(e=>{
+    return `${s.id} — ${direTexte(s.titre)}\n`+tab(s.elements).filter(e=>e&&!e.entrainement&&e.type!=="demonstration"&&!(e.type==="exemple"&&e.pour)).map(e=>{
       const t=direTexte([e.texte,e.f,[].concat(e.eq||[]).join(" ; "),tab(e.etapes).join(" "),tab(e.colonnes).join(" / ")].filter(Boolean).join(" "));
       return `  ${e.id} · ${(LABELS[e.type]||e.type).toLowerCase()}${e.titre?` « ${direTexte(e.titre)} »`:""}`
-        +`${illustres.has(e.id)?" [a déjà un exemple]":""}${t?" : "+(t.length>420?t.slice(0,420)+"…":t):""}`;
+        +`${illustres.has(e.id)?" [a déjà un exemple]":""}${t?" : "+(t.length>700?t.slice(0,700)+"…":t):""}`;
     }).join("\n");}).join("\n\n");
   const titre=data.meta.titre||"Leçon sans titre";
-  const mettre={"{{NIVEAU}}":NOM_NIV[n],"{{TITRE}}":titre,"{{TITRE_JSON}}":JSON.stringify(titre),"{{NIVEAU_BLOC}}":(densiteChoisie()==="leger"&&blocPrompt(src,`NIVEAU ${n} LEGER`))||blocPrompt(src,"NIVEAU "+n),
+  const mettre={"{{TITRE}}":titre,"{{TITRE_JSON}}":JSON.stringify(titre),"{{VOLUME}}":blocPrompt(src,densiteChoisie()==="leger"?"VOLUME LEGER":"VOLUME"),
     "{{MATIERE}}":cle?blocPrompt(src,cle.toUpperCase()):"","{{TYPES}}":types,"{{COURS}}":cours};
   return blocPrompt(src,"TRONC").replace(/\{\{[A-Z_]+\}\}/g,m=>mettre[m]===undefined?m:mettre[m]);
 }
@@ -4802,6 +4889,7 @@ function recevoirEntrainement(obj){
   /* une réponse corrigée remplace la précédente au lieu de s’y ajouter */
   let lot=sectionsAEntrainer(d).map(s=>s.id);
   if(!lot.length)lot=d.meta.dernier_lot||d.sections.map(s=>s.id);
+  {const re=new Set(tab(obj.reste).map(String)),fait=lot.filter(x=>!re.has(x));if(fait.length)lot=fait;}
   const dansLot=new Set(lot),prefixe=d.meta.dernier_lot&&d.meta.dernier_lot.join()!==lot.join()||lot.length<d.sections.length?lot[0]:"";
   for(const s of d.sections)if(dansLot.has(s.id))s.elements=tab(s.elements).filter(e=>!e.entrainement);
   const ids=new Set(elementsDe(d).map(e=>e.id));
@@ -4827,7 +4915,7 @@ function recevoirEntrainement(obj){
   }
   d.points_incertitude=[...new Set(tab(d.points_incertitude).concat(tab(obj.points_incertitude)))];
   for(const s of d.sections)if(dansLot.has(s.id))s.entrainement="fait";
-  d.meta.dernier_lot=lot;
+  d.meta.dernier_lot=lot;d.meta.profondeur=3;   /* une ancienne fiche Standard montre aussi ses exercices */
   /* l’entraînement refait garde ses schémas déjà tracés */
   normaliserDemandes(d);
   const avant=elementsDe(ancien).filter(e=>e.entrainement&&e.schema_voulu&&(e.schema||e.svg));
@@ -4917,8 +5005,17 @@ function reporterSchemas(ancien,neuf){
     if(a.schema)e.schema=a.schema;else e.svg=a.svg;
   }
 }
+/* les titres des parties que l’IA n’a pas encore écrites */
+const resteAEcrire=()=>data&&!estMemo(data)?tab((data.meta||{}).reste).map(direTexte).filter(Boolean):[];
+function promptSuite(){
+  const titre=data.meta.titre||"Leçon sans titre",ids=data.sections.map(x=>x.id);
+  const m={"{{TITRE}}":titre,"{{TITRE_JSON}}":JSON.stringify(titre),"{{RESTE}}":resteAEcrire().map(x=>`« ${x} »`).join(", "),"{{FAITES}}":ids.join(", "),
+    "{{PROCHAINE}}":"s"+(Math.max(0,...ids.map(x=>+(/^s(\d+)$/.exec(x)||[0,0])[1]))+1)};
+  return blocPrompt(lirePrompt("#promptReparation"),"SUITE").replace(/\{\{[A-Z_]+\}\}/g,x=>m[x]===undefined?x:m[x]);
+}
 function etapeSuivante(){
   if(!data||estMemo(data))return "";
+  if(resteAEcrire().length)return "suite";
   return sectionsAEntrainer(data).length?"entrainement":schemasManquants().length?"schemas":"";
 }
 async function copierPrompt(txt,mot){
@@ -4934,39 +5031,45 @@ function majSchemas(){
   let h="";
   /* où l’on en est : le cours, l’entraînement, les schémas */
   if(parEtapes(data)){
-    const ent=suite==="entrainement"?"ici":passees.length?"passe":"fait";
+    const ent=suite==="suite"?"":suite==="entrainement"?"ici":passees.length?"passe":"fait";
     const sch=suite==="schemas"?"ici":suite?"":elementsDe(data).some(e=>e.schema||e.svg)?"fait":"passe";
-    h+=`<ol class="fil"><li class="fait">Cours</li><li class="${ent}">Entraînement</li><li class="${sch}">Schémas</li></ol>`;
+    h+=`<ol class="fil"><li class="${suite==="suite"?"ici":"fait"}">Express</li><li class="${ent}">Quasi-complète</li><li class="${sch}">Complète</li></ol>`;
   }
   if(l){
     if(l.poses)h+=`<b>✓ ${l.poses} ${l.quoi==="schemas"?"schéma":"élément"}${pl(l.poses)} ${l.quoi==="schemas"?"posé":"d’entraînement ajouté"}${pl(l.poses)}</b>`;
     const li=l.soucis.concat(l.refus.map(x=>x.replace(/[.\s]*$/,"")+" (écarté par l’IA)."));
     if(li.length)h+="<ul>"+li.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
   }
-  if(suite==="entrainement"){
+  if(suite==="suite"){
+    const re=resteAEcrire();
+    h+=`<b>L’Express n’est pas finie</b><p class="hint">La leçon est longue, l’IA l’écrit en plusieurs fois. Il reste : ${re.map(esc).join(", ")}.</p>`
+      +`<div class="lignebtn"><button class="btn jus" id="btnSuite">Copier la demande de suite</button><button class="btn" id="btnSansSuite">Continuer sans</button></div>`;
+  }else if(suite==="entrainement"){
     const ou=sectionsAEntrainer(data),part=ou.length<data.sections.length?` (${ou.map(s=>"partie "+titreSection(s,data.sections.indexOf(s)).n).join(", ")})`:"";
-    h+=`<b>L’entraînement${esc(part)}</b><p class="hint">${data.meta.profondeur>=3?"Démonstrations, exercices, exemples, pièges et auto-test.":"Exemples, erreurs fréquentes, pièges et auto-test."}`
-      +` Le cours est prêt : copie ce prompt dans la même conversation, puis colle la réponse ici.</p>`
+    h+=`<b>Vers la Quasi-complète${esc(part)}</b><p class="hint">Exemples, erreurs fréquentes, exercices, pièges et auto-test.`
+      +` Ton Express est prêt : copie le 2e prompt dans la même conversation, puis colle la réponse ici.</p>`
       +`<div class="lignebtn"><button class="btn jus" id="btnEntrainement">Copier le prompt d’entraînement</button>`
-      +`<button class="btn" id="btnSansEntrainement">Passer</button></div>`;
+      +`<button class="btn" id="btnSansEntrainement">Rester en Express</button></div>`;
   }else if(suite==="schemas"){
     const deja=l&&l.quoi==="schemas";
-    h+=`<b>${n} schéma${pl(n)} ${deja?"encore ":""}à tracer</b>`
+    h+=`<b>${deja||passees.length?"":"Vers la Complète : "}${n} schéma${pl(n)} ${deja?"encore ":""}à tracer</b>`
       +`<p class="hint">${deja?"Recopie le prompt : il ne porte plus que sur ce qui manque."
          :"Copie ce dernier prompt dans la même conversation, puis colle la réponse ici."}</p>`
       +`<div class="lignebtn"><button class="btn jus" id="btnSchemas">Copier le prompt des schémas</button>`
-      +`<button class="btn" id="btnSansSchemas">Continuer sans</button></div>`;
+      +`<button class="btn" id="btnSansSchemas">Rester en ${passees.length?"Express":"Quasi-complète"}</button></div>`;
   }
   if(passees.length&&suite!=="entrainement")
-    h+=`<div class="lignebtn"><button class="btn mini" id="btnReprendre">Ajouter l’entraînement</button></div>`;
+    h+=`<div class="lignebtn"><button class="btn mini" id="btnReprendre">Passer à la Quasi-complète</button></div>`;
   z.innerHTML=h;
   const sur=(id,f)=>{const b=$(id);if(b)b.addEventListener("click",f);};
   const garder=()=>{memoriser("lecon",JSON.stringify(data));dernierLot=null;majEtapes(true);};
+  sur("#btnSuite",()=>copierPrompt(promptSuite(),"Demande de suite"));
+  sur("#btnSansSuite",()=>{delete data.meta.reste;garder();});
   sur("#btnEntrainement",()=>copierPrompt(promptEntrainement(),"Prompt d’entraînement"));
-  sur("#btnSansEntrainement",()=>{sectionsAEntrainer(data).forEach(s=>s.entrainement="passe");garder();});
+  sur("#btnSansEntrainement",()=>{sectionsAEntrainer(data).forEach(s=>s.entrainement="passe");garder();allerEtape(3);});
   sur("#btnReprendre",()=>{passees.forEach(s=>delete s.entrainement);garder();});
   sur("#btnSchemas",()=>copierPrompt(promptSchemas(),"Prompt des schémas"));
-  sur("#btnSansSchemas",()=>{$("#detColler").open=false;$("#etape3").open=true;});
+  sur("#btnSansSchemas",()=>allerEtape(3));
 }
 
 /* ---------- 4.4 Lecture et vérification du JSON ---------- */
@@ -5462,7 +5565,7 @@ function rendreRubrique(e){
     case "variations":return (e.texte?`<p>${texteHtml(e.texte)}</p>`:"")+rendreVariations(e);
     case "confondre":return `<div class="duo"><div><b>${cel(e.gauche.titre)}</b>${cel(e.gauche.texte)}</div>`
       +`<div><b>${cel(e.droite.titre)}</b>${cel(e.droite.texte)}</div></div>`;
-    case "erreur":return `<div class="corr"><div class="faux"><b>${esc(e.nom_faux||"Copie")}</b>${cel(e.faux)}</div>`
+    case "erreur":return `<div class="corr"><div class="faux"><b>${esc(e.nom_faux||"Copie")}</b><span class="barre-tout">${cel(e.faux)}</span></div>`
       +`<div class="juste"><b>Juste</b>${cel(e.juste)}</div></div>${e.texte?`<p>${texteHtml(e.texte)}</p>`:""}`;
     case "vraifaux":return `<div class="vfl">`+tab(e.items).map(x=>`<div><span>${cel(x.affirmation)}</span>`
       +`<span class="rep" tabindex="0"><em class="${x.reponse?"v":"f"}">${x.reponse?"Vrai":"Faux"}</em>`
@@ -5539,7 +5642,7 @@ function construireFiche(data,r){
   const sousTitre=[meta.matiere?esc(meta.matiere[0].toUpperCase()+meta.matiere.slice(1)):"",esc(meta.niveau||"")]
     .filter(Boolean).join(" · ");
   if(sousTitre)h.push(`<div class="mt">${sousTitre}</div>`);
-  h.push(`<div class="mt">${meta.source?"Source : "+esc(meta.source)+" · ":""}Réglages : profondeur ${r.profondeur} (${NOM_NIV[r.profondeur]}), ${nomEx}, ${part}</div>`);
+  h.push(`<div class="mt">${meta.source?"Source : "+esc(meta.source)+" · ":""}Fiche ${nomStade(data)}, ${part}</div>`);
   /* v2 : plus de légende, chaque élément porte sa pastille */
   if(r.plan!==false&&sections.length>1)
     h.push(`<nav class="plan" aria-label="Plan du chapitre">${sections.map((s,i)=>{const t=titreSection(s,i);
@@ -5570,6 +5673,15 @@ function construireFiche(data,r){
 
 /* ---------- 4.7 Interface ---------- */
 const $=s=>document.querySelector(s);
+/* une seule fois : les leçons enregistrées dans la page test rejoignent « Mes leçons ».
+   Rien n’est remplacé ; un titre déjà pris reçoit la mention « (page test) ». */
+try{if(!localStorage.getItem("lemon.v3")){
+  const lire=c=>{const v=JSON.parse(localStorage.getItem(c)||"[]");return Array.isArray(v)?v:[];};
+  const ici=lire("lemon.biblio"),test=lire("lemontest.biblio").filter(x=>x&&x.json&&!ici.some(y=>y.json===x.json)).map(x=>{
+    if(!ici.some(y=>y.titre===x.titre))return x;
+    const d=JSON.parse(x.json),titre=x.titre+" (page test)";d.meta={...d.meta,titre};return{titre,json:JSON.stringify(d)};});
+  if(test.length)localStorage.setItem("lemon.biblio",JSON.stringify(ici.concat(test)));
+  localStorage.setItem("lemon.v3","1");}}catch(e){}
 const fiche=$("#fiche");
 let data=null;                                   // leçon en cours
 
@@ -5677,6 +5789,7 @@ function rendre(){
   poserCrayons();
   $("#btnPrint").disabled=false;$("#btnHtml").disabled=false;$("#btnModifier").disabled=false;
   memoriser("reglages",r);
+  majLu();
 }
 const DESC_IA={
   complet:"Prompt complet : toutes les rubriques, tous les schémas. Pour Claude, ChatGPT ou Gemini dans leurs versions payantes.",
@@ -5684,17 +5797,14 @@ const DESC_IA={
 function majAideProfondeur(){
   const memo=formatChoisi()==="memo";
   /* le mémo n’a ni matière, ni profondeur, ni réglage d’exemples, ni options : on les retire de la vue */
-  $("#prof").hidden=memo;$("#grpEx").hidden=memo;$("#grpOpt").hidden=memo;
+  $("#versions").hidden=memo;$("#lblNiv").hidden=memo;$("#profHint").hidden=!memo;$("#grpEx").hidden=memo;$("#grpOpt").hidden=memo;
   $("#grpMat").hidden=memo;$("#grpIa").hidden=memo;$("#hintSch").hidden=memo;
   $("#lbl4").textContent=memo?"Blocs à garder":"Parties à réviser";
   if(memo){$("#profHint").textContent=DESC_MEMO;$("#btnPrompt").textContent="Copier le prompt · Mémo";return;}
   const leger=densiteChoisie()==="leger";
   $("#iaHint").textContent=DESC_IA[densiteChoisie()];
-  const p=profondeurChoisie();
-  $("#profHint").textContent=DESC_NIV[p];
-  $("#btnPrompt").textContent="Copier le prompt · "+NOM_NIV[p]+(leger?" léger":"");
-  $("#hintSch").textContent=p===1?" Les schémas viennent après, avec un second prompt."
-    :" Il écrit le cours. L’entraînement, puis les schémas, viennent ensuite.";
+  $("#btnPrompt").textContent="Copier le prompt"+(leger?" léger":"");
+  $("#hintSch").textContent=" Les deux autres prompts viennent ensuite, dans la même conversation.";
 }
 /* ====================== LE BOUTON « MODIFIER » (v2.12) ======================
    Chaque bloc affiché porte data-p : le nom du passage qu’il montre (« e5 », « essentiel »,
@@ -6146,9 +6256,9 @@ function listerParties(){
   const liste=data?blocsDe(data):[];
   if(!liste.length){zone.innerHTML='<p class="vide">Charge une leçon pour choisir les parties.</p>';return;}
   zone.innerHTML=liste.map(s=>{
-    const n=(s.elements||s.items||[]).length;
+    const n=(s.elements||s.items||[]).length,t=titreSection(s,liste.indexOf(s));
     return `<label class="coche"><input type="checkbox" value="${esc(s.id)}" checked>
-      <span>${esc(s.titre||s.id)} <span class="n">(${n})</span></span></label>`;
+      <span class="pn">${esc(t.n)}</span><span>${texteHtml(t.titre||s.id)}</span><span class="n">${n}</span></label>`;
   }).join("");
   zone.querySelectorAll("input").forEach(c=>c.addEventListener("change",rendre));
 }
@@ -6160,7 +6270,7 @@ function afficherEtat(err,titre,applique,bilan){
     e.className="etat ok";
     e.innerHTML=`✓ Leçon lue : <b>${esc(titre)}</b>. Format conforme.`+
       (applique==="memo"?" Format Mémo appliqué.":applique==="fiche"?" Format Fiche appliqué.":
-       applique?` Niveau ${NOM_NIV[applique]} appliqué.`:"")+blocRapport();
+       applique?``:"")+blocRapport();
   }else{
     e.className="etat ko";
     e.innerHTML=`⚠ ${err.length} point${err.length>1?"s":""} à corriger dans le JSON :`+
@@ -6222,7 +6332,9 @@ function fusionner(ancien,neuf){
   /* les sections se rangent par leur numéro, pour que le plan reste dans l'ordre */
   const num=x=>{const m=/^s(\d+)$/.exec(x.id||"");return m?+m[1]:999;};
   d.sections.sort((a,b)=>num(a)-num(b));
-  if(Array.isArray(neuf.essentiel)&&neuf.essentiel.length)d.essentiel=neuf.essentiel;
+  if(Array.isArray(neuf.essentiel)&&neuf.essentiel.length)
+    d.essentiel=ajoutees&&!remplacees?[...new Set(tab(d.essentiel).concat(neuf.essentiel))]:neuf.essentiel;
+  if(ajoutees&&d.meta)d.meta.reste=tab(neuf.meta&&neuf.meta.reste);
   return {data:d,ajoutees,remplacees};
 }
 function utiliser(obj,texteBrut){
@@ -6241,7 +6353,7 @@ function utiliser(obj,texteBrut){
   }
   if(fmt==="fiche"&&[1,2,3].includes(p)&&p!==profondeurChoisie()){
     const r=document.querySelector(`input[name="prof"][value="${p}"]`);
-    if(r){r.checked=true;appliquerProfondeur();applique=p;}
+    if(r){r.checked=true;appliquerProfondeur();applique=applique||p;}
   }
   majAideProfondeur();
   const err=estMemo(data)?validerMemo(data):valider(data);
@@ -6250,7 +6362,7 @@ function utiliser(obj,texteBrut){
   listerParties();
   rendre();
   if(texteBrut!==undefined)memoriser("lecon",texteBrut);
-  window.scrollTo({top:0,behavior:"smooth"});
+  $("#defil").scrollTo({top:0});if(innerWidth>900)scrollTo(0,0);
 }
 /* Le prompt de réparation ne redemande pas la fiche : il demande À L'IA de corriger
    SA réponse, en lui donnant la liste exacte des défauts constatés. */
@@ -6424,7 +6536,7 @@ function lireTexte(txt){
     if(e instanceof SyntaxError)$("#btnIllisible").addEventListener("click",()=>
       copierPrompt(blocPrompt(lirePrompt("#promptReparation"),"ILLISIBLE").replace("{{ERREUR}}",()=>e.message),"Demande de correction"));
     $("#zoneEnreg").hidden=!avait;
-    majEtapes(false);$("#detColler").open=true;
+    majEtapes(false);allerEtape(2);
   }
 }
 
@@ -6433,9 +6545,15 @@ function biblio(){return relire("biblio")||[];}
 function majBiblio(){
   const b=biblio(),zone=$("#biblio");
   $("#grpBiblio").hidden=!b.length;
-  zone.innerHTML=b.map((l,i)=>
-    `<div class="item"><button data-i="${i}" class="ouvrir">${esc(l.titre)}</button>
-     <button class="croix" data-sup="${i}" title="Supprimer" aria-label="Supprimer">✕</button></div>`).join("");
+  $("#nbLecons").textContent=b.length;$("#toutVoir").hidden=b.length<3;
+  zone.innerHTML=b.map((l,i)=>{
+    let d=null;try{d=JSON.parse(l.json);}catch(_){}
+    const memo=d&&estMemo(d),m=d&&d.meta||{},mt=MATIERES.find(x=>x.cle===cleMatiere(m.matiere));
+    const n=1+rangStade(d);
+    return `<div class="item"><button data-i="${i}" class="ouvrir"><span>${esc(l.titre)}</span>`
+      +(d&&!memo?`<span class="pts3" role="img" aria-label="${n} étape${n>1?"s":""} sur 3">${[1,2,3].map(k=>`<i${k<=n?' class="f"':""}></i>`).join("")}</span>`:"")
+      +`<small>${esc([mt&&mt.nom,memo?"Mémo":d&&nomStade(d)].filter(Boolean).join(", "))}</small></button>
+     <button class="croix" data-sup="${i}" title="Supprimer" aria-label="Supprimer « ${esc(l.titre)} »">✕</button></div>`;}).join("");
   zone.querySelectorAll(".ouvrir").forEach(b2=>b2.addEventListener("click",()=>{
     const l=biblio()[+b2.dataset.i];if(l)lireTexte(l.json);
   }));
@@ -6567,7 +6685,61 @@ document.addEventListener("keydown",e=>{
 $("#btnExempleC").addEventListener("click",()=>lireTexte($("#exempleChimie").textContent));
 $("#btnExempleMemo").addEventListener("click",()=>lireTexte($("#exempleMemo").textContent));
 $("#btnExemple2").addEventListener("click",()=>lireTexte($("#exempleMaths").textContent));
-$("#btnLire").addEventListener("click",()=>lireTexte($("#json").value));
+/* ================= LA BARRE (v3.0) =================
+   Une seule étape est ouverte à la fois, et un seul bouton jaune la fait avancer. */
+let etapeVue=0,jsonNeuf=false;   /* jsonNeuf : du texte a été collé et pas encore lu */
+const ETAPES3=["#etape1","#detColler","#etape3"];
+function allerEtape(n){
+  const change=$(ETAPES3[n-1]).open===false;
+  etapeVue=n;
+  ETAPES3.forEach((s,i)=>{$(s).open=i+1===n;});
+  if(change)$(".cote").scrollTop=0;
+  majBarre();
+}
+function actionBarre(){
+  if(etapeVue===1)return["Copier le prompt","#btnPrompt"];
+  if(etapeVue===3)return["Imprimer / PDF","#btnPrint"];
+  if(jsonNeuf&&$("#json").value.trim())return["Lire la réponse","#btnLire"];
+  if($("#btnReparer"))return["Copier la réparation","#btnReparer"];
+  if($("#btnSuite"))return["Copier la suite","#btnSuite"];
+  if($("#btnEntrainement"))return["Copier le 2e prompt","#btnEntrainement"];
+  if($("#btnSchemas"))return["Copier le 3e prompt","#btnSchemas"];
+  return["Lire la réponse",null];
+}
+function majBarre(){
+  if(!etapeVue)return;
+  const memo=estMemo(data),suite=data?etapeSuivante():"",ko=data&&$("#etat").classList.contains("ko");
+  $("#v3Titre").textContent=etapeVue===1?"Prépare le prompt":etapeVue===3?"Règle ta fiche"
+    :suite==="suite"?"Continue la leçon":suite==="entrainement"?"Complète ton Express":suite==="schemas"?"Ajoute les schémas":ko?"Corrige la fiche":"Colle la réponse";
+  $("#v3Puce").textContent=!data?"":memo?"Mémo":nomStade(data);
+  $("#v3Nom").textContent=data?((data.meta||{}).titre||"Leçon sans titre"):"Aucune leçon ouverte";
+  const fait=data?(suite?1:2):promptCopie?1:0;
+  const l=$("#ligne3");l.style.setProperty("--av",fait/2);
+  l.querySelectorAll("button").forEach((b,i)=>{b.className=i+1===etapeVue?"ici":i<fait||(i===2&&fait===2)?"passe":"";b.setAttribute("aria-current",i+1===etapeVue?"step":"false");});
+  const [t,cible]=actionBarre(),a=$("#act3"),c=cible&&$(cible);
+  a.textContent=t;a.disabled=!c||c.disabled;
+}
+$("#ligne3").querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>allerEtape(i+1)));
+$("#act3").addEventListener("click",()=>{const c=actionBarre()[1];if(c)$(c).click();});
+$("#json").addEventListener("input",()=>{jsonNeuf=true;majBarre();});
+/* replier la barre */
+function plierBarre(oui){$("#cadre").classList.toggle("replie",oui);const p=$("#poignee");p.setAttribute("aria-expanded",!oui);p.setAttribute("aria-label",oui?"Ouvrir la barre":"Replier la barre");memoriser("barre",oui?"repliee":"");}
+$("#poignee").addEventListener("click",()=>plierBarre(!$("#cadre").classList.contains("replie")));
+if(relire("barre")==="repliee")plierBarre(true);
+/* où l’on est dans la fiche : l’étiquette n’est réécrite que si la partie change */
+let luH=null,luAttend=false;
+function majLu(){
+  const z=$("#ou3"),h=[...fiche.querySelectorAll('h2[id^="sec-"]')];
+  z.hidden=!h.length;if(z.hidden)return;
+  const seuil=$("#defil").getBoundingClientRect().top+$("#defil").clientHeight*.4;
+  let k=0;h.forEach((x,i)=>{if(x.getBoundingClientRect().top<seuil)k=i;});
+  if(luH===h[k])return;luH=h[k];
+  const n=h[k].querySelector("i"),t=h[k].cloneNode(true);t.querySelectorAll("i,.crayon").forEach(x=>x.remove());
+  z.querySelector("b").textContent=n?n.textContent:k+1;z.querySelector("span").textContent=t.textContent.trim();z.querySelector("em").textContent=`${k+1} sur ${h.length}`;
+}
+$("#defil").addEventListener("scroll",()=>{if(luAttend)return;luAttend=true;requestAnimationFrame(()=>{luAttend=false;majLu();});},{passive:true});
+$("#toutVoir").addEventListener("click",()=>{const o=$("#biblio").classList.toggle("tout");$("#toutVoir").textContent=o?"Réduire":"Tout voir";});
+$("#btnLire").addEventListener("click",()=>{jsonNeuf=false;lireTexte($("#json").value);majBarre();});
 $("#btnFichier").addEventListener("click",()=>$("#fichier").click());
 $("#fichier").addEventListener("change",ev=>{
   const f=ev.target.files[0];if(!f)return;
@@ -6577,16 +6749,16 @@ $("#fichier").addEventListener("change",ev=>{
   ev.target.value="";
 });
 $("#btnPrompt").addEventListener("click",async()=>{
-  const memo=formatChoisi()==="memo",niveau=profondeurChoisie();
+  const memo=formatChoisi()==="memo";
   const mat=matiereChoisie(),dens=densiteChoisie();
-  let txt=memo?lirePrompt("#promptMemo"):assemblerPrompt(mat,niveau,dens);
+  let txt=memo?lirePrompt("#promptMemo"):assemblerPrompt(mat,dens);
   try{await navigator.clipboard.writeText(txt);
     const quoi=memo?"Mémo"
-      :`${MATIERES.find(m=>m.cle===mat).nom} · ${NOM_NIV[niveau]}${dens==="leger"?" · version légère":""}`;
+      :`Express · ${MATIERES.find(m=>m.cle===mat).nom}${dens==="leger"?" · version légère":""}`;
     toast(`Prompt ${quoi} copié. Colle-le dans l’IA avec ta leçon.`);
-    promptCopie=true;majEtapes(true);}
+    promptCopie=true;majEtapes(true);allerEtape(2);}   /* même si une fiche est déjà ouverte */
   catch(e){
-    const t=$("#json");t.value=txt;$("#detColler").open=true;t.select();
+    const t=$("#json");t.value=txt;allerEtape(2);t.select();
     toast("Copie impossible : le prompt est dans la zone de texte, copie-le à la main.");
   }
 });
@@ -6663,15 +6835,15 @@ function majEtapes(replier){
   e2.querySelector(".num").textContent=e2.classList.contains("fait")?"✓":"2";
   const mt=MATIERES.find(m=>m.cle===matiereChoisie());
   $("#res1").textContent=memo?"Mémo"
-    :`${mt?mt.nom:"Fiche"} · ${NOM_NIV[profondeurChoisie()]}`
+    :`${mt?mt.nom:"Fiche"}`
      +(densiteChoisie()==="leger"?" · léger":"");
-  $("#res2").textContent=suite==="entrainement"?"entraînement à ajouter":suite?"schémas à tracer":charge&&$("#etat").classList.contains("ko")?"à corriger":charge?((data.meta&&data.meta.titre)||"leçon chargée"):"";
-  $("#json").placeholder=suite==="entrainement"?"Colle ici la réponse au prompt d’entraînement":suite?"Colle ici la réponse au prompt des schémas":reste?"Colle ici la réponse corrigée":'{ "meta": { "titre": … }, "sections": [ … ] }';
+  $("#res2").textContent=suite==="suite"?"suite à ajouter":suite==="entrainement"?"entraînement à ajouter":suite?"schémas à tracer":charge&&$("#etat").classList.contains("ko")?"à corriger":charge?((data.meta&&data.meta.titre)||"leçon chargée"):"";
+  $("#json").placeholder=suite==="suite"?"Colle ici la suite de la leçon":suite==="entrainement"?"Colle ici la réponse au prompt d’entraînement":suite?"Colle ici la réponse au prompt des schémas":reste?"Colle ici la réponse corrigée":'{ "meta": { "titre": … }, "sections": [ … ] }';
   $("#res3").textContent=charge?"":"après la lecture";
   if(replier){
-    if(charge){e1.open=false;e2.open=reste;e3.open=!reste;}
-    else if(promptCopie){e2.open=true;}
+    etapeVue=charge?(reste?2:3):promptCopie?2:1;
   }
+  allerEtape(etapeVue||(charge?(reste?2:3):promptCopie?2:1));
 }
 
 /* --- démarrage : on retrouve les réglages et la dernière leçon --- */
@@ -6680,7 +6852,6 @@ majBiblio();majEtapes(false);
 (function demarrer(){
   const r=relire("reglages");
   if(r){
-    const p=document.querySelector(`input[name="prof"][value="${r.profondeur}"]`);if(p)p.checked=true;
     const f=document.querySelector(`input[name="format"][value="${r.format}"]`);if(f)f.checked=true;
     const x=document.querySelector(`input[name="ex"][value="${r.exemples}"]`);if(x)x.checked=true;
     $("#optSchemas").checked=r.schemas!==false;$("#optPieges").checked=r.pieges!==false;

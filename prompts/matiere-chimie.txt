@@ -2,14 +2,14 @@
 - Rigueur propre à la chimie : équations équilibrées, états physiques, conditions de réaction, mécanismes quand la leçon les donne.
 
 - equation : une équation chimique ou une réaction, encadrée et centrée. Écrite en notation chimique (décrite plus bas), SANS [[ ]].
-  {"type":"equation","titre":"Énergie réticulaire","eq":["M(s) -> M(g)","M_aX_b(s) -> aM^(b+)(g) + bX^(a-)(g)"],"note":"facultative, 8 mots au plus"}
-  "eq" accepte une chaîne ou une liste de lignes (3 au plus). Réserve-la aux équations qu'on doit savoir écrire.
+  {"type":"equation","titre":"Énergie réticulaire","eq":["M(s) -> M(g)","M_aX_b(s) -> aM^(b+)(g) + bX^(a-)(g)"],"note":"facultative"}
+  "eq" accepte une chaîne ou une liste de lignes. Toutes les équations qu'on doit savoir écrire en ont une.
 - seuils : un critère chiffré qui décide d'un cas, tracé en bande graduée. Pour tout énoncé de la forme « si tel rapport est entre … et …, alors … ».
   {"type":"seuils","grandeur":"[[r/R]] (cation sur anion)","bornes":["0,225","0,414","0,732"],"zones":["pas d'insertion","type ZnS","type NaCℓ","type CsCℓ"],"note":"facultative"}
-  Il y a toujours UNE zone de plus que de bornes, et les bornes vont en croissant. Les zones sont courtes : 5 mots au plus.
-- carte_type : les mêmes champs répétés pour 2 à 4 cas qu'on doit comparer ligne à ligne. Remplace un tableau quand les valeurs sont longues.
+  Il y a toujours UNE zone de plus que de bornes, et les bornes vont en croissant. Les zones sont courtes, pour tenir dans la bande.
+- carte_type : les mêmes champs répétés pour plusieurs cas qu'on doit comparer ligne à ligne. Remplace un tableau quand les valeurs sont longues.
   {"type":"carte_type","titre":"Les structures-types AB","champs":["Réseau des anions","Site du cation","Coordinence"],"cartes":[{"nom":"Type CsCℓ","valeurs":["cubique simple","cubique (tous)","[8-8]"]},{"nom":"Type NaCℓ","valeurs":["cubique faces centrées","octaédrique (tous)","[6-6]"]}]}
-  Chaque carte a exactement autant de "valeurs" que de "champs", dans le même ordre. 3 à 6 champs.
+  Chaque carte a exactement autant de "valeurs" que de "champs", dans le même ordre.
 
 FORMULES CHIMIQUES. Une formule chimique s'écrit ch(...) à l'intérieur des [[ ]] : [[ch(H2SO4)]], [[ch(SO4^2-)]], [[ch(Ca(OH)2)]].
 - les indices s'écrivent collés : ch(H2O) donne H₂O ; un indice littéral prend un souligné : ch(M_aX_b).
@@ -47,7 +47,8 @@ LES FORMULES CHIMIQUES s'écrivent ch(...) à l'intérieur des [[ ]] :
 - equation : une équation de réaction, encadrée. Le champ "eq" est déjà en notation chimique : ni [[ ]], ni ch.
   {"type":"equation","titre":"Combustion","eq":"CH4 + 2O2 -> CO2 + 2H2O","note":"facultative"}
 
-LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. Pas de nombre maximum, mais
+seulement quand c'est nécessaire : d'abord pour les notions importantes, et quand le texte seul se comprend mal.
 Types disponibles :
  · lewis : schéma de Lewis d'une molécule ou d'un ion
  · mesomerie : formes mésomères et déplacements de doublets
@@ -68,7 +69,7 @@ par deux atomes. Chaque atome tend à s'entourer de huit électrons de valence :
 l'octet, que l'hydrogène remplace par la règle du duet. Dans la molécule d'eau, l'oxygène forme
 deux liaisons et porte deux doublets non liants ; les deux hydrogènes ont chacun un duet. »
 
-{"meta":{"titre":"La liaison covalente","matiere":"chimie","niveau":"","source":"","profondeur":2},
+{"meta":{"titre":"La liaison covalente","matiere":"chimie","niveau":"","source":"","profondeur":3,"etape":"cours"},
  "essentiel":["Une liaison covalente, c'est **une paire d'électrons mise en commun**.",
               "Règle de l'**octet**, sauf l'hydrogène qui suit celle du **duet**."],
  "sections":[{"id":"s1","titre":"1. La liaison covalente","elements":[
@@ -77,12 +78,9 @@ deux liaisons et porte deux doublets non liants ; les deux hydrogènes ont chacu
     "explication":"Autrement dit, deux atomes se partagent deux électrons."},
    {"id":"e2","type":"propriete","niveau":1,"titre":"Règle de l'octet",
     "texte":"Chaque atome tend à s'entourer de **huit électrons de valence**. L'hydrogène fait exception et suit la **règle du duet**.",
-    "explication":"Autrement dit, les atomes se lient jusqu'à compléter leur couche externe."},
-   {"id":"e3","type":"exemple","niveau":2,"priorite":1,"pour":"e2",
-    "texte":"Dans [[ch(H2O)]], l'oxygène forme **deux liaisons** et porte **deux doublets non liants** ; chaque hydrogène atteint son duet.",
+    "explication":"Autrement dit, les atomes se lient jusqu'à compléter leur couche externe.",
     "schema_voulu":{"type":"lewis","montre":"H₂O : O central portant 2 doublets, lié à deux H par des liaisons simples"}}]}],
- "pieges":[{"section":"s1","texte":"L'hydrogène ne suit **jamais** la règle de l'octet : deux électrons lui suffisent."}],
- "autotest":[{"section":"s1","question":"Combien de doublets non liants porte l'oxygène dans [[ch(H2O)]] ?",
-              "reponse":"Deux : il forme deux liaisons, ce qui lui laisse quatre électrons non liants."}],
+ "pieges":[],
+ "autotest":[],
  "points_incertitude":[]}
 @@@ FIN @@@

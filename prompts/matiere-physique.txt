@@ -22,7 +22,8 @@ En électricité, sept dessins sont déjà prêts. S'il en convient un, mets son
 
 LES UNITÉS font partie du résultat : [[ 9,81 ]] m·s⁻² et non [[ 9,81 ]]. Une loi vectorielle garde ses flèches : vec(P) = m vec(g).
 
-LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. Pas de nombre maximum, mais
+seulement quand c'est nécessaire : d'abord pour les notions importantes, et quand le texte seul se comprend mal.
 Types disponibles :
  · forces : bilan des forces (sol, plan incliné, fil, ressort), projections
  · trajectoire : trajectoire x(t), y(t), vitesse, accélération, base de Frenet
@@ -41,7 +42,7 @@ bas, le poids, de valeur P = mg avec g ≈ 9,81 m·s⁻² près de la surface de
 mesure en kilogrammes et ne dépend pas du lieu ; le poids se mesure en newtons et varie avec g.
 Sur la Lune, g vaut environ 1,62 m·s⁻² : une masse de 70 kg y pèse 113 N au lieu de 687 N. »
 
-{"meta":{"titre":"Le poids","matiere":"physique","niveau":"","source":"","profondeur":2},
+{"meta":{"titre":"Le poids","matiere":"physique","niveau":"","source":"","profondeur":3,"etape":"cours"},
  "essentiel":["Le poids est une **force**, la masse une **quantité de matière**.",
               "[[ vec(P) = m vec(g) ]] : vertical, **dirigé vers le bas**."],
  "sections":[{"id":"s1","titre":"1. Poids et masse","elements":[
@@ -52,11 +53,8 @@ Sur la Lune, g vaut environ 1,62 m·s⁻² : une masse de 70 kg y pèse 113 N au
    {"id":"e2","type":"formule_cle","niveau":1,"titre":"Poids","f":"vec(P) = m vec(g)","note":"P en N, m en kg"},
    {"id":"e3","type":"confondre","niveau":2,"titre":"Masse et poids",
     "gauche":{"titre":"Masse","texte":"en kilogrammes, **ne dépend pas du lieu**."},
-    "droite":{"titre":"Poids","texte":"en newtons, **varie avec [[ g ]]**."}},
-   {"id":"e4","type":"exemple","niveau":2,"priorite":1,"pour":"e2",
-    "texte":"Pour [[ m = 70 ]] kg : sur Terre [[ P = 70 × 9,81 = 687 ]] N ; sur la Lune, où [[ g = 1,62 ]] m·s⁻², **[[ P = 113 ]] N** pour la même masse."}]}],
- "pieges":[{"section":"s1","texte":"Le poids **ne se mesure pas en kilogrammes** : un pèse-personne affiche une masse, pas un poids."}],
- "autotest":[{"section":"s1","question":"Que devient la masse d'un astronaute sur la Lune ?",
-              "reponse":"Elle est inchangée : seul son poids est divisé par six environ."}],
+    "droite":{"titre":"Poids","texte":"en newtons, **varie avec [[ g ]]**."}}]}],
+ "pieges":[],
+ "autotest":[],
  "points_incertitude":[]}
 @@@ FIN @@@

@@ -1,3 +1,34 @@
+v3.0 — 22 décembre 2026
+=======================
+Un nouveau design, et une fiche qui grandit en trois versions.
+
+LE DESIGN
+— Une page en deux sections : la barre à gauche, la fiche à droite. Une poignée replie la
+  barre pour lire en grand.
+— Une seule étape visible à la fois, et un seul bouton jaune qui fait la prochaine chose
+  utile. « Mes leçons » est dans la barre, avec l'avancement de chaque fiche.
+— Formes plus rondes, boutons transparents au-dessus de la fiche, flou en haut, léger
+  effet de verre sur les blocs. L'impression n'a pas ces effets.
+— Une étiquette indique la partie que tu lis. Sur téléphone, Modifier, Télécharger et
+  Imprimer flottent en bas de l'écran.
+— Erreur fréquente : toute la copie fausse est barrée, d'un trait fin.
+
+TROIS VERSIONS AU LIEU DE TROIS NIVEAUX
+— Express (le cours et ses démonstrations), Quasi-complète (exemples, erreurs, exercices,
+  pièges, auto-test), Complète (les schémas). On peut s'arrêter à chacune et reprendre.
+— Standard et Approfondi disparaissent. Les anciennes fiches s'ouvrent toujours.
+
+LES ORDRES DONNÉS À L'IA
+— Plus de plafond : toutes les formules importantes ont leur encadré, et rien
+  d'important ne reste de côté.
+— Les démonstrations sont expliquées simplement, l'idée d'abord, puis pas à pas. Une
+  démonstration absente de la leçon n'est ajoutée qu'en cas extrême, et signalée.
+— Des schémas quand ils sont nécessaires, d'abord pour les notions importantes.
+— Leçon longue : l'IA l'écrit en plusieurs réponses, « Copier la suite » demande le reste.
+
+L'ANCIEN SITE
+— La v2.12.1 complète est dans archives/lemon-v2.12.1/. Elle s'ouvre d'un double-clic.
+
 v2.12.1 — 22 décembre 2026
 ==========================
 — Un seul bouton « Modifier », à côté de « Télécharger ». Il fait apparaître un petit

@@ -57,3 +57,23 @@ Renvoie la même réponse en entier, sans rien changer à son contenu, mais bien
 {{COMMUN JSON}}
 Vérifie que chaque accolade, chaque crochet et chaque guillemet ouvert est refermé, et que la fin n'est pas coupée.
 @@@ FIN @@@
+
+@@@ SUITE @@@
+La fiche « {{TITRE}} » n'est pas finie : il reste {{RESTE}}.
+Écris la suite, avec les mêmes règles, le même style et le même format JSON que ta réponse précédente.
+- Ne renvoie pas les parties déjà écrites ({{FAITES}}). La première nouvelle partie porte l'id "{{PROCHAINE}}", et la numérotation continue.
+- "titre" dans "meta" vaut exactement {{TITRE_JSON}} : le site s'en sert pour coudre les morceaux.
+- "essentiel" ne porte que sur les parties de cette réponse. "pieges" et "autotest" restent [].
+- N'abrège rien. S'il reste encore des parties après celles-ci, liste leurs titres dans "reste" ; sinon "reste" vaut [].
+{{COMMUN SORTIE}}
+@@@ FIN @@@
+
+@@@ SUITE @@@
+La fiche « {{TITRE}} » n'est pas finie : il reste {{RESTE}}.
+Écris la suite, avec les mêmes règles, le même style et le même format JSON que ta réponse précédente.
+- Ne renvoie pas les parties déjà écrites ({{FAITES}}). La première nouvelle partie porte l'id "{{PROCHAINE}}", et la numérotation continue.
+- "titre" dans "meta" vaut exactement {{TITRE_JSON}} : le site s'en sert pour coudre les morceaux.
+- "essentiel" ne porte que sur les parties de cette réponse. "pieges" et "autotest" restent [].
+- N'abrège rien. S'il reste encore des parties après celles-ci, liste leurs titres dans "reste" ; sinon "reste" vaut [].
+{{COMMUN SORTIE}}
+@@@ FIN @@@

@@ -27,7 +27,8 @@ Exemple : "schema_voulu": {"type":"courbe","montre":"x ↦ x² sur [−3 ; 3], s
 - variations : tableau de variations. "x" : les valeurs remarquables dans l'ordre. "signes" : le signe de la dérivée sur chaque intervalle, un de moins que "x". "valeurs" : la valeur ou la limite sous chaque x.
   {"type":"variations","titre":"de f","nom":"f","x":["−∞","0","+∞"],"signes":["−","+"],"derivee":["","0",""],"valeurs":["+∞","1","+∞"]}
 
-LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. Pas de nombre maximum, mais
+seulement quand c'est nécessaire : d'abord pour les notions importantes, et quand le texte seul se comprend mal.
 Types disponibles :
  · courbe : repère et courbes de fonctions, tangente, aire, asymptotes, points ; suite point par point
  · axe : droite réelle et intervalles
@@ -42,20 +43,17 @@ strictement croissante sur I. Exemple : f(x) = x² − 1 a pour dérivée 2x, po
 donc f croît sur cet intervalle. Attention, f'(x) > 0 est une condition suffisante, pas
 nécessaire : x³ est croissante alors que sa dérivée s'annule en 0. »
 
-{"meta":{"titre":"Dérivée et sens de variation","matiere":"mathématiques","niveau":"","source":"","profondeur":2},
+{"meta":{"titre":"Dérivée et sens de variation","matiere":"mathématiques","niveau":"","source":"","profondeur":3,"etape":"cours"},
  "essentiel":["Le signe de [[ f^' ]] donne le sens de variation de **f**.",
               "La condition [[ f^'(x) > 0 ]] est **suffisante, pas nécessaire**."],
  "sections":[{"id":"s1","titre":"1. Dérivée et variations","elements":[
    {"id":"e1","type":"propriete","niveau":1,"titre":"Signe de la dérivée",
     "texte":"Soit [[ f ]] dérivable sur un intervalle [[ I ]]. Si [[ f^'(x) > 0 ]] pour tout [[ x ]] de [[ I ]], alors **f est strictement croissante** sur [[ I ]].",
-    "explication":"Autrement dit, une dérivée positive fait monter la courbe."},
-   {"id":"e2","type":"exemple","niveau":2,"priorite":1,"pour":"e1",
-    "texte":"Pour [[ f(x) = x^2 − 1 ]], on a [[ f^'(x) = 2x ]], positive sur [[ [0 ; +∞[ ]] : **f croît sur cet intervalle**.",
+    "explication":"Autrement dit, une dérivée positive fait monter la courbe.",
     "schema_voulu":{"type":"courbe","montre":"f(x) = x² − 1 sur [−2 ; 2]"}},
-   {"id":"e3","type":"remarque","niveau":2,"titre":"Suffisante, pas nécessaire",
+   {"id":"e2","type":"remarque","niveau":2,"titre":"Suffisante, pas nécessaire",
     "texte":"[[ x^3 ]] est strictement croissante sur [[ ℝ ]] alors que **sa dérivée s'annule en [[ 0 ]]**."}]}],
- "pieges":[{"section":"s1","texte":"Une dérivée qui s'annule en un point isolé **n'empêche pas** la stricte croissance."}],
- "autotest":[{"section":"s1","question":"La réciproque est-elle vraie ?",
-              "reponse":"Non : [[ x^3 ]] croît strictement et [[ f^'(0) = 0 ]]."}],
+ "pieges":[],
+ "autotest":[],
  "points_incertitude":[]}
 @@@ FIN @@@

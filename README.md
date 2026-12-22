@@ -1,61 +1,62 @@
-LEMON v2.12.1 — site de fiches de révision (tout en HTML)
-=====================================================
+LEMON v3.0 — site de fiches de révision (tout en HTML)
+======================================================
 
 CE QUE C’EST
 ------------
 Un seul fichier : index.html. Pas de Python, pas d’installation, pas de serveur.
 Tu l’ouvres dans un navigateur (double-clic) et le site fonctionne, même sans Internet.
 
-COMMENT S’EN SERVIR : LES TROIS ÉTAPES
---------------------------------------
-Le panneau de gauche te guide pas à pas ; l’étape en cours est surlignée en citron,
-les étapes faites se replient avec une coche.
-1. Copier le prompt. Choisis « Fiche de révision » (et sa profondeur : Express,
-   Standard ou Approfondi) ou « Mémo · une page », puis « Copier le prompt ».
-   Colle ce prompt dans l’IA, avec ta leçon (PDF, scan ou texte).
-2. Coller la réponse. L’IA répond par un bloc JSON : colle-le dans la zone, puis
-   « Lire ce JSON » (ou « Ouvrir un fichier » pour un .json enregistré).
-   Le site propose alors la suite, toujours au même endroit : le prompt d’entraînement,
-   puis celui des schémas. Copie-les dans la même conversation et colle chaque réponse.
-   Tu peux passer l’un ou l’autre.
-3. Ajuster la fiche. Exemples, parties à réviser, et sous « Plus d’options » :
-   schémas, plan du chapitre, pièges, auto-test, mention hors périmètre. La fiche se
-   refait à chaque changement.
-En haut : le menu « Exemples » pour voir ce que donne chaque type de fiche, « Mes
-leçons » (dès que tu en as enregistré une), « Télécharger » (un fichier HTML autonome,
-à envoyer à quelqu’un) et « Imprimer / PDF » (choisis « Enregistrer au format PDF »).
+COMMENT S’EN SERVIR
+-------------------
+La barre de gauche montre une étape à la fois. Clique sur les points pour passer de l’une
+à l’autre. Le bouton jaune fait toujours la prochaine chose utile.
+1. Prompt. Choisis « Fiche de révision » ou « Mémo · une page », la matière et ton IA,
+   puis « Copier le prompt ». Colle-le dans l’IA, avec ta leçon (PDF, scan ou texte).
+2. Réponse. Colle le bloc JSON de l’IA, puis « Lire la réponse ». Le bouton jaune propose
+   ensuite la suite : 2e prompt, 3e prompt, réparation d’un passage.
+3. Réglages. Exemples, parties à réviser, et sous « Plus d’options » : schémas, plan,
+   pièges, auto-test, mention hors périmètre. Puis « Imprimer / PDF ».
+La poignée au milieu replie la barre. Au-dessus de la fiche : « Modifier » et
+« Télécharger » (un fichier HTML autonome). Sur téléphone, ces boutons flottent en bas.
+« Mes leçons » est dans la barre, avec l’avancement de chaque fiche.
 
-LE PROMPT DE FICHE (ASSEMBLÉ EN TROIS MORCEAUX)
------------------------------------------------
-Depuis la v2.6, il n’y a plus un prompt mais des morceaux que le site recolle au
-moment où tu cliques sur « Copier le prompt » :
+UNE FICHE, TROIS VERSIONS
+-------------------------
+Il n’y a plus de niveau à choisir : chaque prompt complète la fiche.
+1. Express          le cours : définitions, propriétés, démonstrations expliquées, formules
+                    clés, méthodes, tableaux, remarques. Elle se suffit à elle-même.
+2. Quasi-complète   exemples, erreurs fréquentes, vrai ou faux, exercices, pièges,
+                    auto-test. Le site donne à l’IA la liste des notions, et range chaque
+                    réponse derrière la bonne.
+3. Complète         les schémas réclamés par les deux premières réponses.
+Tu peux rester en Express ou en Quasi-complète, et reprendre plus tard.
+L’IA doit répondre dans un bloc de code : prends son bouton « Copier ». Si elle affiche
+un dessin au lieu de son code, le dessin se perd à la copie, et le site le signale.
+Recoller une réponse corrigée remplace l’ancienne sans rien doubler, et garde le reste.
+Les fiches faites avant la v3.0 s’ouvrent toujours.
+
+CE QUE L’IA DOIT RESPECTER
+--------------------------
+  - Aucun plafond : tout ce que la leçon a d’important est dans la fiche. Dans le doute,
+    l’IA garde.
+  - Une démonstration est expliquée le plus simplement possible, jamais recopiée : l’idée
+    en une phrase, puis une action par étape avec sa raison.
+  - Une démonstration absente de la leçon n’est ajoutée que dans un cas extrême, avec la
+    mention « Démonstration ajoutée ».
+  - Des schémas quand ils sont nécessaires, d’abord pour les notions importantes.
+
+LE PREMIER PROMPT (ASSEMBLÉ EN TROIS MORCEAUX)
+----------------------------------------------
+Le site recolle ces morceaux au moment où tu cliques sur « Copier le prompt » :
 
     tronc-complet.txt  ou  tronc-leger.txt     les règles générales
   + matiere-maths / -physique / -chimie / -info.txt   ce qui est propre à la matière
-  + le bloc du niveau choisi                   Express, Standard ou Approfondi
+  + le bloc « @@@ EXPRESS @@@ » du tronc       ce que contient la fiche Express
 
 Dans le tronc, {{MATIERE}} marque l’endroit où le module de la matière s’insère
-(section 6 bis), {{IDENTITE}} reçoit le bloc du niveau (section 3), et {{NIVEAU}},
-{{PROFONDEUR}} et {{NOM_MATIERE}} reçoivent le reste. Chaque module contient deux
-blocs, « @@@ COMPLET @@@ » et « @@@ LEGER @@@ », fermés chacun par « @@@ FIN @@@ ».
-
-Pourquoi : le prompt unique faisait 37,8 Ko. Un prompt de matière en fait 23 à 28,
-et sa version légère 8 à 9. Une règle commune ne se modifie toujours qu’à un seul
-endroit — mais une règle de chimie ne vient plus encombrer un prompt de maths.
-
-TROIS PROMPTS, L’UN APRÈS L’AUTRE
----------------------------------
-1. Le cours         définitions, propriétés, formules, méthodes, tableaux, remarques, et un
-                    exemple court pour les notions difficiles. La fiche est déjà lisible.
-2. L’entraînement   exemples, erreurs fréquentes, vrai ou faux, pièges, auto-test ; en
-                    Approfondi, démonstrations et exercices. Le site donne à l’IA la liste
-                    des notions, et range chaque réponse derrière la bonne.
-3. Les schémas      ceux que les deux premières réponses ont réclamés.
-L’IA doit répondre dans un bloc de code : prends son bouton « Copier ». Si elle affiche
-un dessin au lieu de son code, le dessin se perd à la copie, et le site le signale.
-Express tient en un prompt, plus les schémas. Si tu passes l’entraînement, le bouton
-« Ajouter l’entraînement » permet d’y revenir plus tard.
-Recoller une réponse corrigée remplace l’ancienne sans rien doubler, et garde le reste.
+(section 6 bis), {{IDENTITE}} reçoit le bloc EXPRESS (section 3) et {{NOM_MATIERE}} le nom
+de la matière. Chaque module contient deux blocs, « @@@ COMPLET @@@ » et « @@@ LEGER @@@ »,
+fermés chacun par « @@@ FIN @@@ ».
 
 LES SCHÉMAS, EN DERNIER
 -----------------------
@@ -72,15 +73,12 @@ Une fiche qui contient déjà ses schémas (champ "schema") se lit comme avant.
 
 LA VERSION LÉGÈRE
 -----------------
-Le sélecteur « Ton IA » de l’étape 1 choisit entre les deux troncs. La version
-légère est faite pour une IA gratuite ou locale : huit rubriques au lieu de
-vingt-deux, le squelette du JSON donné d’un bloc,
-des bornes chiffrées (« 10 à 14 éléments »), le LaTeX accepté, et surtout une
-petite leçon suivie du JSON exact qu’elle doit donner. Un modèle faible copie une
-forme bien mieux qu’il n’interprète une règle.
-En Approfondi, elle demande moins de démonstrations et d’exercices (2 à 4 et 2 ou 3) :
-relis-les, car c’est là qu’une IA faible se trompe le plus. Le site vérifie la forme,
-pas les calculs.
+« Ton IA », à l’étape 1, choisit entre les deux troncs. La version légère est faite pour
+une IA gratuite ou locale : moins de rubriques, des consignes courtes, et une petite leçon
+suivie du JSON exact qu’elle doit donner. Un modèle faible copie une forme bien mieux
+qu’il n’interprète une règle.
+Relis ses démonstrations et ses exercices : c’est là qu’une IA faible se trompe le plus.
+Le site vérifie la forme, pas les calculs.
 
 Les lignes qui commencent par ## sont des notes pour toi : elles ne partent pas
 dans l’IA.
@@ -102,13 +100,13 @@ le JSON est illisible, un bouton copie la demande à envoyer à l’IA.
 
 CORRIGER LA FICHE SOI-MÊME
 --------------------------
-Clique sur « Modifier », en haut, à côté de « Télécharger » : un crayon apparaît au bord
+Clique sur « Modifier », à côté de « Télécharger » : un crayon apparaît au bord
 de chaque bloc. « Terminer » les cache. Le formulaire s’ouvre sous le bloc choisi, et le bloc montre le résultat pendant que tu
 écris. Titres, tableaux, étapes, formules, code, pièges : tout se modifie.
   - « Gras » et « Formule » entourent le texte sélectionné ;
   - « Monter », « Descendre » et « Supprimer » agissent sur le bloc entier ;
   - Ctrl+Entrée enregistre, Échap annule ;
-  - « Annuler la dernière », en bas du panneau, ou Ctrl+Z, revient en arrière tant que la
+  - « Annuler la dernière », dans la barre, ou Ctrl+Z, revient en arrière tant que la
     page reste ouverte.
 La leçon ouverte est gardée dans le navigateur. Si elle est dans « Mes leçons », elle y
 est mise à jour à chaque modification.
@@ -126,26 +124,20 @@ integrer_prompts.py.
 
 UNE LEÇON TRÈS LONGUE
 ---------------------
-Dans la section 2 du prompt, écris les parties à traiter (« partie 1 »), puis
-recommence avec les suivantes. Une réponse qui porte le même titre et d’autres parties
-s’ajoute toute seule à la leçon ouverte. Si elle refait une partie déjà là, le site
-demande s’il faut mettre à jour cette partie ou remplacer toute la leçon.
-
-Le tri (section 4 du prompt) : avant d’écrire, l’IA pose cinq questions à chaque
-élément (trivial ? répétitif ? double emploi ? jamais utilisé ? remplissage ?) et le
-retire dès qu’une réponse est oui. Il ne retire jamais une hypothèse, une condition
-d’application, un cas particulier qui change le résultat, ni un piège ; en Approfondi
-il épargne en plus les démonstrations, contre-exemples, cas limites et exercices.
-
-Le prompt fait écrire "profondeur": 1, 2 ou 3 dans le JSON : le site se règle tout
-seul sur ce niveau quand tu charges la leçon.
+L’IA n’abrège pas : elle écrit les premières parties en entier et annonce celles qui
+restent (champ "reste"). Le bouton jaune devient « Copier la suite », et le site assemble
+les morceaux. C’est pareil pour l’entraînement.
+Tu peux aussi choisir les parties toi-même dans la section 2 du prompt. Une réponse qui
+porte le même titre et d’autres parties s’ajoute toute seule à la leçon ouverte. Si elle
+refait une partie déjà là, le site demande s’il faut mettre à jour cette partie ou
+remplacer toute la leçon.
 
 LES RUBRIQUES
 -------------
 Rubriques de texte : définition, propriété, méthode, remarque, exemple,
 démonstration, exercice, ajout.
 Rubriques de forme, nouvelles en v2 :
-  formule_cle   la formule centrale, encadrée au milieu de la fiche (1 à 3 au plus)
+  formule_cle   une formule importante, encadrée ; toutes celles de la leçon en ont une
   tableau       comparaison ou récapitulatif ; un coin vide fait de la 1re colonne
                 des intitulés
   variations    tableau de variations construit par le site à partir des valeurs
@@ -153,7 +145,7 @@ Rubriques de forme, nouvelles en v2 :
   vocabulaire   mot, sens, exemple en contexte (langues, lexique technique)
   confondre     deux notions voisines en vis-à-vis
   erreur        une erreur de copie typique, et la version juste
-  mnemo         un moyen mnémotechnique, rare
+  mnemo         un moyen mnémotechnique, jamais inventé
   vraifaux      auto-test éclair ; la réponse est floutée et décolorée à l’écran (les
                 pastilles sont grises et de même largeur, rien ne se devine), lisible
                 au survol, et imprimée en clair avec ses couleurs
@@ -162,7 +154,7 @@ Rubriques ajoutées en v2.2, surtout pour la chimie :
   reperes       les ordres de grandeur à citer de mémoire, une valeur par case
   seuils        un critère chiffré en bande graduée : r/R, Δχ… une zone de plus que
                 de bornes
-  carte_type    les mêmes champs répétés pour 2 à 4 cas, en cartes côte à côte
+  carte_type    les mêmes champs répétés pour plusieurs cas, en cartes côte à côte
   notation      la légende des signes du chapitre (⊕, lacune, AXnEm, σ*)
   limite        ce qu’un modèle rend et ce qu’il n’explique pas, en vis-à-vis
   code          un programme : "python", "pseudo" (pseudo-code français) ou "console"
@@ -170,10 +162,6 @@ Rubriques ajoutées en v2.2, surtout pour la chimie :
                 montre un appel et son résultat
 Le plan du chapitre (les sections en pastilles en haut de la fiche) est construit par
 le site ; il se retire dans « Plus d’options ».
-Ce que chaque niveau a le droit d’employer est écrit dans sa fiche d’identité :
-Express s’en tient à définition, propriété, méthode, formule clé, équation, code,
-repères, seuils, tableau, carte d’identité, variations et vocabulaire ; Standard y ajoute les
-autres (dont notation et limite) sauf démonstration et exercice ; Approfondi a tout.
 
 LE GRAS
 -------
@@ -237,15 +225,15 @@ charge. Le champ "eq" d’une équation est déjà en notation chimique : ni [[ 
 
 LE MÉMO
 -------
-Le mémo n’est pas un niveau de fiche : c’est un autre objet, avec son prompt
+Le mémo n’est pas une version de la fiche : c’est un autre objet, avec son prompt
 (prompts/memo.txt) et sa structure JSON ("format": "memo", des « blocs » au lieu des
 « sections »). Trois sortes d’entrées seulement :
   formule  un nom de 1 à 4 mots et la formule seule, encadrée ;
   loi      un énoncé à réciter par cœur, encadré, 25 mots au plus ;
   def      une définition, à titre d’exception, 12 mots au plus.
 Pas d’explication, pas d’exemple, pas de schéma. Deux colonnes, une page A4 visée :
-15 à 26 entrées, 30 au plus. En mémo, la profondeur, les exemples et les options
-disparaissent du panneau ; seul le choix des blocs reste. C’est la leçon qui décide de
+15 à 26 entrées, 30 au plus. En mémo, les exemples et les options
+disparaissent de la barre ; seul le choix des blocs reste. C’est la leçon qui décide de
 son rendu : un JSON de mémo s’affiche toujours en mémo, une fiche toujours en fiche.
 
 Les fichiers de prompts/ sont la version qui fait foi. Si tu en modifies un, lance :
@@ -313,7 +301,7 @@ interrupteur, lampe, diode, DEL, fusible, moteur, ampèremètre, voltmètre.
 
 CE QUI EST ENREGISTRÉ
 ---------------------
-« Enregistrer dans mes leçons » garde la leçon dans le navigateur, sur cet appareil
+« Enregistrer la leçon » garde la leçon dans le navigateur, sur cet appareil
 seulement (rien n’est envoyé sur Internet). Vider les données du navigateur les
 efface. Pour garder une leçon pour de bon, clique sur
 « Télécharger le JSON » : le fichier contient la fiche et ses schémas.
@@ -343,9 +331,9 @@ prompts/              ce que le site donne à l’IA
   tronc-complet.txt   les règles générales, pour une IA puissante
   tronc-leger.txt     les mêmes, réécrites court, pour une IA plus faible
   matiere-*.txt       ce qui est propre à chaque matière, en deux versions
-  entrainement.txt    le deuxième prompt : exemples, démonstrations, exercices, pièges
+  entrainement.txt    le deuxième prompt : exemples, erreurs, exercices, pièges
   schemas.txt         le dernier prompt : un bloc par type de schéma
-  reparation.txt      les demandes de correction
+  reparation.txt      les demandes de correction, et la demande de suite
   regles-communes.txt les règles partagées par tous les prompts
   memo.txt            le prompt du mémo
   fiche.txt           l’ancien prompt unique, gardé pour mémoire (v2.5)
@@ -356,12 +344,12 @@ fiches/               les fiches en PDF
   exemples/           les fiches du menu « Exemples »
 
 docs/                 LISEZMOI, VERSIONS (ce qui a changé), GUIDE-GITHUB
-archives/             les anciennes versions (.zip) et les anciennes maquettes
+archives/             l’ancien site (lemon-v2.12.1/) et les anciennes maquettes
 
 ORGANISATION DE index.html
 --------------------------
 1. Style de l’interface (palette citron, parcours en trois étapes)
-2. Style de la fiche (design « Zeste », rubriques, mémo)
+2. Style de la fiche (design « Zeste », rubriques, mémo), puis style v3.0 pour l’écran
 3. Données embarquées : exemples de leçons + les prompts
 4. Programme : schémas et circuits, formules [[ ]] → MathML, vérification du JSON,
    rubriques, filtrage selon les réglages, construction de la fiche, interface

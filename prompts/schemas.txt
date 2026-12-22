@@ -1,11 +1,11 @@
-## LE DERNIER PROMPT : LES SCHÉMAS (v2.11)
+## LE TROISIÈME PROMPT : DE LA QUASI-COMPLÈTE À LA COMPLÈTE (v3.0)
 ## Le site le fabrique après lecture de la fiche. Il prend le bloc TRONC, y met les schémas
 ## que la fiche réclame ({{DEMANDES}}) et la documentation de ces types-là seulement ({{DOCS}}).
 ## Un bloc par type de schéma : pour en corriger un, corrige son bloc, puis lance
 ## python integrer_prompts.py. Les lignes en ## ne partent pas dans l'IA.
 
 @@@ TRONC @@@
-PROMPT LEMON — LES SCHÉMAS DE LA FICHE
+PROMPT LEMON — 3e DEMANDE SUR 3 : LES SCHÉMAS
 
 La fiche « {{TITRE}} » est écrite. Il lui manque {{NOMBRE}}. Ta seule tâche est de les décrire, pour que le site les trace.
 Si la leçon est plus haut dans cette conversation, elle fait foi. Sinon, le texte de chaque élément, donné ci-dessous, te suffit.

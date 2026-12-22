@@ -1,13 +1,13 @@
-## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v2.11)
+## TRONC COMMUN — FICHE DE RÉVISION, VERSION LÉGÈRE (v3.0)
 ## Les lignes qui commencent par ## sont pour toi : le site les retire avant de copier.
 ##
 ## Même rôle que tronc-complet.txt, mais écrit pour une IA moins puissante :
 ## moins de rubriques, des consignes courtes, et un exemple complet fourni par la matière.
-## Trois niveaux, comme le tronc complet. L'Approfondi est un peu plus court.
+## Même contenu que le tronc complet : l'Express, première demande sur trois.
 ##   {{MATIERE}} = le bloc « @@@ LEGER @@@ » du module de la matière
-##   {{IDENTITE}} = le bloc du niveau, {{NIVEAU}} son nom, {{PROFONDEUR}} son numéro
+##   {{IDENTITE}} = le bloc « @@@ EXPRESS @@@ », en bas de ce fichier
 ##   {{NOM_MATIERE}} = « de mathématiques », « de physique »…
-PROMPT LEMON — FICHE DE RÉVISION, NIVEAU {{NIVEAU}}
+PROMPT LEMON — FICHE DE RÉVISION, 1re DEMANDE SUR 3 : L'EXPRESS
 
 =======================================
 1. CE QUE TU DOIS RENDRE
@@ -18,26 +18,28 @@ Dans le bloc, le texte commence par { et se termine par }.
 
 Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
 
-{"meta":{"titre":"","matiere":"","niveau":"","source":"","profondeur":{{PROFONDEUR}},"etape":"{{ETAPE}}"},
+{"meta":{"titre":"","matiere":"","niveau":"","source":"","profondeur":3,"etape":"cours","reste":[]},
  "essentiel":["",""],
  "sections":[{"id":"s1","titre":"1. ","elements":[{"id":"e1","type":"","niveau":1,"titre":"","texte":""}]}],
- "pieges":[{"section":"s1","texte":""}],
- "autotest":[{"section":"s1","question":"","reponse":""}],
+ "pieges":[],
+ "autotest":[],
  "points_incertitude":[]}
 
  - "titre" de meta : le titre du chapitre. "matiere" : {{NOM_MATIERE}} sans le « de ».
  - "niveau" et "source" : laisse "" si tu ne sais pas. Ne les invente pas.
- - "essentiel" : 2 ou 3 phrases, la fiche en une respiration. Chacune de 20 mots au plus.
- - "sections" : 2 à 5 sections. Les "id" sont s1, s2, s3… dans l'ordre.
+ - "essentiel" : une phrase courte par grande idée du chapitre.
+ - "sections" : les parties de la leçon, toutes. Les "id" sont s1, s2, s3… dans l'ordre.
  - "titre" de section : numéroté, « 1. La dérivée », « 2. Les variations ».
  - "elements" : les "id" sont e1, e2, e3… continus d'une section à l'autre, sans trou ni doublon.
- - "etape" : recopie "{{ETAPE}}" tel quel.
- - "pieges" et "autotest" : la section 2 dit s'il faut les remplir ou les laisser à [].
+ - "profondeur" et "etape" : recopie-les tels quels.
+ - "reste" : [] si tout est écrit. Si la leçon est longue, n'abrège rien : écris les premières parties
+   en entier, arrête-toi à la fin d'une partie, et liste ici les titres de celles qui manquent.
+ - "pieges" et "autotest" : laisse []. Ils viendront à la demande suivante.
  - "schema_voulu" : facultatif, sur un élément qu'un dessin éclairerait. Mode d'emploi en section 6.
  - "points_incertitude" : laisse [] sauf si une phrase de la leçon est vraiment ambiguë.
 
 =======================================
-2. LE NIVEAU DEMANDÉ
+2. CE QUE CONTIENT LA FICHE EXPRESS
 =======================================
 {{IDENTITE}}
 
@@ -48,11 +50,12 @@ Source : [facultatif, ex. : cours de M. Wirth]
 =======================================
 3. CE QUE TU GARDES, CE QUE TU JETTES
 =======================================
-Une fiche n'est pas un résumé : c'est ce qu'on relit la veille.
+Une fiche n'est pas un résumé : c'est ce qu'on relit au lieu du cours.
  - Garde ce qui s'oublie : les énoncés exacts, les conditions, les formules, les cas particuliers.
- - Jette le trivial, les transitions, les redites, les exemples qui n'apprennent rien.
+ - Jette le trivial, les transitions, les redites.
  - Si deux passages de la leçon disent la même chose, écris-le UNE fois.
- - Mieux vaut une fiche courte et dense qu'une fiche longue et plate.
+ - Aucun plafond : si la leçon a sept formules importantes, la fiche en a sept.
+ - Dans le doute, garde. La fiche doit aider sur TOUT le chapitre.
 
 =======================================
 4. LA RIGUEUR
@@ -70,12 +73,13 @@ Une fiche n'est pas un résumé : c'est ce qu'on relit la veille.
 Chaque élément a un "type". Tu disposes de ces sept-là, plus celles de la section 6.
  - definition : "titre", "texte", "explication". L'explication commence par « Autrement dit, ».
  - propriete : même chose. Un théorème, une loi, une règle.
- - formule_cle : LA formule centrale. {"type":"formule_cle","titre":"Dérivée","f":"f^'(x) = 2x","note":""}
-   Le champ "f" s'écrit sans [[ ]]. Deux par fiche au plus.
- - methode : une marche à suivre. {"type":"methode","titre":"","etapes":["","",""]} — 3 à 5 étapes.
+ - formule_cle : une formule à connaître. TOUTES les formules importantes en ont une. {"type":"formule_cle","titre":"Dérivée","f":"f^'(x) = 2x","note":""}
+   Le champ "f" s'écrit sans [[ ]]. "note" dit ce que désignent les lettres et l'unité.
+ - methode : une marche à suivre. {"type":"methode","titre":"","etapes":["","",""]} — toutes les étapes.
  - tableau : {"type":"tableau","titre":"","colonnes":["",""],"lignes":[["",""],["",""]]}
-   2 à 4 colonnes. Toutes les lignes ont autant de cases que de colonnes.
- - exemple : {"type":"exemple","pour":"e2","priorite":1,"texte":""} — "pour" renvoie à l'id éclairé.
+   4 colonnes au plus. Toutes les lignes ont autant de cases que de colonnes.
+ - demonstration : {"type":"demonstration","pour":"e2","texte":"**L'idée :** …","etapes":["","",""]} — la preuve expliquée
+   simplement. "pour" : l'id de la propriété démontrée. Place-la juste après.
  - remarque : "titre", "texte". Ce qu'on ajoute à côté, sans en faire un théorème.
 Rien d'autre. Un "type" inconnu fait rejeter la fiche.
 
@@ -107,42 +111,26 @@ Voici la leçon à traiter. Rends le bloc de code JSON, et rien d'autre.
  1. Ma réponse est un seul bloc de code, qui commence par { et finit par } — aucun texte autour.
  2. Chaque élément a un "id" unique, un "type" de la liste, et les champs que son type exige.
  3. Toutes les formules sont entre [[ ]], et aucune n'est restée en texte nu.
- 4. Les "pour" des exemples renvoient à des id qui existent.
- 5. Je n'ai rien ajouté que la leçon ne dise pas.
+ 4. Les "pour" des démonstrations renvoient à des id qui existent.
+ 5. Chaque définition, chaque théorème, chaque formule importante de la leçon est dans la fiche.
+ 6. Je n'ai rien ajouté que la leçon ne dise pas : ni exemple, ni exercice.
 
-@@@ NIVEAU 1 @@@
-Express — 10 à 14 éléments en tout, 2 ou 3 sections.
-Rubriques autorisées : definition, propriete, formule_cle, methode, tableau, et celles de la
-section 6, sauf confondre. Pas d'exemple, pas de remarque : ce niveau ne montre que la matière.
-Le modèle de la section 6 en contient peut-être : imite sa forme, pas ce choix.
-"niveau" vaut 1 pour tous les éléments.
-"essentiel" : 2 phrases. "pieges" : 1. "autotest" : 2 questions.
-Objectif : une page imprimée. Si tu hésites à garder un élément, jette-le.
-@@@ FIN @@@
-
-@@@ NIVEAU 2 @@@
-Standard — LE COURS SEULEMENT : 12 à 18 éléments en tout, 3 à 5 sections.
-Une seconde demande s'occupera des exercices : laisse "pieges":[] et "autotest":[] vides.
-Toutes les rubriques des sections 5 et 6 sont autorisées.
+@@@ EXPRESS @@@
+LE COURS SEULEMENT, mais tout le cours utile.
+Deux autres demandes suivront : l'entraînement (exemples, erreurs, exercices, pièges, auto-test),
+puis les schémas. N'écris rien de cela ici, et laisse "pieges":[] et "autotest":[] vides.
 "niveau" vaut 1 pour definition, propriete, formule_cle, tableau et les rubriques de la
-section 6 ; 2 pour methode, exemple et remarque.
-"essentiel" : 3 phrases.
-Un exemple court seulement pour une notion difficile : 3 au plus dans toute la fiche.
-@@@ FIN @@@
-
-@@@ NIVEAU 3 @@@
-Approfondi — LE COURS SEULEMENT : 16 à 26 éléments en tout, 3 à 6 sections.
-Une seconde demande s'occupera des démonstrations et des exercices : n'en écris aucun ici,
-et laisse "pieges":[] et "autotest":[] vides.
-Toutes les rubriques des sections 5 et 6 sont autorisées.
-"niveau" vaut 1 pour definition, propriete, formule_cle, tableau et les rubriques de la
-section 6 ; 2 pour methode, exemple et remarque.
-"essentiel" : 4 ou 5 phrases.
-C'est la fiche d'un devoir difficile. Aucun résultat important de la leçon ne manque.
+section 6 ; 2 pour methode et remarque ; 3 pour demonstration.
+Aucun résultat important de la leçon ne manque.
  - "texte" d'une definition ou d'une propriete : l'énoncé exact, avec TOUTES ses hypothèses.
- - "explication" : 2 phrases. La première dit l'idée, la seconde à quoi le résultat sert.
- - methode : 4 à 6 étapes, avec la raison de l'étape quand elle n'est pas évidente.
- - remarque : 2 à 5 dans la fiche, sur ce qui trompe : hypothèse indispensable, réciproque
+ - "explication" : 1 à 3 phrases, en mots simples.
+ - methode : une action par étape.
+ - remarque : sur ce qui trompe : hypothèse indispensable, réciproque
    fausse, cas limite. Seulement ce que la leçon dit.
-Un exemple court seulement pour une notion difficile : 4 au plus dans toute la fiche.
+ - demonstration : celles que la leçon donne. Ne les recopie pas : explique-les le plus simplement
+   possible, avec tes mots. "texte" commence par « L'idée : » et dit le principe en une phrase.
+   "etapes" : une action par étape, en mots courants, avec sa raison (« car … », « d'après … »).
+   La preuve reste complète et juste. Si la leçon ne démontre pas, n'ajoute
+   rien, sauf si la notion est incompréhensible sans preuve et que tu es certain de chaque étape :
+   "texte" commence alors par « **Démonstration ajoutée.** L'idée : ».
 @@@ FIN @@@

@@ -10,7 +10,7 @@ par le site à partir de trois morceaux.
 
 Ce premier prompt écrit le cours. Deux autres sont fabriqués après lecture de la réponse :
 
-    entrainement.txt    exemples, démonstrations, exercices, pièges, auto-test
+    entrainement.txt    exemples, erreurs, exercices, pièges, auto-test
     schemas.txt         un bloc par type de schéma ; seuls les types réclamés partent
     reparation.txt      ce qu'on demande à l'IA quand un passage est faux
 
@@ -19,7 +19,7 @@ Les règles que tous partagent (bloc de code, JSON, formules, gras) sont dans un
     regles-communes.txt   {{COMMUN GRAS}} dans un prompt reçoit le bloc GRAS de ce fichier
 
 Le tronc contient {{MATIERE}} (où le module de la matière vient s'insérer),
-{{IDENTITE}} (le bloc du niveau), {{NIVEAU}}, {{PROFONDEUR}} et {{NOM_MATIERE}}.
+{{IDENTITE}} (le bloc EXPRESS) et {{NOM_MATIERE}}.
 Ces fichiers sont la version qui fait foi : tu les modifies, tu lances ce script,
 et le site sert la nouvelle version.
 
@@ -74,11 +74,11 @@ def main():
             if m not in communs:
                 sys.exit(f"{nom} : {{{{COMMUN {m}}}}} ne correspond à aucun bloc de {COMMUN[1]}.")
         if (cle, nom) in TRONCS:
-            attendus = ["NIVEAU 1", "NIVEAU 2", "NIVEAU 3"]
+            attendus = ["EXPRESS"]
             manque = [m for m in attendus if m not in marques]
             if manque:
                 sys.exit(f"{nom} : bloc « @@@ {manque[0]} @@@ » introuvable.")
-            for gabarit in ("{{IDENTITE}}", "{{MATIERE}}", "{{NIVEAU}}", "{{PROFONDEUR}}"):
+            for gabarit in ("{{IDENTITE}}", "{{MATIERE}}"):
                 if gabarit not in utile:
                     sys.exit(f"{nom} : {gabarit} manque, le site ne saurait pas quoi y mettre.")
         if (cle, nom) in MATIERES:
@@ -87,10 +87,10 @@ def main():
                 sys.exit(f"{nom} : bloc « @@@ {manque[0]} @@@ » introuvable.")
 
         if (cle, nom) == ENTRAINEMENT:
-            for bloc in ("TRONC", "NIVEAU 2", "NIVEAU 3", "MATHS", "PHYSIQUE", "CHIMIE", "INFO"):
+            for bloc in ("TRONC", "VOLUME", "VOLUME LEGER", "MATHS", "PHYSIQUE", "CHIMIE", "INFO"):
                 if bloc not in marques:
                     sys.exit(f"{nom} : bloc « @@@ {bloc} @@@ » introuvable.")
-            for gabarit in ("{{COURS}}", "{{NIVEAU_BLOC}}", "{{TITRE}}"):
+            for gabarit in ("{{COURS}}", "{{VOLUME}}", "{{TITRE}}"):
                 if gabarit not in utile:
                     sys.exit(f"{nom} : {gabarit} manque, le site ne saurait pas quoi y mettre.")
         if (cle, nom) == SCHEMAS:

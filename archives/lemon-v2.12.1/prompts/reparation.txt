@@ -1,0 +1,59 @@
+## LES DEMANDES DE CORRECTION (v2.11)
+## CIBLE     : des passages précis sont faux. L'IA ne renvoie qu'eux, le site les remet à leur place.
+## ENTIER    : le défaut touche la structure du JSON, il faut tout redemander.
+## ILLISIBLE : le JSON ne se lit pas du tout.
+## Le site remplit {{TITRE}}, {{PASSAGES}}, {{DEFAUTS}}… Les lignes en ## ne partent pas dans l'IA.
+
+@@@ CIBLE @@@
+PROMPT LEMON — CORRIGER {{NOMBRE}}
+
+La fiche « {{TITRE}} » est enregistrée. Elle est bonne, sauf {{NOMBRE}} : tu trouveras le détail en section 3. Ne corrige que cela. Ne renvoie pas le reste de la fiche : il serait ignoré.
+
+1. CE QUE TU RENDS
+{{COMMUN SORTIE}}
+
+{"fiche":{{TITRE_JSON}},
+ "corrections":[
+   {"remplace":"e5","par":{ … }},
+   {"remplace":"e9","impossible":"la raison, en une phrase"}
+ ]}
+
+- Une entrée par passage. "remplace" recopie son nom, à la lettre.
+- "par" : le passage entier, corrigé, avec les mêmes champs. Si le passage actuel est un simple texte, "par" est un texte.
+- Corrige seulement le défaut signalé : même contenu, même titre, mêmes valeurs.
+- N'invente rien. Si tu ne peux pas corriger sans inventer, mets "impossible" au lieu de "par".
+
+2. L'ÉCRITURE
+{{COMMUN JSON}}
+Toute formule, même un seul symbole, se met entre [[ et ]], sauf dans les champs "f" et "eq", qui sont déjà des formules :
+{{COMMUN NOTATION COURTE}}
+{{COMMUN LATEX}}
+Le code s'écrit sans [[ ]] ; dans une phrase, il se met entre accents graves.
+{{TYPES}}
+
+3. À CORRIGER
+{{PASSAGES}}
+@@@ FIN @@@
+
+@@@ ENTIER @@@
+Ta réponse précédente est presque bonne, mais le programme qui la lit a relevé {{NOMBRE}}. Corrige-la et renvoie-la en entier.
+{{COMMUN SORTIE}}
+
+DÉFAUTS RELEVÉS
+{{DEFAUTS}}
+
+EN CORRIGEANT
+- Ne change rien d'autre : garde le même contenu, les mêmes titres, les mêmes identifiants.
+- N'ajoute aucune notion, aucun exemple, aucune valeur qui n'y était pas.
+- Si un défaut vient d'un passage que tu ne sais pas corriger sans inventer, supprime l'élément concerné plutôt que de le remplir au hasard.
+- {{COMMUN JSON}}
+- Toute formule, même un seul symbole, se met entre [[ et ]]. {{COMMUN LATEX}}
+@@@ FIN @@@
+
+@@@ ILLISIBLE @@@
+Le programme n'arrive pas à lire ta dernière réponse : {{ERREUR}}
+Renvoie la même réponse en entier, sans rien changer à son contenu, mais bien écrite :
+{{COMMUN SORTIE}}
+{{COMMUN JSON}}
+Vérifie que chaque accolade, chaque crochet et chaque guillemet ouvert est refermé, et que la fin n'est pas coupée.
+@@@ FIN @@@

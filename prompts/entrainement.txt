@@ -1,14 +1,14 @@
-## LE DEUXIÈME PROMPT : L'ENTRAÎNEMENT (v2.11)
-## Le site le fabrique après lecture du cours. Il prend le bloc TRONC, y met le bloc du niveau
-## ({{NIVEAU_BLOC}}), celui de la matière ({{MATIERE}}), les types de schémas de la matière
-## ({{TYPES}}, lus dans matiere-*.txt) et la liste des éléments déjà écrits ({{COURS}}).
-## Le bloc NIVEAU 3 LEGER remplace NIVEAU 3 quand « Plus légère » est choisi. Express n'a pas d'entraînement : tout tient dans le premier.
+## LE DEUXIÈME PROMPT : DE L'EXPRESS À LA QUASI-COMPLÈTE (v3.0)
+## Le site le fabrique après lecture de la fiche Express. Il prend le bloc TRONC, y met le bloc
+## VOLUME ou VOLUME LEGER selon l'IA choisie ({{VOLUME}}), celui de la matière ({{MATIERE}}),
+## les types de schémas de la matière ({{TYPES}}, lus dans matiere-*.txt) et la liste des
+## éléments déjà écrits ({{COURS}}).
 ## Après une modification : python integrer_prompts.py
 
 @@@ TRONC @@@
-PROMPT LEMON — L'ENTRAÎNEMENT DE LA FICHE, NIVEAU {{NIVEAU}}
+PROMPT LEMON — 2e DEMANDE SUR 3 : L'ENTRAÎNEMENT
 
-La fiche « {{TITRE}} » contient déjà le cours : les énoncés sont en section 6. Ta seule tâche est d'écrire ce qui permet de s'exercer dessus. Ne réécris aucun énoncé.
+La fiche « {{TITRE}} » contient déjà le cours et ses démonstrations : les énoncés sont en section 6. Ta seule tâche est d'écrire ce qui permet de s'exercer dessus. Ne réécris ni énoncé ni démonstration.
 La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as pas, appuie-toi sur la section 6 et n'invente aucun résultat de cours.
 
 =======================================
@@ -24,18 +24,21 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
  ],
  "pieges":[{"section":"s1","texte":"…"}],
  "autotest":[{"section":"s1","question":"…","reponse":"…"}],
- "points_incertitude":[]}
+ "points_incertitude":[],
+ "reste":[]}
 
 - "pour" : l'identifiant, recopié de la section 6, de la notion travaillée (e4) ou d'une partie entière (s1). Le site place l'entrée juste après.
 - Ne mets ni "id" ni "niveau" : le site s'en charge.
+- "reste" : [] si tout est fait. Si la réponse devient longue, n'abrège rien : traite les premières parties en entier, arrête-toi à la fin d'une partie, et mets ici les identifiants des parties non traitées ("s4", "s5"). Le site te les redemandera.
 
 =======================================
-2. LES RUBRIQUES ET LE NIVEAU {{NIVEAU}}
+2. LES RUBRIQUES ET LEUR NOMBRE
 =======================================
 - exemple : "texte". Des valeurs de départ, le calcul mené jusqu'au bout, le résultat avec son unité. Jamais « on trouve alors 9 V » sans le calcul.
 - erreur : "faux", "juste", et "texte" pour dire pourquoi, en une phrase. Une erreur de copie que font vraiment les élèves.
-- vraifaux : "items", 2 à 5 affirmations ; "pourquoi" est obligatoire quand la réponse est fausse.
-{{NIVEAU_BLOC}}
+- vraifaux : "items", une liste d'affirmations ; "pourquoi" est obligatoire quand la réponse est fausse.
+- exercice : "texte" (énoncé autonome) et "solution" (rédigée en entier). Chaque étape a sa raison.
+{{VOLUME}}
 
 =======================================
 3. LA RIGUEUR
@@ -56,7 +59,7 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
 {{COMMUN LATEX}}
 - Les unités s'écrivent hors des [[ ]] : [[ U = 9 ]] V.
 - {{COMMUN GRAS COURT}}
-- Si un dessin aiderait, ne le trace pas, réclame-le sur l'entrée concernée : "schema_voulu": {"type":"…","montre":"40 mots au plus, avec toutes les valeurs, sans [[ ]]"}. Une dernière demande s'en occupera.
+- Si un dessin est nécessaire pour comprendre, ne le trace pas, réclame-le sur l'entrée concernée : "schema_voulu": {"type":"…","montre":"une ou deux phrases, avec toutes les valeurs, sans [[ ]]"}. Une dernière demande s'en occupera.
 {{TYPES}}
 
 =======================================
@@ -64,6 +67,7 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
 =======================================
 - Le JSON est valide, dans son bloc de code.
 - Chaque "pour" et chaque "section" est un identifiant de la section 6.
+- Chaque notion importante de la section 6 est travaillée au moins une fois.
 - Chaque calcul a été refait. Aucun énoncé du cours n'a été recopié.
 - Toutes les formules sont entre [[ ]].
 
@@ -73,36 +77,24 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
 {{COURS}}
 @@@ FIN @@@
 
-@@@ NIVEAU 2 @@@
-N'écris ni démonstration ni exercice : ce niveau explique et fait manipuler.
-Volume :
-- un exemple pour chaque notion qui s'illustre, sauf celles marquées [a déjà un exemple] : 60 mots maximum ;
-- 2 à 5 "erreur" dans toute la fiche ; un "vraifaux" au plus par partie ;
-- 3 à 8 "pieges", une phrase chacun ; 5 questions d'"autotest", réponse en une ou deux lignes.
-@@@ FIN @@@
-
-@@@ NIVEAU 3 @@@
-- demonstration : "texte". Chaque étape est justifiée (« car … », « d'après … »). Jamais « on montre facilement », « de même », « il est évident que ». Une étape admise se dit : « on admet que … ». Elle ne réénonce pas la propriété, et ne s'appuie sur aucun résultat postérieur.
-- exercice : "texte" (énoncé autonome) et "solution" (rédigée en entier).
-Volume :
-- une "demonstration" pour chaque propriété importante. Si la leçon ne la démontre pas, écris-la en commençant par « Démonstration ajoutée : » ; si tu ne sais pas la démontrer proprement, dis-le dans "points_incertitude" ;
-- un exemple pour chaque notion qui s'illustre, sauf celles marquées [a déjà un exemple], et un second quand il montre un cas limite ou une hypothèse qui tombe : 100 mots maximum ;
-- 3 "exercice" au moins, du niveau d'un devoir difficile ; 3 à 6 "erreur" ; un "vraifaux" au plus par partie ;
-- 5 à 12 "pieges", y compris de raisonnement (hypothèse oubliée, réciproque fausse, cas limite) ;
-- 8 questions d'"autotest", réponse en deux à quatre lignes. Au moins deux ne sont pas de la restitution : un contre-exemple à trouver, une hypothèse à repérer.
+@@@ VOLUME @@@
+Combien ? Aucun plafond : autant que le chapitre en demande. Chaque notion importante de la section 6 est travaillée au moins une fois, et chaque type d'exercice classique du chapitre apparaît.
+- exemple : un pour chaque notion qui s'illustre, sauf celles marquées [a déjà un exemple] ; d'autres quand ils montrent un cas différent (cas limite, hypothèse qui tombe). Le calcul est mené en entier ;
+- erreur : toutes celles que les élèves font vraiment sur ce chapitre ;
+- vraifaux : un par partie quand elle s'y prête ;
+- exercice : un par savoir-faire du chapitre, et au moins 3 en tout, du plus simple au niveau d'un devoir ; un au moins combine plusieurs notions ;
+- pieges : tous ceux du chapitre, y compris de raisonnement (hypothèse oubliée, réciproque fausse, cas limite) ;
+- autotest : de quoi vérifier tout le chapitre, au moins une question par notion importante. Certaines ne sont pas de la restitution : un contre-exemple à trouver, une hypothèse à repérer.
 À ne pas écrire : "On applique la loi des nœuds et on isole V_N."
 À écrire : "La loi des nœuds en N donne [[ {E_1 − V_N|R_1} + {E_2 − V_N|R_2} = 0 ]], car la somme des courants entrants est nulle. On regroupe les termes en [[ V_N ]], puis on divise par [[ {1|R_1} + {1|R_2} ]], non nul car les résistances sont strictement positives."
 @@@ FIN @@@
 
-@@@ NIVEAU 3 LEGER @@@
-- demonstration : "texte". Une étape après l'autre, chacune avec sa raison (« car … », « d'après … »). Une étape admise se dit : « on admet que … ».
-- exercice : "texte" (énoncé complet) et "solution" (rédigée en entier).
-Volume. La justesse passe avant la quantité : écris moins d'entrées si tu n'es pas sûr de toutes.
-- 2 à 4 "demonstration", pour les propriétés les plus importantes. Prends celles de la leçon. Si elle n'en donne pas, n'écris que des démonstrations courtes dont tu es certain, en commençant par « Démonstration ajoutée : ». Sinon, nomme la propriété dans "points_incertitude" ;
-- un exemple pour chaque notion importante, sauf celles marquées [a déjà un exemple] : 80 mots maximum ;
-- 2 ou 3 "exercice", pris dans la leçon quand elle en a, avec des nombres simples ;
-- 2 à 4 "erreur" ; un "vraifaux" au plus par partie ;
-- 4 à 8 "pieges", une phrase chacun ; 6 questions d'"autotest", réponse en deux lignes.
+@@@ VOLUME LEGER @@@
+Combien ? Aucun plafond : autant que le chapitre en demande. Mais la justesse passe d'abord : n'écris pas une entrée dont tu n'es pas sûr.
+- exemple : un pour chaque notion importante, sauf celles marquées [a déjà un exemple]. Calcul en entier ;
+- erreur : celles que les élèves font vraiment ; vraifaux : un par partie quand elle s'y prête ;
+- exercice : un par savoir-faire du chapitre, au moins 2 en tout, pris dans la leçon quand elle en a, avec des nombres simples ;
+- pieges : tous ceux du chapitre ; autotest : au moins une question par notion importante.
 À ne pas écrire : "On applique la loi des nœuds et on isole V_N."
 À écrire : "La loi des nœuds en N donne [[ I_1 + I_2 = 0 ]], car la somme des courants entrants est nulle. Comme [[ I_1 = {E_1 − V_N|R_1} ]], on remplace, puis on isole [[ V_N ]]."
 @@@ FIN @@@

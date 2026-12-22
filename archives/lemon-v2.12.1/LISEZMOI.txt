@@ -1,0 +1,7 @@
+LEMON v2.12.1 — le site d'avant la v3.0
+=======================================
+Double-clique sur index.html : l'ancien site fonctionne toujours.
+Il partage « Mes leçons » avec la v3.0 quand les deux sont ouverts dans le même navigateur.
+
+Pour y revenir : copie index.html, integrer_prompts.py et le dossier prompts/ à la racine
+du projet, à la place de ceux de la v3.0.

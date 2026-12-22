@@ -6,7 +6,7 @@
   "langage" vaut "python" (par défaut), "pseudo" (pseudo-code en français : Tant que, Si, Sinon, retourner, ←) ou "console" (session >>> avec ses réponses). Le site colore tout seul : n'ajoute aucune balise.
   "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation fait partie du code (4 espaces par niveau en Python).
   "titre" nomme la fonction avec sa signature, "sortie" montre un appel et son résultat, "lignes":true numérote (utile si le texte renvoie à une ligne précise).
-  Au plus 26 lignes et 64 caractères par ligne : une fiche montre la fonction qui compte, pas un fichier entier. Commente seulement ce qui ne se devine pas.
+  Au plus 26 lignes et 64 caractères par ligne : c'est ce qui tient dans la page ; un programme plus long se répartit en plusieurs blocs "code", une fonction par bloc. Commente seulement ce qui ne se devine pas.
 
 CE QUE DEVIENT LA LEÇON
 - "matiere" vaut "informatique".
@@ -33,12 +33,13 @@ Exemple : "schema_voulu": {"type":"cellules","montre":"t = [1, 2, 5, 9, 10, 14, 
 - code : un programme ou une session de console. C'est LA rubrique de l'informatique : une fiche d'algorithmique sans code ne sert à rien.
   {"type":"code","langage":"python","titre":"somme(n)","code":"def somme(n):\n    s = 0\n    for i in range(n + 1):\n        s = s + i\n    return s","sortie":">>> somme(5)\n15","note":"facultative"}
   "langage" vaut "python" ou "console" (session >>> avec ses réponses). Le site colore tout seul : n'ajoute aucune balise, aucun ```.
-  "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation compte (4 espaces par niveau). Au plus 20 lignes.
+  "code" s'écrit TEL QUEL, sans [[ ]] : les sauts de ligne sont des \n et l'indentation compte (4 espaces par niveau). Au plus 26 lignes par bloc ; un programme plus long se répartit en plusieurs blocs.
 
 LE CODE DANS UNE PHRASE se met entre accents graves : la fonction `len(L)`, le test `i < n`.
 C'est obligatoire : sans eux, un nom comme recherche_dicho est pris pour une formule mal écrite et signalé comme une erreur.
 
-LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. 1 à 4 par fiche.
+LES SCHÉMAS. Tu ne les dessines pas : tu dis seulement lequel il faudrait, avec ses valeurs. Pas de nombre maximum, mais
+seulement quand c'est nécessaire : d'abord pour les notions importantes, et quand le texte seul se comprend mal.
 Types disponibles :
  · bits : mot binaire découpé en zones (octet, complément à deux, IEEE 754)
  · cellules : tableau indexé, tranche, étapes d'une dichotomie
@@ -53,7 +54,7 @@ entiers de 0 à n − 1, soit n valeurs : la borne de droite est exclue. Pour ac
 crée une variable avant la boucle et on l'augmente à chaque tour. Ainsi la somme des entiers de
 0 à n s'écrit avec range(n + 1), et non range(n). »
 
-{"meta":{"titre":"La boucle for","matiere":"informatique","niveau":"","source":"","profondeur":2},
+{"meta":{"titre":"La boucle for","matiere":"informatique","niveau":"","source":"","profondeur":3,"etape":"cours"},
  "essentiel":["`for` répète un bloc un **nombre de fois connu d'avance**.",
               "`range(n)` s'arrête à [[ n − 1 ]] : **la borne de droite est exclue**."],
  "sections":[{"id":"s1","titre":"1. Répéter avec for","elements":[
@@ -66,8 +67,7 @@ crée une variable avant la boucle et on l'augmente à chaque tour. Ainsi la som
    {"id":"e3","type":"code","niveau":1,"langage":"python","titre":"somme(n)",
     "code":"def somme(n):\n    s = 0\n    for i in range(n + 1):\n        s = s + i\n    return s",
     "sortie":">>> somme(5)\n15","note":"`range(n + 1)` pour inclure `n`."}]}],
- "pieges":[{"section":"s1","texte":"`range(n)` ne va pas jusqu'à [[ n ]] : **il s'arrête à [[ n − 1 ]]**."}],
- "autotest":[{"section":"s1","question":"Combien de tours fait `for i in range(4)` ?",
-              "reponse":"Quatre, avec `i` valant `0`, `1`, `2` puis `3`."}],
+ "pieges":[],
+ "autotest":[],
  "points_incertitude":[]}
 @@@ FIN @@@

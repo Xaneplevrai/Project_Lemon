@@ -13,8 +13,8 @@ PROMPT LEMON — FICHE DE RÉVISION, NIVEAU {{NIVEAU}}
 1. CE QUE TU DOIS RENDRE
 =======================================
 Tu reçois une leçon {{NOM_MATIERE}} en section 8. Tu rends UN objet JSON, et rien d'autre.
-Pas une ligne avant, pas une ligne après, pas de ``` autour, pas de commentaire.
-Ta réponse commence par { et se termine par }.
+Il est dans UN SEUL bloc de code : ```json au début, ``` à la fin. Pas une ligne avant, pas une ligne après, pas de commentaire.
+Dans le bloc, le texte commence par { et se termine par }.
 
 Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
 
@@ -115,7 +115,7 @@ Voici la leçon à traiter. Rends le JSON, et rien d'autre.
 =======================================
 9. AVANT DE RÉPONDRE, VÉRIFIE
 =======================================
- 1. Ma réponse commence par { et finit par } — aucun texte autour, aucun ```.
+ 1. Ma réponse est un seul bloc de code, qui commence par { et finit par } — aucun texte autour.
  2. Chaque élément a un "id" unique, un "type" de la liste, et les champs que son type exige.
  3. Toutes les formules sont entre [[ ]], et aucune n'est restée en texte nu.
  4. Les "pour" des exemples renvoient à des id qui existent.

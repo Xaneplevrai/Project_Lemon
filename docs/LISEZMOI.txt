@@ -1,4 +1,4 @@
-LEMON v2.10 — site de fiches de révision (tout en HTML)
+LEMON v2.10.1 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -51,6 +51,8 @@ TROIS PROMPTS, L’UN APRÈS L’AUTRE
                     Approfondi, démonstrations et exercices. Le site donne à l’IA la liste
                     des notions, et range chaque réponse derrière la bonne.
 3. Les schémas      ceux que les deux premières réponses ont réclamés.
+L’IA doit répondre dans un bloc de code : prends son bouton « Copier ». Si elle affiche
+un dessin au lieu de son code, le dessin se perd à la copie, et le site le signale.
 Express tient en un prompt, plus les schémas. Si tu passes l’entraînement, le bouton
 « Ajouter l’entraînement » permet d’y revenir plus tard.
 Recoller une réponse corrigée remplace l’ancienne sans rien doubler, et garde le reste.

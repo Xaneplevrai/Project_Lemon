@@ -13,7 +13,7 @@ Si la leçon est plus haut dans cette conversation, elle fait foi. Sinon, le tex
 =======================================
 1. CE QUE TU RENDS
 =======================================
-UN objet JSON, et rien d'autre : pas de texte autour, pas de ```. Ne renvoie pas la fiche.
+UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et rien autour. Sans ce bloc, la messagerie affiche le dessin au lieu de son code, et il est perdu à la copie. Ne renvoie pas la fiche.
 
 {"fiche":{{TITRE_JSON}},
  "schemas":[

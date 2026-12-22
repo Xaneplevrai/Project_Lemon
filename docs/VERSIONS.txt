@@ -1,3 +1,12 @@
+v2.10.1 — 21 décembre 2026
+==========================
+— Les prompts de fiche, d'entraînement, de schémas et de réparation demandent maintenant
+  la réponse dans un bloc de code. Ils l'interdisaient : certaines IA affichaient alors le
+  dessin au lieu de son code, et il était perdu à la copie.
+— Si un dessin arrive sans son code, le site le dit et explique quoi faire.
+— Un retour à la ligne dans un texte, ou des guillemets mal écrits dans un dessin, ne
+  bloquent plus la lecture.
+
 v2.10 — 21 décembre 2026
 ========================
 Trois prompts : le cours, l'entraînement, les schémas.

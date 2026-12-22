@@ -717,7 +717,7 @@ body.fige{overflow:hidden}
       </div>
     </details>
 
-    <p class="version">Lemon v2.10 · 21 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
+    <p class="version">Lemon v2.10.1 · 21 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
@@ -903,7 +903,7 @@ Remplis la section 2, joins la leçon en section 10, envoie le tout à l'IA.
 =======================================
 Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie (section 10) et tu en produis une fiche de révision de niveau {{NIVEAU}}, au format JSON. Un programme sans IA (le site Lemon) lit ce JSON et fabrique la fiche : mise en page et couleurs sont son affaire, pas la tienne. Les schémas viendront dans une seconde demande : ici, tu signales seulement ceux qu'il faudrait. La tienne est un contenu exact, bien trié, écrit dans le style que fixe la section 3. La justesse prime sur tout.
 
-- Réponds UNIQUEMENT par un objet JSON valide. Aucun texte avant ou après, aucune balise de code.
+- Réponds UNIQUEMENT par un objet JSON valide, dans UN SEUL bloc de code (```json au début, ``` à la fin). Aucun texte avant ou après.
 - JSON strict : guillemets doubles, aucune virgule finale, aucun commentaire. Un guillemet double dans un texte est précédé d'une barre oblique inversée. Un texte ne contient aucun retour à la ligne.
 - Tout est rédigé en français, sauf les exemples d'une leçon de langue. Aucune mise en forme dans les textes (pas de gras, pas de markdown), aucun repère comme [Déf] : le programme s'en charge.
 
@@ -1174,8 +1174,8 @@ PROMPT LEMON — FICHE DE RÉVISION, NIVEAU {{NIVEAU}}
 1. CE QUE TU DOIS RENDRE
 =======================================
 Tu reçois une leçon {{NOM_MATIERE}} en section 8. Tu rends UN objet JSON, et rien d'autre.
-Pas une ligne avant, pas une ligne après, pas de ``` autour, pas de commentaire.
-Ta réponse commence par { et se termine par }.
+Il est dans UN SEUL bloc de code : ```json au début, ``` à la fin. Pas une ligne avant, pas une ligne après, pas de commentaire.
+Dans le bloc, le texte commence par { et se termine par }.
 
 Ce JSON a exactement cette forme. Respecte les noms de champs à la lettre.
 
@@ -1276,7 +1276,7 @@ Voici la leçon à traiter. Rends le JSON, et rien d'autre.
 =======================================
 9. AVANT DE RÉPONDRE, VÉRIFIE
 =======================================
- 1. Ma réponse commence par { et finit par } — aucun texte autour, aucun ```.
+ 1. Ma réponse est un seul bloc de code, qui commence par { et finit par } — aucun texte autour.
  2. Chaque élément a un "id" unique, un "type" de la liste, et les champs que son type exige.
  3. Toutes les formules sont entre [[ ]], et aucune n'est restée en texte nu.
  4. Les "pour" des exemples renvoient à des id qui existent.
@@ -1742,7 +1742,7 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
 =======================================
 1. CE QUE TU RENDS
 =======================================
-UN objet JSON, et rien d'autre : pas de texte autour, pas de ```. Ne renvoie pas le cours.
+UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et rien autour. Ne renvoie pas le cours.
 
 {"fiche":{{TITRE_JSON}},
  "entrainement":[
@@ -1853,7 +1853,7 @@ Si la leçon est plus haut dans cette conversation, elle fait foi. Sinon, le tex
 =======================================
 1. CE QUE TU RENDS
 =======================================
-UN objet JSON, et rien d'autre : pas de texte autour, pas de ```. Ne renvoie pas la fiche.
+UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et rien autour. Sans ce bloc, la messagerie affiche le dessin au lieu de son code, et il est perdu à la copie. Ne renvoie pas la fiche.
 
 {"fiche":{{TITRE_JSON}},
  "schemas":[
@@ -4724,6 +4724,9 @@ function recevoirSchemas(obj){
         lot.soucis.push(`${nom} : ${v.erreur}.`);continue;
       }
       e.schema=sch;delete e.svg;delete v.erreur;delete v.refus;lot.poses++;
+    }else if(typeof x.svg==="string"&&!/<svg/i.test(x.svg)){       /* la messagerie a affiché le dessin : son code n’a pas été copié */
+      v.erreur="le code du dessin manque, car la réponse n’était pas dans un bloc de code";
+      lot.soucis.push(`${nom} : le dessin s’est perdu à la copie. Utilise le bouton « Copier » sous la réponse de l’IA, ou recopie le prompt.`);continue;
     }else if(x.svg){
       if(!nettoyerSvg(x.svg)){v.erreur="le SVG est illisible ou sans viewBox";lot.soucis.push(`${nom} : ${v.erreur}.`);continue;}
       e.svg=x.svg;delete e.schema;delete v.erreur;delete v.refus;lot.poses++;
@@ -4815,8 +4818,23 @@ function chargerJson(texte){
     const t2=t.replace(/[\u201C\u201D]/g,'"').replace(/[\u2018\u2019](?=[a-zA-Z_])/g,"'")
               .replace(/,(\s*[}\]])/g,"$1")
               .replace(/^\s*\/\/.*$/gm,"");
-    return JSON.parse(t2);
+    try{return JSON.parse(t2);}catch(_){}
+    /* dessin dont les guillemets ne sont pas échappés, retours à la ligne dans un texte */
+    const t3=t2.replace(/"svg"\s*:\s*"\s*(<svg[\s\S]*?<\/svg>)\s*"/gi,(_,d)=>
+      '"svg":'+JSON.stringify(d.replace(/\\(["\/])/g,"$1").replace(/\\n|\s+/g," ")));
+    try{return JSON.parse(sautsDansTextes(t3));}catch(_){throw e;}
   }
+}
+/* un retour à la ligne est interdit dans un texte JSON : on le remplace par une espace */
+function sautsDansTextes(t){
+  let r="",dans=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(dans&&c==="\\"){r+=c+(t[++i]||"");continue;}
+    if(c==='"')dans=!dans;
+    r+=dans&&c<" "?" ":c;
+  }
+  return r;
 }
 function valider(data){
   const err=[];
@@ -5668,7 +5686,7 @@ function promptReparation(defauts){
   if(ent.length&&ent.length===defauts.length)
     return `Ta réponse « entraînement » est presque bonne, mais le programme qui la lit a relevé `
       +`${ent.length} défaut${ent.length>1?"s":""}. Corrige-la et renvoie en entier l’objet qui contient "entrainement", `
-      +`"pieges" et "autotest", et rien d'autre : ni le cours, ni texte autour, ni \`\`\`.\n\nDÉFAUTS RELEVÉS\n`
+      +`"pieges" et "autotest", dans un seul bloc de code (\`\`\`json), et rien d'autre : ni le cours, ni texte autour.\n\nDÉFAUTS RELEVÉS\n`
       +ent.map((d,i)=>{const k=/x(\d+)/.exec(d)[1];return `${i+1}. Entrée n° ${k} de "entrainement" — ${d.replace(/^[^:]*: /,"")}`;}).join("\n")
       +`\n\nNe change rien d'autre, et n'invente aucune valeur. Si une entrée ne peut pas être corrigée, supprime-la.`;
   if(ent.length)defauts=defauts.filter(d=>!ent.includes(d));      /* le cours d’abord ; l’entraînement est conservé */
@@ -5676,7 +5694,7 @@ function promptReparation(defauts){
     ?" Si ces passages viennent de ta réponse « entraînement », c’est elle que tu renvoies, pas le cours.":"";
   return `Ta réponse précédente est presque bonne, mais le programme qui la lit a relevé `
     +`${defauts.length} défaut${defauts.length>1?"s":""}. Corrige-la et renvoie le JSON entier, `
-    +`corrigé, et rien d'autre : pas de texte avant, pas de texte après, pas de \`\`\`.${deux}\n\n`
+    +`corrigé, dans un seul bloc de code (\`\`\`json), et rien d'autre : pas de texte avant, pas de texte après.${deux}\n\n`
     +`DÉFAUTS RELEVÉS\n`
     +defauts.map((d,i)=>`${i+1}. ${d}`).join("\n")
     +`\n\nRÈGLES À RESPECTER EN CORRIGEANT\n`
@@ -5687,7 +5705,7 @@ function promptReparation(defauts){
     +` - Toute formule, même un seul symbole, se met entre doubles crochets : [[ x^2 ]].\n`
     +`   Le LaTeX est accepté à l'intérieur : [[ \\frac{1}{2} ]].\n`
     +` - Le code et le pseudo-code s'écrivent sans [[ ]] ; le code dans une phrase va entre accents graves.\n`
-    +`\nRends uniquement le JSON corrigé.`;
+    +`\nRends uniquement le JSON corrigé, dans son bloc de code.`;
 }
 async function copierReparation(){
   if(!derniersDefauts.length)return;

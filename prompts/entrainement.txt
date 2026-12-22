@@ -14,7 +14,7 @@ La leçon est plus haut dans cette conversation, et elle fait foi. Si tu ne l'as
 =======================================
 1. CE QUE TU RENDS
 =======================================
-UN objet JSON, et rien d'autre : pas de texte autour, pas de ```. Ne renvoie pas le cours.
+UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et rien autour. Ne renvoie pas le cours.
 
 {"fiche":{{TITRE_JSON}},
  "entrainement":[

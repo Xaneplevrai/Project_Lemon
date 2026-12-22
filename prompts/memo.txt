@@ -109,7 +109,7 @@ Notation, la même partout :
 - « privé de » : le signe ∖, jamais la barre oblique inversée : [[ A ∖ B ]]
 - mots de liaison : ils ont leur place dans la formule, avec un espace de chaque côté : [[ x ∈ A et x ∉ B ]]
 - une formule tient dans une seule paire de [[ ]]. Ne la coupe JAMAIS en deux autour d'un mot : [[ ens(x ∈ E, x ∈ A ]] et [[ x ∉ B) ]] est faux, [[ ens(x ∈ E, x ∈ A et x ∉ B) ]] est juste. Toute parenthèse ouverte se ferme dans la même paire.
-Dans un texte (jamais dans une formule), ** ** met en gras ce qu'il faut retenir : au plus dix mots, au plus trois passages, jamais la phrase entière.
+Dans un texte (jamais dans une formule), ** ** met en gras ce qu'il faut retenir : des groupes de quelques mots, pas la phrase entière.
 - formule chimique : ch(...) — ch(H2SO4), ch(SO4^2-), ch(Ca(OH)2), ch(Na+), ch(H2O(l)), ch(2H2 + O2 -> 2H2O)
 - symboles : utilise directement × · ≤ ≥ ≠ ≈ → ∞ α β θ ω Δ π
 N'écris jamais une formule avec une barre oblique pour une fraction (a/b) : écris {a|b}.

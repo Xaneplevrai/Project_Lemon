@@ -155,7 +155,6 @@ details.plus .coches{margin-top:9px}
 .rapport code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--citron-voile);
 border:1px solid var(--citron-pale);border-radius:5px;padding:1px 5px;color:var(--ecorce)}
 .rapport .mini-lbl{margin-top:10px}
-.seg label.eteint span{opacity:.38;cursor:not-allowed}
 .version{margin:0;padding:11px 18px;border-top:1px solid var(--trait);font-size:11.5px;color:var(--encre-douce)}
 .version .n{opacity:.8}
 
@@ -717,7 +716,7 @@ body.fige{overflow:hidden}
       </div>
     </details>
 
-    <p class="version">Lemon v2.10.1 · 21 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
+    <p class="version">Lemon v2.10.3 · 22 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
@@ -905,7 +904,7 @@ Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie 
 
 - Réponds UNIQUEMENT par un objet JSON valide, dans UN SEUL bloc de code (```json au début, ``` à la fin). Aucun texte avant ou après.
 - JSON strict : guillemets doubles, aucune virgule finale, aucun commentaire. Un guillemet double dans un texte est précédé d'une barre oblique inversée. Un texte ne contient aucun retour à la ligne.
-- Tout est rédigé en français, sauf les exemples d'une leçon de langue. Aucune mise en forme dans les textes (pas de gras, pas de markdown), aucun repère comme [Déf] : le programme s'en charge.
+- Tout est rédigé en français, sauf les exemples d'une leçon de langue. Dans les textes, la seule mise en forme est le gras ** **, et il est obligatoire (section 8). Aucun autre markdown, aucun repère comme [Déf] : le programme s'en charge.
 
 =======================================
 2. PERSONNALISATION (À REMPLIR)
@@ -1053,10 +1052,7 @@ Ce qui se met en gras :
 - dans une methode, le geste décisif de l'étape, pas toute l'étape ;
 - dans un piège ou une remarque, le mot qui change tout ;
 - dans une explication « Autrement dit… », rien : elle est déjà la version courte.
-Trois règles de mesure, vérifiées par le site :
-- au plus DIX mots par passage en gras, et vise plutôt deux ou trois ;
-- au plus TROIS passages en gras dans un même texte ;
-- jamais une phrase entière, jamais un titre entier. Si tout est en gras, rien ne l'est.
+N'hésite pas à en mettre : il n'y a pas de nombre maximum. Une seule règle : le gras porte sur les mots qui décident, pas sur la phrase entière ni sur un titre.
 Le gras se met dans le texte courant, jamais dans une formule [[ ]] ni dans du code entre accents graves : il n'y ferait rien.
 
 =======================================
@@ -1164,7 +1160,7 @@ Longueurs et exigences :
 ##
 ## Même rôle que tronc-complet.txt, mais écrit pour une IA moins puissante :
 ## moins de rubriques, des consignes courtes, et un exemple complet fourni par la matière.
-## Deux niveaux seulement : Express et Standard. Pas d'Approfondi.
+## Trois niveaux, comme le tronc complet. L'Approfondi est un peu plus court.
 ##   {{MATIERE}} = le bloc « @@@ LEGER @@@ » du module de la matière
 ##   {{IDENTITE}} = le bloc du niveau, {{NIVEAU}} son nom, {{PROFONDEUR}} son numéro
 ##   {{NOM_MATIERE}} = « de mathématiques », « de physique »…
@@ -1223,8 +1219,9 @@ Une fiche n'est pas un résumé : c'est ce qu'on relit la veille.
  - Si la leçon contient une erreur claire, corrige-la en silence, sans la signaler.
  - Écris en français, au présent, sans « nous allons voir » ni « il est important de noter ».
  - La rigueur propre à ta matière est en section 6.
- - Mets en gras, avec **deux étoiles**, le mot ou le groupe de mots qui décide du sens.
-   Au plus deux passages en gras par texte, et jamais plus de dix mots d'affilée.
+ - Le gras est OBLIGATOIRE dans chaque définition, propriété, méthode et piège : mets entre
+   **deux étoiles** le mot défini, l'hypothèse, la conclusion, le geste décisif.
+   Des groupes de quelques mots, pas la phrase entière.
 
 =======================================
 5. LES RUBRIQUES
@@ -1299,6 +1296,23 @@ Toutes les rubriques des sections 5 et 6 sont autorisées.
 section 6 ; 2 pour methode, exemple et remarque.
 "essentiel" : 3 phrases.
 Un exemple court seulement pour une notion difficile : 3 au plus dans toute la fiche.
+@@@ FIN @@@
+
+@@@ NIVEAU 3 @@@
+Approfondi — LE COURS SEULEMENT : 16 à 26 éléments en tout, 3 à 6 sections.
+Une seconde demande s'occupera des démonstrations et des exercices : n'en écris aucun ici,
+et laisse "pieges":[] et "autotest":[] vides.
+Toutes les rubriques des sections 5 et 6 sont autorisées.
+"niveau" vaut 1 pour definition, propriete, formule_cle, tableau et les rubriques de la
+section 6 ; 2 pour methode, exemple et remarque.
+"essentiel" : 4 ou 5 phrases.
+C'est la fiche d'un devoir difficile. Aucun résultat important de la leçon ne manque.
+ - "texte" d'une definition ou d'une propriete : l'énoncé exact, avec TOUTES ses hypothèses.
+ - "explication" : 2 phrases. La première dit l'idée, la seconde à quoi le résultat sert.
+ - methode : 4 à 6 étapes, avec la raison de l'étape quand elle n'est pas évidente.
+ - remarque : 2 à 5 dans la fiche, sur ce qui trompe : hypothèse indispensable, réciproque
+   fausse, cas limite. Seulement si la leçon le dit ou si tu en es certain.
+Un exemple court seulement pour une notion difficile : 4 au plus dans toute la fiche.
 @@@ FIN @@@
 </script>
 <script id="promptMaths" type="text/plain">
@@ -1704,7 +1718,7 @@ Notation, la même partout :
 - « privé de » : le signe ∖, jamais la barre oblique inversée : [[ A ∖ B ]]
 - mots de liaison : ils ont leur place dans la formule, avec un espace de chaque côté : [[ x ∈ A et x ∉ B ]]
 - une formule tient dans une seule paire de [[ ]]. Ne la coupe JAMAIS en deux autour d'un mot : [[ ens(x ∈ E, x ∈ A ]] et [[ x ∉ B) ]] est faux, [[ ens(x ∈ E, x ∈ A et x ∉ B) ]] est juste. Toute parenthèse ouverte se ferme dans la même paire.
-Dans un texte (jamais dans une formule), ** ** met en gras ce qu'il faut retenir : au plus dix mots, au plus trois passages, jamais la phrase entière.
+Dans un texte (jamais dans une formule), ** ** met en gras ce qu'il faut retenir : des groupes de quelques mots, pas la phrase entière.
 - formule chimique : ch(...) — ch(H2SO4), ch(SO4^2-), ch(Ca(OH)2), ch(Na+), ch(H2O(l)), ch(2H2 + O2 -> 2H2O)
 - symboles : utilise directement × · ≤ ≥ ≠ ≈ → ∞ α β θ ω Δ π
 N'écris jamais une formule avec une barre oblique pour une fraction (a/b) : écris {a|b}.
@@ -1730,7 +1744,7 @@ N'écris jamais une formule avec une barre oblique pour une fraction (a/b) : éc
 ## Le site le fabrique après lecture du cours. Il prend le bloc TRONC, y met le bloc du niveau
 ## ({{NIVEAU_BLOC}}), celui de la matière ({{MATIERE}}), les types de schémas de la matière
 ## ({{TYPES}}, lus dans matiere-*.txt) et la liste des éléments déjà écrits ({{COURS}}).
-## Une seule version pour toutes les IA. Express n'a pas d'entraînement : tout tient dans le premier.
+## Le bloc NIVEAU 3 LEGER remplace NIVEAU 3 quand « Plus légère » est choisi. Express n'a pas d'entraînement : tout tient dans le premier.
 ## Après une modification : python integrer_prompts.py
 
 @@@ TRONC @@@
@@ -1780,7 +1794,7 @@ UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et 
 =======================================
 - Toute formule, même un seul symbole, se met entre [[ et ]] : fraction {a|b}, indice u_n ou v_(n+1), exposant x^2 ou e^(2x), racine √(x), vecteur vec(F), trait barre(A), ensemble ens(0, 1), « privé de » ∖, lettres grecques par leur caractère. Une formule tient dans une seule paire de [[ ]]. Si tu ne sais pas l'écrire ainsi, le LaTeX est accepté à l'intérieur.
 - Les unités s'écrivent hors des [[ ]] : [[ U = 9 ]] V.
-- Encadre de ** ** le mot ou la condition qui décide : dix mots au plus par passage, trois passages au plus par texte, jamais dans une formule.
+- Le gras est obligatoire : dans chaque texte de plus de deux lignes, encadre de ** ** les mots qui décident (l'hypothèse utilisée, l'argument clé, le résultat). Des groupes de quelques mots, pas la phrase entière, jamais dans une formule.
 - Un texte ne contient aucun retour à la ligne.
 - Si un dessin aiderait, ne le trace pas, réclame-le sur l'entrée concernée : "schema_voulu": {"type":"…","montre":"40 mots au plus, avec toutes les valeurs, sans [[ ]]"}. Une dernière demande s'en occupera.
 {{TYPES}}
@@ -1818,6 +1832,19 @@ Volume :
 - 8 questions d'"autotest", réponse en deux à quatre lignes. Au moins deux ne sont pas de la restitution : un contre-exemple à trouver, une hypothèse à repérer.
 À ne pas écrire : "On applique la loi des nœuds et on isole V_N."
 À écrire : "La loi des nœuds en N donne [[ {E_1 − V_N|R_1} + {E_2 − V_N|R_2} = 0 ]], car la somme des courants entrants est nulle. On regroupe les termes en [[ V_N ]], puis on divise par [[ {1|R_1} + {1|R_2} ]], non nul car les résistances sont strictement positives."
+@@@ FIN @@@
+
+@@@ NIVEAU 3 LEGER @@@
+- demonstration : "texte". Une étape après l'autre, chacune avec sa raison (« car … », « d'après … »). Une étape admise se dit : « on admet que … ».
+- exercice : "texte" (énoncé complet) et "solution" (rédigée en entier).
+Volume. La justesse passe avant la quantité : écris moins d'entrées si tu n'es pas sûr de toutes.
+- 2 à 4 "demonstration", pour les propriétés les plus importantes. Prends celles de la leçon. Si elle n'en donne pas, n'écris que des démonstrations courtes dont tu es certain, en commençant par « Démonstration ajoutée : ». Sinon, nomme la propriété dans "points_incertitude" ;
+- un exemple pour chaque notion importante, sauf celles marquées [a déjà un exemple] : 80 mots maximum ;
+- 2 ou 3 "exercice", pris dans la leçon quand elle en a, avec des nombres simples ;
+- 2 à 4 "erreur" ; un "vraifaux" au plus par partie ;
+- 4 à 8 "pieges", une phrase chacun ; 6 questions d'"autotest", réponse en deux lignes.
+À ne pas écrire : "On applique la loi des nœuds et on isole V_N."
+À écrire : "La loi des nœuds en N donne [[ I_1 + I_2 = 0 ]], car la somme des courants entrants est nulle. Comme [[ I_1 = {E_1 − V_N|R_1} ]], on remplace, puis on isole [[ V_N ]]."
 @@@ FIN @@@
 
 @@@ MATHS @@@
@@ -3696,7 +3723,6 @@ const sansBlocs=t=>t.replace(/\n*@@@ [A-ZÉ0-9 ]+ @@@\n[\s\S]*?\n@@@ FIN @@@\n*/
 function assemblerPrompt(matiere,n,densite){
   matiere=SOURCE_MATIERE[matiere]?matiere:"maths";
   densite=densite==="leger"?"leger":"complet";
-  if(densite==="leger"&&n===3)n=2;                 /* la version légère s’arrête à Standard */
   const tronc=sansService($(densite==="complet"?"#promptTroncComplet":"#promptTroncLeger")
                           .textContent.replace(/\r/g,""));
   const identite=blocPrompt(tronc,"NIVEAU "+n);
@@ -4599,7 +4625,7 @@ function promptEntrainement(){
         +`${illustres.has(e.id)?" [a déjà un exemple]":""}${t?" : "+(t.length>420?t.slice(0,420)+"…":t):""}`;
     }).join("\n");}).join("\n\n");
   const titre=data.meta.titre||"Leçon sans titre";
-  const mettre={"{{NIVEAU}}":NOM_NIV[n],"{{TITRE}}":titre,"{{TITRE_JSON}}":JSON.stringify(titre),"{{NIVEAU_BLOC}}":blocPrompt(src,"NIVEAU "+n),
+  const mettre={"{{NIVEAU}}":NOM_NIV[n],"{{TITRE}}":titre,"{{TITRE_JSON}}":JSON.stringify(titre),"{{NIVEAU_BLOC}}":(densiteChoisie()==="leger"&&blocPrompt(src,`NIVEAU ${n} LEGER`))||blocPrompt(src,"NIVEAU "+n),
     "{{MATIERE}}":cle?blocPrompt(src,cle.toUpperCase()):"","{{TYPES}}":types,"{{COURS}}":cours};
   return blocPrompt(src,"TRONC").replace(/\{\{[A-Z_]+\}\}/g,m=>mettre[m]===undefined?m:mettre[m]);
 }
@@ -4882,12 +4908,6 @@ function valider(data){
     const parts=reste.split("**");
     if(parts.length>1&&parts.length%2===0)
       err.push(`Un ** n’est pas refermé : « ${String(t).slice(0,60)}… ».`);
-    if(parts.length>7)
-      err.push(`Plus de trois passages en gras dans un même texte : « ${String(t).slice(0,60)}… ».`);
-    for(let i=1;i<parts.length;i+=2)
-      if(parts[i].trim().split(/\s+/).length>10)
-        err.push(`Un passage en gras de plus de dix mots : « ${parts[i].slice(0,60)}… ». `
-          +`Le gras ne porte que sur ce qu’on doit retenir, pas sur la phrase entière.`);
     if(hors.test(reste))err.push(`Formule probablement écrite hors de [[ ]] : « ${reste.slice(0,70)} ».`);
   }
   return err;
@@ -5507,13 +5527,7 @@ function majAideProfondeur(){
   $("#grpMat").hidden=memo;$("#grpIa").hidden=memo;$("#hintSch").hidden=memo;
   $("#lbl4").textContent=memo?"Blocs à garder":"Parties à réviser";
   if(memo){$("#profHint").textContent=DESC_MEMO;$("#btnPrompt").textContent="Copier le prompt · Mémo";return;}
-  /* la version légère s’arrête à Standard : on désactive Approfondi plutôt que de
-     le laisser choisir un niveau qui n’existe pas dans ce tronc. */
   const leger=densiteChoisie()==="leger";
-  const r3=document.querySelector('input[name=prof][value="3"]');
-  r3.disabled=leger;
-  r3.closest("label").classList.toggle("eteint",leger);
-  if(leger&&r3.checked){document.querySelector('input[name=prof][value="2"]').checked=true;}
   $("#iaHint").textContent=DESC_IA[densiteChoisie()];
   const p=profondeurChoisie();
   $("#profHint").textContent=DESC_NIV[p];
@@ -5562,7 +5576,9 @@ function majAideProfondeur(){
   montrer();
 }
 $("#mat").addEventListener("change",()=>{majAideProfondeur();majEtapes();});
-$("#ia").addEventListener("change",()=>{majAideProfondeur();majEtapes();});
+$("#ia").addEventListener("change",()=>{memoriser("ia",densiteChoisie());majAideProfondeur();majEtapes();});
+/* l’IA choisie est retenue : le deuxième prompt en dépend, même après un rechargement */
+{const r=relire("ia")==="leger"&&document.querySelector('input[name=ia][value=leger]');if(r)r.checked=true;}
 /* Changer de niveau remet les options par défaut de ce niveau. */
 function appliquerProfondeur(){
   majAideProfondeur();

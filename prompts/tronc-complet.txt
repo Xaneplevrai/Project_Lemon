@@ -21,7 +21,7 @@ Tu es un extracteur de contenu pédagogique rigoureux. Tu lis la leçon fournie 
 
 - Réponds UNIQUEMENT par un objet JSON valide, dans UN SEUL bloc de code (```json au début, ``` à la fin). Aucun texte avant ou après.
 - JSON strict : guillemets doubles, aucune virgule finale, aucun commentaire. Un guillemet double dans un texte est précédé d'une barre oblique inversée. Un texte ne contient aucun retour à la ligne.
-- Tout est rédigé en français, sauf les exemples d'une leçon de langue. Aucune mise en forme dans les textes (pas de gras, pas de markdown), aucun repère comme [Déf] : le programme s'en charge.
+- Tout est rédigé en français, sauf les exemples d'une leçon de langue. Dans les textes, la seule mise en forme est le gras ** **, et il est obligatoire (section 8). Aucun autre markdown, aucun repère comme [Déf] : le programme s'en charge.
 
 =======================================
 2. PERSONNALISATION (À REMPLIR)
@@ -169,10 +169,7 @@ Ce qui se met en gras :
 - dans une methode, le geste décisif de l'étape, pas toute l'étape ;
 - dans un piège ou une remarque, le mot qui change tout ;
 - dans une explication « Autrement dit… », rien : elle est déjà la version courte.
-Trois règles de mesure, vérifiées par le site :
-- au plus DIX mots par passage en gras, et vise plutôt deux ou trois ;
-- au plus TROIS passages en gras dans un même texte ;
-- jamais une phrase entière, jamais un titre entier. Si tout est en gras, rien ne l'est.
+N'hésite pas à en mettre : il n'y a pas de nombre maximum. Une seule règle : le gras porte sur les mots qui décident, pas sur la phrase entière ni sur un titre.
 Le gras se met dans le texte courant, jamais dans une formule [[ ]] ni dans du code entre accents graves : il n'y ferait rien.
 
 =======================================

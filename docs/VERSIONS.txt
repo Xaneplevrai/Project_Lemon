@@ -1,3 +1,17 @@
+v2.10.3 — 22 décembre 2026
+==========================
+— Le niveau Approfondi est de nouveau disponible avec une IA plus légère, pour le cours et
+  pour l'entraînement. L'entraînement y est réduit : 2 à 4 démonstrations, 2 ou 3
+  exercices, et la consigne de ne rien démontrer sans en être certain.
+— Le choix « Ton IA » est retenu d'une visite à l'autre.
+
+v2.10.2 — 22 décembre 2026
+==========================
+— Le gras est demandé clairement dans tous les prompts. Le prompt complet disait « pas de
+  gras » dans une ligne et « obligatoire » dans une autre : la première est corrigée.
+— Plus de nombre maximum, et le site ne compte plus le gras comme un défaut. Il signale
+  seulement un ** non refermé.
+
 v2.10.1 — 21 décembre 2026
 ==========================
 — Les prompts de fiche, d'entraînement, de schémas et de réparation demandent maintenant

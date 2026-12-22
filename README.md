@@ -1,4 +1,4 @@
-LEMON v2.10.1 — site de fiches de révision (tout en HTML)
+LEMON v2.10.3 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -74,10 +74,13 @@ LA VERSION LÉGÈRE
 -----------------
 Le sélecteur « Ton IA » de l’étape 1 choisit entre les deux troncs. La version
 légère est faite pour une IA gratuite ou locale : huit rubriques au lieu de
-vingt-deux, Express et Standard seulement, le squelette du JSON donné d’un bloc,
+vingt-deux, le squelette du JSON donné d’un bloc,
 des bornes chiffrées (« 10 à 14 éléments »), le LaTeX accepté, et surtout une
 petite leçon suivie du JSON exact qu’elle doit donner. Un modèle faible copie une
 forme bien mieux qu’il n’interprète une règle.
+En Approfondi, elle demande moins de démonstrations et d’exercices (2 à 4 et 2 ou 3) :
+relis-les, car c’est là qu’une IA faible se trompe le plus. Le site vérifie la forme,
+pas les calculs.
 
 Les lignes qui commencent par ## sont des notes pour toi : elles ne partent pas
 dans l’IA.
@@ -150,9 +153,8 @@ exclue**. C’est du gras ordinaire, plus appuyé et plus foncé que le texte au
 Le gras peut envelopper une formule ou du code : **la borne `j` est exclue**. En
 revanche il ne se déclenche jamais à l’intérieur d’un code, donc `2 ** 3 ** 2` reste
 une puissance Python.
-Trois limites, vérifiées par le site : dix mots au plus par passage, trois passages
-au plus par texte, et un ** non refermé est signalé. Si tout est en gras, rien ne
-l’est.
+Les prompts l’exigent, sans nombre maximum : ils demandent seulement de viser les mots
+qui décident, pas la phrase entière. Le site ne signale qu’un ** non refermé.
 
 LE CODE DANS UNE PHRASE
 -----------------------

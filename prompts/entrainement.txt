@@ -2,7 +2,7 @@
 ## Le site le fabrique après lecture du cours. Il prend le bloc TRONC, y met le bloc du niveau
 ## ({{NIVEAU_BLOC}}), celui de la matière ({{MATIERE}}), les types de schémas de la matière
 ## ({{TYPES}}, lus dans matiere-*.txt) et la liste des éléments déjà écrits ({{COURS}}).
-## Une seule version pour toutes les IA. Express n'a pas d'entraînement : tout tient dans le premier.
+## Le bloc NIVEAU 3 LEGER remplace NIVEAU 3 quand « Plus légère » est choisi. Express n'a pas d'entraînement : tout tient dans le premier.
 ## Après une modification : python integrer_prompts.py
 
 @@@ TRONC @@@
@@ -52,7 +52,7 @@ UN objet JSON, dans UN SEUL bloc de code (```json au début, ``` à la fin), et 
 =======================================
 - Toute formule, même un seul symbole, se met entre [[ et ]] : fraction {a|b}, indice u_n ou v_(n+1), exposant x^2 ou e^(2x), racine √(x), vecteur vec(F), trait barre(A), ensemble ens(0, 1), « privé de » ∖, lettres grecques par leur caractère. Une formule tient dans une seule paire de [[ ]]. Si tu ne sais pas l'écrire ainsi, le LaTeX est accepté à l'intérieur.
 - Les unités s'écrivent hors des [[ ]] : [[ U = 9 ]] V.
-- Encadre de ** ** le mot ou la condition qui décide : dix mots au plus par passage, trois passages au plus par texte, jamais dans une formule.
+- Le gras est obligatoire : dans chaque texte de plus de deux lignes, encadre de ** ** les mots qui décident (l'hypothèse utilisée, l'argument clé, le résultat). Des groupes de quelques mots, pas la phrase entière, jamais dans une formule.
 - Un texte ne contient aucun retour à la ligne.
 - Si un dessin aiderait, ne le trace pas, réclame-le sur l'entrée concernée : "schema_voulu": {"type":"…","montre":"40 mots au plus, avec toutes les valeurs, sans [[ ]]"}. Une dernière demande s'en occupera.
 {{TYPES}}
@@ -90,6 +90,19 @@ Volume :
 - 8 questions d'"autotest", réponse en deux à quatre lignes. Au moins deux ne sont pas de la restitution : un contre-exemple à trouver, une hypothèse à repérer.
 À ne pas écrire : "On applique la loi des nœuds et on isole V_N."
 À écrire : "La loi des nœuds en N donne [[ {E_1 − V_N|R_1} + {E_2 − V_N|R_2} = 0 ]], car la somme des courants entrants est nulle. On regroupe les termes en [[ V_N ]], puis on divise par [[ {1|R_1} + {1|R_2} ]], non nul car les résistances sont strictement positives."
+@@@ FIN @@@
+
+@@@ NIVEAU 3 LEGER @@@
+- demonstration : "texte". Une étape après l'autre, chacune avec sa raison (« car … », « d'après … »). Une étape admise se dit : « on admet que … ».
+- exercice : "texte" (énoncé complet) et "solution" (rédigée en entier).
+Volume. La justesse passe avant la quantité : écris moins d'entrées si tu n'es pas sûr de toutes.
+- 2 à 4 "demonstration", pour les propriétés les plus importantes. Prends celles de la leçon. Si elle n'en donne pas, n'écris que des démonstrations courtes dont tu es certain, en commençant par « Démonstration ajoutée : ». Sinon, nomme la propriété dans "points_incertitude" ;
+- un exemple pour chaque notion importante, sauf celles marquées [a déjà un exemple] : 80 mots maximum ;
+- 2 ou 3 "exercice", pris dans la leçon quand elle en a, avec des nombres simples ;
+- 2 à 4 "erreur" ; un "vraifaux" au plus par partie ;
+- 4 à 8 "pieges", une phrase chacun ; 6 questions d'"autotest", réponse en deux lignes.
+À ne pas écrire : "On applique la loi des nœuds et on isole V_N."
+À écrire : "La loi des nœuds en N donne [[ I_1 + I_2 = 0 ]], car la somme des courants entrants est nulle. Comme [[ I_1 = {E_1 − V_N|R_1} ]], on remplace, puis on isole [[ V_N ]]."
 @@@ FIN @@@
 
 @@@ MATHS @@@

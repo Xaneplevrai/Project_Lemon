@@ -3,7 +3,7 @@
 ##
 ## Même rôle que tronc-complet.txt, mais écrit pour une IA moins puissante :
 ## moins de rubriques, des consignes courtes, et un exemple complet fourni par la matière.
-## Deux niveaux seulement : Express et Standard. Pas d'Approfondi.
+## Trois niveaux, comme le tronc complet. L'Approfondi est un peu plus court.
 ##   {{MATIERE}} = le bloc « @@@ LEGER @@@ » du module de la matière
 ##   {{IDENTITE}} = le bloc du niveau, {{NIVEAU}} son nom, {{PROFONDEUR}} son numéro
 ##   {{NOM_MATIERE}} = « de mathématiques », « de physique »…
@@ -62,8 +62,9 @@ Une fiche n'est pas un résumé : c'est ce qu'on relit la veille.
  - Si la leçon contient une erreur claire, corrige-la en silence, sans la signaler.
  - Écris en français, au présent, sans « nous allons voir » ni « il est important de noter ».
  - La rigueur propre à ta matière est en section 6.
- - Mets en gras, avec **deux étoiles**, le mot ou le groupe de mots qui décide du sens.
-   Au plus deux passages en gras par texte, et jamais plus de dix mots d'affilée.
+ - Le gras est OBLIGATOIRE dans chaque définition, propriété, méthode et piège : mets entre
+   **deux étoiles** le mot défini, l'hypothèse, la conclusion, le geste décisif.
+   Des groupes de quelques mots, pas la phrase entière.
 
 =======================================
 5. LES RUBRIQUES
@@ -138,4 +139,21 @@ Toutes les rubriques des sections 5 et 6 sont autorisées.
 section 6 ; 2 pour methode, exemple et remarque.
 "essentiel" : 3 phrases.
 Un exemple court seulement pour une notion difficile : 3 au plus dans toute la fiche.
+@@@ FIN @@@
+
+@@@ NIVEAU 3 @@@
+Approfondi — LE COURS SEULEMENT : 16 à 26 éléments en tout, 3 à 6 sections.
+Une seconde demande s'occupera des démonstrations et des exercices : n'en écris aucun ici,
+et laisse "pieges":[] et "autotest":[] vides.
+Toutes les rubriques des sections 5 et 6 sont autorisées.
+"niveau" vaut 1 pour definition, propriete, formule_cle, tableau et les rubriques de la
+section 6 ; 2 pour methode, exemple et remarque.
+"essentiel" : 4 ou 5 phrases.
+C'est la fiche d'un devoir difficile. Aucun résultat important de la leçon ne manque.
+ - "texte" d'une definition ou d'une propriete : l'énoncé exact, avec TOUTES ses hypothèses.
+ - "explication" : 2 phrases. La première dit l'idée, la seconde à quoi le résultat sert.
+ - methode : 4 à 6 étapes, avec la raison de l'étape quand elle n'est pas évidente.
+ - remarque : 2 à 5 dans la fiche, sur ce qui trompe : hypothèse indispensable, réciproque
+   fausse, cas limite. Seulement si la leçon le dit ou si tu en es certain.
+Un exemple court seulement pour une notion difficile : 4 au plus dans toute la fiche.
 @@@ FIN @@@

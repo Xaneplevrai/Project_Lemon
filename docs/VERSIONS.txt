@@ -1,3 +1,24 @@
+v2.12.1 — 22 décembre 2026
+==========================
+— Un seul bouton « Modifier », à côté de « Télécharger ». Il fait apparaître un petit
+  crayon au bord de chaque bloc ; « Terminer » les cache à nouveau.
+— Sur téléphone, les symboles des formules s'empilaient les uns sur les autres : corrigé.
+  Une formule trop longue pour l'écran défile dans sa ligne.
+
+v2.12 — 22 décembre 2026
+========================
+Le bouton « Modifier » : corriger une fiche ou un mémo directement dans le site.
+
+— Un bouton sur chaque bloc, chaque titre, l'essentiel, les pièges et l'auto-test.
+— Un formulaire adapté à chaque rubrique : cases pour un tableau, lignes pour une
+  méthode, champ de code pour un programme. L'aperçu se met à jour pendant la saisie.
+— Monter, descendre, supprimer un bloc ; retirer un schéma.
+— Revenir en arrière, jusqu'à 40 modifications.
+— « Mes leçons » suit les modifications. Le site prévient avant d'ouvrir une autre leçon
+  si celle-ci n'y est pas enregistrée.
+— Une réponse recollée ne les efface pas : textes, ordre et suppressions sont repris.
+— Rien de tout cela ne s'imprime, ni ne part dans le fichier téléchargé.
+
 v2.11 — 22 décembre 2026
 ========================
 Des prompts sans contradictions, et une réparation qui ne touche que ce qui est faux.

@@ -1,4 +1,4 @@
-LEMON v2.11 — site de fiches de révision (tout en HTML)
+LEMON v2.12.1 — site de fiches de révision (tout en HTML)
 =====================================================
 
 CE QUE C’EST
@@ -99,6 +99,23 @@ l’IA que ces passages. Elle ne renvoie qu’eux, et le site les remet à leur 
   - les schémas et l’entraînement déjà en place sont gardés.
 Si c’est la structure du JSON qui est fausse, le site redemande la réponse entière. Si
 le JSON est illisible, un bouton copie la demande à envoyer à l’IA.
+
+CORRIGER LA FICHE SOI-MÊME
+--------------------------
+Clique sur « Modifier », en haut, à côté de « Télécharger » : un crayon apparaît au bord
+de chaque bloc. « Terminer » les cache. Le formulaire s’ouvre sous le bloc choisi, et le bloc montre le résultat pendant que tu
+écris. Titres, tableaux, étapes, formules, code, pièges : tout se modifie.
+  - « Gras » et « Formule » entourent le texte sélectionné ;
+  - « Monter », « Descendre » et « Supprimer » agissent sur le bloc entier ;
+  - Ctrl+Entrée enregistre, Échap annule ;
+  - « Annuler la dernière », en bas du panneau, ou Ctrl+Z, revient en arrière tant que la
+    page reste ouverte.
+La leçon ouverte est gardée dans le navigateur. Si elle est dans « Mes leçons », elle y
+est mise à jour à chaque modification.
+Si tu recolles une réponse de l’IA pour la même leçon, tes modifications sont remises à
+leur place. Un bloc que l’IA a trop changé est signalé. « Oublier mes modifications »
+repart de la réponse de l’IA.
+Dans le JSON, "modifie", "modifs", "retires" et "ordre" servent à cela : n’y touche pas.
 
 LES RÈGLES COMMUNES
 -------------------

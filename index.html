@@ -201,12 +201,46 @@ textarea:focus{outline:2px solid var(--citron-fonce);outline-offset:1px}
   opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
+/* ---------- modifier un bloc ---------- */
+#fiche [data-p]{position:relative}
+.crayon{position:absolute;top:10px;right:-15px;z-index:3;width:30px;height:30px;padding:0;border:1px solid #d9d6cc;border-radius:50%;
+  background:#fff;color:var(--encre);display:none;box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.crayon::after{content:"";display:block;width:14px;height:14px;margin:auto;background:currentColor;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M2.5 13.5l.8-3.3L10.7 2.8l2.5 2.5-7.4 7.4z'/%3E%3C/svg%3E");-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.paper h1>.crayon,.paper h2>.crayon{top:0}
+.modifiable .crayon{display:block}
+#btnModifier[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:#fff}
+.crayon:hover{background:var(--citron-pale);border-color:var(--citron-fonce)}
+@media (hover:none){.crayon{width:36px;height:36px;right:-16px}}
+.enedition{outline:2px solid var(--citron-fonce);outline-offset:3px;border-radius:16px}
+.modifiable .enedition>.crayon{display:none}
+.editeur{margin:12px 0 22px;padding:14px 16px 16px;border:1px solid #e3e0d6;border-radius:16px;background:#fff;box-shadow:var(--ombre);
+  font:14.5px/1.5 ui-sans-serif,system-ui,sans-serif;color:var(--encre);break-inside:avoid;column-span:all}
+.editeur .outilsed,.editeur .fin,.editeur .outilsgr{display:flex;flex-wrap:wrap;gap:7px}
+.editeur .fin{margin-top:12px}.editeur .outilsgr{margin-top:7px}
+.editeur .btn:disabled{opacity:.4;cursor:default}
+.editeur .danger{margin-left:auto;color:#9c3d1f}
+.editeur .champ{margin-top:12px}.editeur .champ>.btn{margin-top:7px}
+.editeur .lib{display:block;margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--encre-douce)}
+.editeur input,.editeur textarea,.editeur select{box-sizing:border-box;width:100%;min-width:0;padding:8px 10px;border:1px solid #cfccc1;border-radius:10px;background:#fff;color:inherit;font:inherit;resize:vertical}
+.editeur input:focus,.editeur textarea:focus,.editeur select:focus{outline:2px solid var(--citron-fonce);outline-offset:0;border-color:transparent}
+.editeur textarea{min-height:0;line-height:1.5}
+#zoneModifs{padding:12px 18px 14px;border-top:1px solid var(--trait)}#zoneModifs .hint{margin:0 0 8px}
+.editeur .brut{font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:pre;overflow-x:auto}
+.editeur .rang{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}.editeur .rang .btn{flex:none;min-width:34px;min-height:38px;padding:4px 8px}
+.editeur .rang select{flex:0 0 84px;width:auto}.editeur .serre{flex-wrap:wrap}.editeur .serre input{flex:0 1 92px;width:auto}
+.editeur .grille{display:grid;gap:5px;overflow-x:auto;padding:2px}.editeur .tetiere{font-weight:600;background:#faf9f4}
+.editeur .aide{margin:12px 0 0;font-size:12.5px;color:var(--encre-douce)}
+.editeur code{padding:1px 5px;border-radius:5px;background:#f3f2ec;font:12px ui-monospace,Consolas,monospace}
+.edetat{margin-top:8px;font-size:13.5px}.edetat:empty{display:none}.edetat.ko{color:#9c3d1f}
+@media (max-width:620px){.editeur .rang{flex-wrap:wrap}.editeur .rang textarea{flex:1 1 60%}}
+
 /* ---------- impression : seule la fiche part sur le papier ---------- */
 [hidden]{display:none!important}   /* même sur un élément en flex */
 @media print{
   @page{size:A4;margin:14mm 14mm 16mm}
   body{background:#fff}
   .bar,.panel,.toast,.noprint{display:none!important}
+  .enedition{outline:0}
   .layout{display:block;max-width:none;padding:0}
   .paper{max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
   .k,.u,.fig,.fcle,.duo,.corr{break-inside:avoid}
@@ -434,7 +468,12 @@ body.fige{overflow:hidden}
 }
 /* Sur un écran étroit, une formule trop longue défile chez elle au lieu de pousser la page */
 @media (max-width:560px){
-  .paper math{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+  /* c’est la ligne qui défile, pas la formule : un <math> en bloc empile ses symboles */
+  .paper p,.paper .fcle .f,.paper .eqcl .f{overflow-x:auto;overflow-y:hidden;padding-bottom:.25em}
+}
+@media (max-width:560px){.paper .k>div,.paper .fx>*,.paper .u>div{min-width:0;max-width:100%}}
+.paper .defile{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:.1em 0 .25em}
+@media print{.paper .defile{overflow:visible;max-width:none}
 }
 .paper{--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
 @media print{.paper .codl pre{overflow:visible}}
@@ -598,6 +637,7 @@ body.fige{overflow:hidden}
       <div class="deroule"><div class="biblio" id="biblio"></div>
         <p class="sous note">Gardées dans ce navigateur, sur cet appareil.</p></div>
     </details>
+    <button class="btn" id="btnModifier" aria-pressed="false" disabled>Modifier</button>
     <button class="btn" id="btnHtml" disabled>Télécharger</button>
     <button class="btn jus" id="btnPrint" disabled>Imprimer / PDF</button>
   </nav>
@@ -693,6 +733,7 @@ body.fige{overflow:hidden}
     <details class="etape" id="etape3">
       <summary><span class="num">3</span><span class="titre">Ajuster la fiche</span><span class="resume" id="res3"></span></summary>
       <div class="corps">
+        <p class="hint">Pour corriger la fiche, clique sur « Modifier », en haut de la page.</p>
         <div id="grpEx">
           <p class="mini-lbl" id="lbl3">Exemples</p>
           <div class="seg" id="ex" role="radiogroup" aria-labelledby="lbl3">
@@ -717,7 +758,8 @@ body.fige{overflow:hidden}
       </div>
     </details>
 
-    <p class="version">Lemon v2.11 · 22 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
+    <div id="zoneModifs" hidden></div>
+    <p class="version">Lemon v2.12.1 · 22 décembre 2026 · <span class="n">tes leçons restent sur cet appareil</span></p>
   </aside>
 
   <!-- ===================== FICHE ===================== -->
@@ -4794,6 +4836,7 @@ function recevoirEntrainement(obj){
     if(a){if(a.schema)e.schema=a.schema;else e.svg=a.svg;}
   }
   dernierLot=bilan;
+  for(const x of reporterModifs(ancien,d).perdu)bilan.soucis.push(`${x} : ta modification n’a pas été reprise, ce bloc a changé.`);
   utiliser(d,undefined);memoriser("lecon",JSON.stringify(data));
   return bilan;
 }
@@ -4817,7 +4860,7 @@ function reporterEntrainement(ancien,neuf){
 const simpleTitre=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 function memeFiche(titre,debut){
   const t1=(data.meta||{}).titre;
-  return !t1||!titre||simpleTitre(t1)===simpleTitre(titre)||confirm(
+  return !t1||!titre||[t1,data.meta.titre_ia].some(x=>x&&simpleTitre(x)===simpleTitre(titre))||confirm(
     `${debut} un autre titre :\n\n  fiche ouverte : ${t1}\n  réponse : ${titre}\n\nL’utiliser quand même ?`);
 }
 /* Pose les schémas reçus. Rien n’entre dans la fiche sans avoir été tracé une fois :
@@ -4860,6 +4903,7 @@ function recevoirSchemas(obj){
   if(!lot.poses&&!lot.refus.length&&!lot.soucis.length)throw new Error("la liste « schemas » est vide.");
   dernierLot=lot;
   memoriser("lecon",JSON.stringify(data));
+  retours=[];nbModifs=0;majModifs();
   rendre();
   return lot;
 }
@@ -5076,7 +5120,7 @@ function construireMemo(data,r){
   const meta=data.meta||{};
   const choisis=r.parties&&r.parties.length?new Set(r.parties):null;
   const blocs=(data.blocs||[]).filter(b=>!choisis||choisis.has(String(b.id)));
-  const h=[`<h1>${esc(meta.titre||"Mémo")}</h1>`];
+  const h=[`<h1 data-p="entete">${esc(meta.titre||"Mémo")}</h1>`];
   const st=[meta.matiere?esc(meta.matiere[0].toUpperCase()+meta.matiere.slice(1)):"",esc(meta.niveau||""),"Mémo"]
     .filter(Boolean).join(" · ");
   h.push(`<div class="mt">${st}</div>`);
@@ -5084,11 +5128,11 @@ function construireMemo(data,r){
   else{
     h.push(`<div class="mcols">`);
     for(const b of blocs)
-      h.push(`<section class="mb"><h2>${esc(b.titre||"")}</h2>${(b.items||[]).map(entreeMemo).join("")}</section>`);
+      h.push(`<section class="mb"><h2 data-p="titre ${esc(String(b.id))}">${esc(b.titre||"")}</h2>${(b.items||[]).map((x,k)=>marquer(entreeMemo(x),`${b.id}-${k+1}`)).join("")}</section>`);
     h.push(`</div>`);
   }
   const pie=(data.pieges||[]).map(x=>typeof x==="string"?x:(x&&x.texte)).filter(Boolean).slice(0,3);
-  if(pie.length)h.push(`<p class="mpie"><b>Pièges</b>${pie.map(texteHtml).join(" · ")}</p>`);
+  if(pie.length)h.push(`<p data-p="pieges" class="mpie"><b>Pièges</b>${pie.map(texteHtml).join(" · ")}</p>`);
   h.push(`<div class="pied"><span>${esc(meta.titre||"Mémo")}</span><span>Mémo produit avec Lemon</span></div>`);
   return h.join("\n");
 }
@@ -5473,7 +5517,8 @@ function titreSection(s,i){
   const m=String(s.titre||"").match(/^\s*([0-9IVX]+)\s*[.)·–-]\s*(.*)$/);
   return m?{n:m[1],titre:m[2]}:{n:String(i+1),titre:String(s.titre||"")};
 }
-const bloc=(cl,titre,contenu)=>`<div class="u ${cl}"><h3>${titre}</h3>${contenu}</div>`;
+const marquer=(html,cle)=>html.replace(/^<(div|p)/,`<$1 data-p="${esc(String(cle)).replace(/"/g,"&quot;")}"`);
+const bloc=(cl,titre,contenu,cle)=>`<div${cle?` data-p="${cle}"`:""} class="u ${cl}"><h3>${titre}</h3>${contenu}</div>`;
 const liste=(bal,items)=>`<${bal}>`+items.map(x=>`<li>${texteHtml(x)}</li>`).join("")+`</${bal}>`;
 
 function construireFiche(data,r){
@@ -5490,7 +5535,7 @@ function construireFiche(data,r){
   const part=(r.parties&&r.parties.length&&r.parties.length<toutes)
     ?`${r.parties.length} partie${r.parties.length>1?"s":""} sur ${toutes}`:"toute la leçon";
   const h=[];
-  h.push(`<h1>${esc(meta.titre||"Fiche de révision")}</h1>`);
+  h.push(`<h1 data-p="entete">${esc(meta.titre||"Fiche de révision")}</h1>`);
   const sousTitre=[meta.matiere?esc(meta.matiere[0].toUpperCase()+meta.matiere.slice(1)):"",esc(meta.niveau||"")]
     .filter(Boolean).join(" · ");
   if(sousTitre)h.push(`<div class="mt">${sousTitre}</div>`);
@@ -5499,20 +5544,20 @@ function construireFiche(data,r){
   if(r.plan!==false&&sections.length>1)
     h.push(`<nav class="plan" aria-label="Plan du chapitre">${sections.map((s,i)=>{const t=titreSection(s,i);
       return `<a href="#sec-${esc(String(s.id))}"><i>${t.n}</i>${esc(t.titre)}</a>`;}).join("")}</nav>`);
-  if((data.essentiel||[]).length)h.push(bloc("es","L’essentiel",liste("ul",data.essentiel)));
+  if((data.essentiel||[]).length)h.push(bloc("es","L’essentiel",liste("ul",data.essentiel),"essentiel"));
   if(!sections.length)h.push(`<p class="mt">Aucune partie sélectionnée : coche au moins une partie à réviser.</p>`);
   sections.forEach((s,i)=>{
     const t=titreSection(s,i);
-    h.push(`<h2 id="sec-${esc(String(s.id))}"><i>${t.n}</i>${esc(t.titre)}</h2>`);
-    for(const e of s.elements)h.push(element(e,r,suggestions));
+    h.push(`<h2 id="sec-${esc(String(s.id))}" data-p="titre ${esc(String(s.id))}"><i>${t.n}</i>${esc(t.titre)}</h2>`);
+    for(const e of s.elements)h.push(marquer(element(e,r,suggestions),e.id));
   });
-  if(pieges.length)h.push(bloc("pie","Pièges",liste("ul",pieges.map(p=>p.texte))));
+  if(pieges.length)h.push(bloc("pie","Pièges",liste("ul",pieges.map(p=>p.texte)),"pieges"));
   if(tests.length){
-    h.push(bloc("aut","Auto-test",liste("ol",tests.map(q=>q.question))));
-    h.push(bloc("aut","Réponses de l’auto-test",liste("ol",tests.map(q=>q.reponse))));
+    h.push(bloc("aut","Auto-test",liste("ol",tests.map(q=>q.question)),"autotest"));
+    h.push(bloc("aut","Réponses de l’auto-test",liste("ol",tests.map(q=>q.reponse)),"autotest"));
   }
   if((data.points_incertitude||[]).length)
-    h.push(bloc("aj","Points d’incertitude",liste("ul",data.points_incertitude)));
+    h.push(bloc("aj","Points d’incertitude",liste("ul",data.points_incertitude),"points_incertitude"));
   if(r.hors){
     const noms=[...new Set(Object.keys(retire).map(c=>
       c==="sections"?"parties non choisies":c==="exemples supplémentaires"?c:(PLURIELS[c]||c)))];
@@ -5594,6 +5639,12 @@ function replierFormules(racine){
   }
 }
 function ajusterFormules(racine){
+  /* sur un téléphone, une formule plus large que sa ligne défile dans son propre cadre */
+  if(innerWidth<=620)(racine||document).querySelectorAll("p math,li math,td math,.duo math,.corr math,.vfl math,.mx math").forEach(m=>{
+    const l=m.closest("p,li,td,.duo>div,.corr>div,.vfl span,.mx");
+    if(!l||m.closest(".defile")||m.parentNode.closest("math")||m.getBoundingClientRect().width<=l.clientWidth)return;
+    const s=document.createElement("span");s.className="defile";s.tabIndex=0;m.replaceWith(s);s.appendChild(m);
+  });
   (racine||document).querySelectorAll(".fcle .f,.eqcl .f").forEach(l=>{
     l.style.fontSize="";
     const base=parseFloat(getComputedStyle(l).fontSize)||21;
@@ -5623,7 +5674,8 @@ function rendre(){
   fiche.innerHTML=memo?construireMemo(data,r):construireFiche(data,r);
   replierFormules(fiche);
   ajusterFormules(fiche);                        /* aucune formule ne sort de son cadre */
-  $("#btnPrint").disabled=false;$("#btnHtml").disabled=false;
+  poserCrayons();
+  $("#btnPrint").disabled=false;$("#btnHtml").disabled=false;$("#btnModifier").disabled=false;
   memoriser("reglages",r);
 }
 const DESC_IA={
@@ -5644,6 +5696,401 @@ function majAideProfondeur(){
   $("#hintSch").textContent=p===1?" Les schémas viennent après, avec un second prompt."
     :" Il écrit le cours. L’entraînement, puis les schémas, viennent ensuite.";
 }
+/* ====================== LE BOUTON « MODIFIER » (v2.12) ======================
+   Chaque bloc affiché porte data-p : le nom du passage qu’il montre (« e5 », « essentiel »,
+   « titre s2 »…). Le formulaire travaille sur une copie du passage, la fiche en montre
+   l’aperçu à sa place, et rien n’est écrit dans la leçon avant « Enregistrer ». */
+const T=(k,l,o={})=>({k,l,...o});
+const CH_TITRE=T("titre","Titre",{court:1}),CH_TEXTE=T("texte","Texte"),CH_NOTE=T("note","Note",{court:1});
+const CHAMPS={
+  definition:[CH_TITRE,CH_TEXTE,T("explication","Explication")],
+  methode:[CH_TITRE,T("etapes","Étapes",{genre:"textes",un:"une étape"}),T("explication","Explication")],
+  exercice:[CH_TITRE,T("texte","Énoncé"),T("solution","Solution")],
+  formule_cle:[CH_TITRE,T("f","Formule, sans [[ ]]",{court:1,nu:1}),CH_NOTE],
+  equation:[CH_TITRE,T("eq","Équation chimique, sans [[ ]]",{genre:"textes",un:"une ligne",nu:1}),CH_NOTE],
+  tableau:[CH_TITRE,T("lignes","Tableau",{genre:"grille"}),CH_TEXTE],
+  carte_type:[CH_TITRE,T("cartes","Cartes",{genre:"grille"}),CH_TEXTE],
+  variations:[CH_TITRE,CH_TEXTE,T("nom","Nom de la fonction",{court:1}),T("x","Valeurs de x",{genre:"cases"}),T("signes","Signes, un par intervalle",{genre:"cases"}),
+    T("derivee","Dérivée sous chaque x",{genre:"cases"}),T("valeurs","Valeurs sous chaque x",{genre:"cases"})],
+  seuils:[CH_TITRE,T("grandeur","Grandeur",{court:1}),T("bornes","Bornes",{genre:"cases"}),T("zones","Zones, une de plus que de bornes",{genre:"cases"}),CH_NOTE],
+  vocabulaire:[CH_TITRE,T("entrees","Mots",{genre:"rangs",cols:[["mot","Mot"],["sens","Sens"],["exemple","Exemple"]],un:"un mot"})],
+  reperes:[CH_TITRE,T("entrees","Repères",{genre:"rangs",cols:[["quoi","Quoi"],["valeur","Valeur et unité"],["note","Note"]],un:"un repère"})],
+  notation:[CH_TITRE,T("entrees","Signes",{genre:"rangs",cols:[["signe","Signe"],["sens","Sens"]],un:"un signe"})],
+  vraifaux:[CH_TITRE,T("items","Affirmations",{genre:"rangs",cols:[["affirmation","Affirmation"],["reponse","Réponse","vf"],["pourquoi","Pourquoi"]],un:"une affirmation"})],
+  confondre:[CH_TITRE,T("gauche.titre","À gauche : titre",{court:1}),T("gauche.texte","À gauche : texte"),T("droite.titre","À droite : titre",{court:1}),T("droite.texte","À droite : texte")],
+  erreur:[CH_TITRE,T("faux","Ce qui est faux"),T("juste","Ce qui est juste"),T("texte","Pourquoi")],
+  limite:[CH_TITRE,T("rend","Ce que le modèle explique"),T("echoue","Ce qu’il n’explique pas"),T("issue","La suite")],
+  code:[CH_TITRE,T("code","Programme",{brut:1}),T("sortie","Résultat affiché",{brut:1}),CH_NOTE],
+  /* les blocs qui ne sont pas des éléments */
+  essentiel:[T("l","L’essentiel",{genre:"textes",un:"une ligne"})],
+  points_incertitude:[T("l","Points d’incertitude",{genre:"textes",un:"une ligne"})],
+  pieges:[T("l","Pièges",{genre:"rangs",cols:[["texte","Piège"]],un:"un piège"})],
+  autotest:[T("l","Auto-test",{genre:"rangs",cols:[["question","Question"],["reponse","Réponse"]],un:"une question"})],
+  pieges_memo:[T("l","Pièges",{genre:"textes",un:"un piège"})],
+  section:[CH_TITRE],
+  entete:[CH_TITRE,T("niveau","Classe",{court:1}),T("source","Source",{court:1})],
+  formule:[T("nom","Nom",{court:1}),T("f","Formule, sans [[ ]]",{court:1,nu:1}),CH_NOTE],
+  loi:[T("nom","Nom",{court:1}),CH_TEXTE,CH_NOTE]};
+CHAMPS.propriete=CHAMPS.definition;CHAMPS.def=CHAMPS.loi;
+const LISTES=["essentiel","points_incertitude","pieges","autotest"];
+const copie=x=>JSON.parse(JSON.stringify(x));
+let edition=null,retours=[],nbModifs=0,reponseIA="";
+
+/* Où se trouve un passage : {type, valeur, ecrire(v), liste?, rang?} */
+function lieuDe(d,cle){
+  if(cle==="entete")return{type:"entete",valeur:d.meta||(d.meta={}),ecrire:v=>{d.meta=v;}};
+  if(LISTES.includes(cle)){
+    const textes=cle==="essentiel"||cle==="points_incertitude"||estMemo(d);
+    return{type:cle==="pieges"&&estMemo(d)?"pieges_memo":cle,valeur:{l:tab(d[cle]).map(x=>textes&&x&&typeof x==="object"?x.texte||"":x)},ecrire:v=>{d[cle]=tab(v.l);}};
+  }
+  if(cle.startsWith("titre ")){
+    const s=blocsDe(d).find(x=>String(x.id)===cle.slice(6));
+    return s&&{type:"section",valeur:s,ecrire:v=>{s.titre=v.titre||"";}};
+  }
+  for(const s of blocsDe(d)){
+    const l=tab(estMemo(d)?s.items:s.elements);
+    const i=estMemo(d)?l.findIndex((x,k)=>`${s.id}-${k+1}`===cle):l.findIndex(x=>x.id===cle);
+    if(i>=0)return{type:l[i].type,valeur:l[i],ecrire:v=>{l[i]=v;},liste:l,rang:i,section:s};
+  }
+  return null;
+}
+const champsDe=t=>CHAMPS[t]||[CH_TITRE,CH_TEXTE];
+const lireChemin=(o,k)=>k.split(".").reduce((x,c)=>x==null?x:x[c],o);
+function ecrireChemin(o,k,v){const c=k.split("."),f=c.pop();for(const x of c)o=o[x]&&typeof o[x]==="object"?o[x]:(o[x]={});if(v===undefined)delete o[f];else o[f]=v;}
+/* un tableau et une carte d’identité se modifient dans la même grille */
+const enGrille=e=>e.type==="tableau"?[tab(e.colonnes).map(String),...tab(e.lignes).map(l=>tab(l).map(x=>String(x??"")))]
+  :[["",...tab(e.champs).map(String)],...tab(e.cartes).map(c=>[c.nom||"",...tab(c.valeurs).map(x=>String(x??""))])];
+function deGrille(e,g){
+  if(e.type==="tableau"){e.colonnes=g[0];e.lignes=g.slice(1);}
+  else{e.champs=g[0].slice(1);e.cartes=g.slice(1).map((l,i)=>({...tab(e.cartes)[i],nom:l[0],valeurs:l.slice(1)}));}
+}
+
+/* ---------- Les boutons sur la fiche ---------- */
+function poserCrayons(){
+  fiche.querySelectorAll("[data-p]").forEach(b=>{
+    if(b.dataset.p==="autotest"&&b!==fiche.querySelector('[data-p="autotest"]'))return;
+    const x=document.createElement("button");
+    x.type="button";x.className="crayon noprint";x.title="Modifier ce bloc";    x.setAttribute("aria-label","Modifier ce bloc");
+    x.addEventListener("click",()=>ouvrirEditeur(b.dataset.p));
+    b.appendChild(x);
+  });
+  if(edition)monterEditeur();
+}
+/* le bouton du haut montre ou cache les boutons des blocs */
+function modeModifier(oui){
+  if(!oui&&edition){
+    if(edition.sale&&!enregistrerEdition())return;       /* ce qui est en cours est gardé */
+    edition=null;rendre();
+  }
+  fiche.classList.toggle("modifiable",oui);
+  const b=$("#btnModifier");b.setAttribute("aria-pressed",oui);b.textContent=oui?"Terminer":"Modifier";
+}
+$("#btnModifier").addEventListener("click",()=>modeModifier(!fiche.classList.contains("modifiable")));
+function ouvrirEditeur(cle){
+  if(edition){
+    if(edition.cle===cle)return;
+    if(edition.sale&&!enregistrerEdition())return;       /* le bloc en cours est gardé, pas perdu */
+    edition=null;
+  }
+  const l=lieuDe(data,cle);if(!l)return;
+  edition={cle,type:l.type,brouillon:copie(l.valeur),sale:false,defauts:new Set(controlerTout(data))};
+  rendre();
+  const f=$("#editeur");if(f){f.scrollIntoView({block:"nearest"});const c=f.querySelector("textarea,input");if(c)c.focus({preventScroll:true});}
+}
+const controlerTout=d=>estMemo(d)?validerMemo(d):valider(d);
+/* la leçon telle qu’elle serait avec le brouillon */
+function essaiEdition(){
+  const d=copie(data),l=lieuDe(d,edition.cle),v=nettoyerBrouillon(copie(edition.brouillon),edition.type,l.valeur);
+  l.ecrire(v);return d;
+}
+function nettoyerBrouillon(v,type,origine){
+  /* un champ auquel on n’a pas touché reste exactement comme il était */
+  const pareil=(x,y)=>{const f=z=>JSON.stringify([].concat(z??[]).map(t=>t&&typeof t==="object"?t:String(t)));return f(x)===f(y);};
+  const net=(x,c)=>typeof x!=="string"?x:c&&c.brut?x.replace(/\s+$/,""):x.replace(/\s*\n\s*/g," ").trim();
+  for(const c of champsDe(type)){
+    if(c.genre==="grille"?JSON.stringify(enGrille(v))===JSON.stringify(enGrille(origine)):pareil(lireChemin(v,c.k),lireChemin(origine,c.k))){
+      if(c.genre!=="grille"&&lireChemin(origine,c.k)!==undefined)ecrireChemin(v,c.k,copie(lireChemin(origine,c.k)));
+      else if(c.genre!=="grille"&&lireChemin(v,c.k)!==undefined)ecrireChemin(v,c.k,undefined);
+      continue;
+    }
+    if(c.genre==="grille"){deGrille(v,enGrille(v).map(l=>l.map(x=>net(x))));continue;}
+    let x=lireChemin(v,c.k);
+    if(c.genre==="textes"){x=[].concat(x||[]).map(y=>net(String(y))).filter(Boolean);if(c.k==="eq"&&x.length===1)x=x[0];}
+    else if(c.genre==="cases")x=tab(x).map(y=>net(String(y??"")));
+    else if(c.genre==="rangs")x=tab(x).map(o=>{o={...o};for(const [k,,g] of c.cols){if(g==="vf")o[k]=!!o[k];else{o[k]=net(String(o[k]??""));if(!o[k])delete o[k];}}return o;})
+      .filter(o=>c.cols.some(([k,,g])=>g!=="vf"&&o[k]));
+    else x=net(x==null?"":String(x),c);
+    const vide=x===""||(Array.isArray(x)&&!x.length&&c.k!=="l");
+    if(vide&&lireChemin(v,c.k)===undefined)continue;
+    ecrireChemin(v,c.k,vide?undefined:x);
+  }
+  if(type!=="code")convertirLatexPartout(v,[]);
+  return v;
+}
+
+/* ---------- Le formulaire ---------- */
+function monterEditeur(){
+  const blocs=[...fiche.querySelectorAll(`[data-p="${CSS.escape(edition.cle)}"]`)];
+  if(!blocs.length)return;                              /* masqué par les réglages : le brouillon attend */
+  blocs.forEach(b=>b.classList.add("enedition"));
+  const l=lieuDe(data,edition.cle),f=document.createElement("form"),E=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n;};
+  f.id="editeur";f.className="editeur noprint";f.noValidate=true;
+  const v=edition.brouillon;let dernier=null;
+  const change=()=>{edition.sale=true;clearTimeout(edition.minuterie);edition.minuterie=setTimeout(apercevoir,180);};
+  const refaire=()=>{edition.sale=true;monter();apercevoir();};
+  const saisie=(val,ecrire,o={})=>{
+    const n=E(o.court?"input":"textarea",o.brut?"brut":"");
+    if(!o.court)n.rows=o.brut?Math.min(14,String(val).split("\n").length+1):1;
+    n.value=val;if(o.nom)n.setAttribute("aria-label",o.nom);if(o.nu||o.brut)n.dataset.nu="1";
+    const haut=()=>{if(!o.court&&!o.brut){n.style.height="auto";n.style.height=n.scrollHeight+2+"px";}};
+    n.addEventListener("input",()=>{ecrire(n.value);haut();change();});n.addEventListener("focus",()=>{dernier=n;});
+    requestAnimationFrame(haut);return n;
+  };
+  const petit=(t,nom,f2,off)=>{const b=E("button","btn mini",t);b.type="button";b.disabled=!!off;if(nom)b.setAttribute("aria-label",nom);b.addEventListener("click",f2);return b;};
+  const zone=E("div","champs");
+  function monter(){
+    zone.textContent="";
+    champsDe(edition.type).forEach((c,ic)=>{
+      const g=E("div","champ"),id="ed"+ic;
+      const lab=E(c.genre?"p":"label","lib",c.l);if(!c.genre)lab.htmlFor=id;g.appendChild(lab);
+      if(!c.genre){const n=saisie(String(lireChemin(v,c.k)??""),x=>ecrireChemin(v,c.k,x),c);n.id=id;g.appendChild(n);}
+      else if(c.genre==="textes"){
+        const t=[].concat(lireChemin(v,c.k)||[]).map(String);ecrireChemin(v,c.k,t);
+        t.forEach((x,i)=>{const r=E("div","rang");r.append(saisie(x,y=>{t[i]=y;},{nom:`${c.l}, ${i+1}`,nu:c.nu}),
+          petit("↑",`Monter la ligne ${i+1}`,()=>{[t[i-1],t[i]]=[t[i],t[i-1]];refaire();},!i),petit("✕",`Retirer la ligne ${i+1}`,()=>{t.splice(i,1);refaire();}));g.appendChild(r);});
+        g.appendChild(petit(`Ajouter ${c.un}`,"",()=>{t.push("");refaire();zone.querySelectorAll(".champ")[ic].querySelectorAll("textarea")[t.length-1].focus();}));
+      }
+      else if(c.genre==="cases"){
+        const t=tab(lireChemin(v,c.k)).map(x=>String(x??""));ecrireChemin(v,c.k,t);const r=E("div","rang serre");
+        t.forEach((x,i)=>r.appendChild(saisie(x,y=>{t[i]=y;},{court:1,nom:`${c.l}, ${i+1}`})));
+        r.append(petit("+","Ajouter une case",()=>{t.push("");refaire();}),petit("−","Retirer la dernière case",()=>{t.pop();refaire();},!t.length));g.appendChild(r);
+      }
+      else if(c.genre==="rangs"){
+        const t=tab(lireChemin(v,c.k)).map(x=>typeof x==="string"?{[c.cols[0][0]]:x}:x);ecrireChemin(v,c.k,t);
+        t.forEach((o,i)=>{const r=E("div","rang");
+          for(const [k,nom,genre] of c.cols){
+            if(genre==="vf"){const s=E("select");s.setAttribute("aria-label",`${nom} ${i+1}`);s.innerHTML='<option value="1">Vrai</option><option value="">Faux</option>';s.value=o[k]?"1":"";s.addEventListener("change",()=>{o[k]=!!s.value;change();});r.appendChild(s);}
+            else{const n=saisie(String(o[k]??""),y=>{o[k]=y;},{nom:`${nom} ${i+1}`});n.placeholder=nom;r.appendChild(n);}
+          }
+          r.appendChild(petit("✕",`Retirer la ligne ${i+1}`,()=>{t.splice(i,1);refaire();}));g.appendChild(r);});
+        g.appendChild(petit(`Ajouter ${c.un}`,"",()=>{const s=t.length?t[t.length-1].section:(tab(data.sections)[0]||{}).id;t.push(edition.cle==="pieges"||edition.cle==="autotest"?{section:s}:{});refaire();}));
+      }
+      else{
+        const t=enGrille(v),large=Math.max(1,...t.map(x=>x.length));t.forEach(x=>{while(x.length<large)x.push("");});
+        const gr=E("div","grille");gr.style.gridTemplateColumns=`repeat(${large},minmax(90px,1fr))`;
+        t.forEach((x,i)=>x.forEach((y,j)=>{const n=saisie(y,z=>{t[i][j]=z;deGrille(v,t);},{nom:`Ligne ${i+1}, colonne ${j+1}`});if(!i)n.classList.add("tetiere");gr.appendChild(n);}));
+        const outils=E("div","outilsgr"),agir=h=>()=>{h();deGrille(v,t);refaire();};
+        outils.append(petit("Ajouter une ligne","",agir(()=>t.push(t[0].map(()=>"")))),petit("Retirer la dernière ligne","",agir(()=>t.pop()),t.length<3),
+          petit("Ajouter une colonne","",agir(()=>t.forEach(x=>x.push("")))),petit("Retirer la dernière colonne","",agir(()=>t.forEach(x=>x.pop())),large<3));
+        g.append(gr,outils);
+      }
+      zone.appendChild(g);
+    });
+    if(v.schema||v.svg||v.figure){
+      const p=E("div","champ");p.appendChild(petit("Retirer le schéma","",()=>{for(const k of ["schema","svg","figure","schema_voulu"])delete v[k];refaire();}));zone.appendChild(p);
+    }
+  }
+  monter();
+  const entourer=(a,b)=>()=>{
+    const n=dernier&&f.contains(dernier)?dernier:zone.querySelector("textarea,input");if(!n)return;
+    if(n.dataset.nu){toast("Ce champ s’écrit sans gras et sans [[ ]].");n.focus();return;}
+    const i=n.selectionStart,j=n.selectionEnd,s=n.value.slice(i,j);
+    n.setRangeText(a+s+b,i,j,"end");n.focus();n.setSelectionRange(i+a.length,i+a.length+s.length);n.dispatchEvent(new Event("input"));
+  };
+  const garde=b=>{b.addEventListener("mousedown",e=>e.preventDefault());return b;};
+  const mise=E("div","outilsed");
+  if(edition.type!=="code"&&edition.type!=="entete")mise.append(garde(petit("Gras","Mettre la sélection en gras",entourer("**","**"))),garde(petit("Formule","Écrire la sélection en formule",entourer("[[ "," ]]"))));
+  if(l.liste){
+    const vus=[...fiche.querySelectorAll("[data-p]")].map(x=>x.dataset.p),cles=l.liste.map((x,k)=>estMemo(data)?`${l.section.id}-${k+1}`:x.id);
+    const voisin=pas=>{for(let k=l.rang+pas;k>=0&&k<cles.length;k+=pas)if(vus.includes(cles[k]))return k;return -1;};
+    mise.append(petit("Monter","Monter le bloc",()=>deplacer(voisin(-1)),voisin(-1)<0),petit("Descendre","Descendre le bloc",()=>deplacer(voisin(1)),voisin(1)<0));
+    const s=petit("Supprimer","Supprimer le bloc",supprimer);s.classList.add("danger");mise.append(s);
+  }
+  const aide=E("p","aide");
+  if(edition.type!=="code"&&edition.type!=="entete")aide.innerHTML="<code>**gras**</code> · <code>[[ formule ]]</code> · fraction <code>{a|b}</code> · indice <code>u_n</code> · puissance <code>x^2</code> · grec <code>[[ omega ]]</code>";
+  const etat=E("div","edetat");etat.id="edetat";etat.setAttribute("role","status");
+  const fin=E("div","fin"),ok=E("button","btn jus","Enregistrer"),non=E("button","btn","Annuler");ok.type="submit";non.type="button";
+  non.addEventListener("click",fermerEditeur);fin.append(ok,non);
+  f.append(mise,zone,aide,etat,fin);
+  f.addEventListener("submit",e=>{e.preventDefault();if(enregistrerEdition())fermerApres();});
+  f.addEventListener("keydown",e=>{
+    if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();f.requestSubmit();}
+    else if(e.key==="Enter"&&e.target.tagName==="INPUT")e.preventDefault();
+    else if(e.key==="Escape"){e.preventDefault();fermerEditeur();}
+  });
+  blocs[blocs.length-1].after(f);
+  if(edition.sale)apercevoir();
+}
+/* la fiche montre le bloc tel qu’il sera ; un défaut de forme est dit tout de suite */
+function apercevoir(){
+  if(!edition)return true;
+  const z=$("#edetat"),dire=(t,k)=>{if(z){z.textContent=t;z.className="edetat"+(k?" ko":"");}};
+  try{
+    const d=essaiEdition(),boite=document.createElement("div");
+    boite.innerHTML=estMemo(d)?construireMemo(d,reglages()):construireFiche(d,reglages());
+    const q=`[data-p="${CSS.escape(edition.cle)}"]`,neufs=[...boite.querySelectorAll(q)];
+    const vieux=[...fiche.querySelectorAll(q)];
+    vieux.forEach((b,i)=>{if(neufs[i]){neufs[i].classList.add("enedition");b.replaceWith(neufs[i]);}});
+    fiche.querySelectorAll(q).forEach(b=>{replierFormules(b);ajusterFormules(b);});
+    const err=controlerTout(d).filter(x=>!edition.defauts.has(x));
+    dire(err.length?"À corriger : "+err.map(x=>{const i=x.indexOf(" : ");return i<0?x:x.slice(i+3);}).join(" "):"",err.length);
+    return true;
+  }catch(e){dire("Ce bloc ne peut pas s’afficher ainsi : il manque quelque chose.",true);return false;}
+}
+function fermerEditeur(){
+  if(edition&&edition.sale&&!confirm("Abandonner cette modification ?"))return;
+  fermerApres();
+}
+function fermerApres(){
+  const cle=edition&&edition.cle;if(edition)clearTimeout(edition.minuterie);edition=null;rendre();
+  const b=cle&&fiche.querySelector(`[data-p="${CSS.escape(cle)}"] .crayon`);if(b)b.focus({preventScroll:true});
+}
+
+/* ---------- Écrire dans la leçon, et pouvoir revenir ---------- */
+function avantChangement(){retours.push(JSON.stringify(data));if(retours.length>40)retours.shift();}
+function apresChangement(texte,ancienTitre){
+  nbModifs++;
+  derniersDefauts=controlerTout(data);dernierRapport=[];
+  memoriser("lecon",JSON.stringify(data));
+  /* la leçon déjà rangée dans « Mes leçons » suit les modifications */
+  const titre=(data.meta&&data.meta.titre)||"Leçon sans titre",l=biblio(),i=l.findIndex(x=>x.titre===(ancienTitre===undefined?titre:ancienTitre));
+  if(i>=0){l[i]={titre,json:JSON.stringify(data)};memoriser("biblio",l);majBiblio();}
+  afficherEtat(derniersDefauts,titre,null);
+  majModifs(i>=0);majEtapes(false);toast(texte);
+}
+function majModifs(rangee){
+  const z=$("#zoneModifs");if(!z)return;
+  z.hidden=!retours.length;if(z.hidden){z.innerHTML="";return;}
+  z.innerHTML=`<p class="hint">${nbModifs} modification${nbModifs>1?"s":""} sur cette fiche.${rangee?" « Mes leçons » est à jour.":" Pour la garder, enregistre-la dans tes leçons."}</p>`
+    +`<div class="lignebtn"><button class="btn mini" id="btnRetour">Annuler la dernière</button>${rangee?"":`<button class="btn mini" id="btnGarder">Enregistrer dans mes leçons</button>`}</div>`;
+  $("#btnRetour").addEventListener("click",revenir);
+  if(!rangee)$("#btnGarder").addEventListener("click",()=>{$("#btnEnreg").click();majModifs(true);});
+}
+function revenir(){
+  if(!retours.length)return;
+  if(edition){if(edition.sale&&!confirm("Abandonner la modification en cours ?"))return;edition=null;}
+  const t=(data.meta||{}).titre||"Leçon sans titre";
+  data=JSON.parse(retours.pop());nbModifs=Math.max(0,nbModifs-2);
+  apresChangement("Modification annulée.",t);if(!retours.length)nbModifs=0;
+  listerPartiesSansPerdre();rendre();
+}
+function listerPartiesSansPerdre(){
+  const off=new Set([...document.querySelectorAll("#parties input:not(:checked)")].map(x=>x.value));
+  listerParties();document.querySelectorAll("#parties input").forEach(x=>{if(off.has(x.value))x.checked=false;});
+}
+/* ce que l’IA avait écrit : c’est à cela qu’on reconnaîtra le bloc si on recolle sa réponse */
+const empreinte=e=>({id:e.id,type:e.type,titre:e.titre||"",...(e.titre?{}:{debut:String(e.texte||e.f||e.code||"").slice(0,60)})});
+function enregistrerEdition(){
+  if(!edition)return false;
+  if(!edition.sale)return true;
+  clearTimeout(edition.minuterie);
+  if(!apercevoir())return false;
+  const {cle,type}=edition,d=essaiEdition(),t=(data.meta||{}).titre||"Leçon sans titre";
+  if(JSON.stringify(d)===JSON.stringify(data)){edition.sale=false;return true;}
+  avantChangement();
+  const vieux=lieuDe(data,cle).valeur,l=lieuDe(d,cle),m=d.meta||(d.meta={});
+  if(l.liste&&!estMemo(d)){if(!l.valeur.modifie)l.valeur.modifie=empreinte(vieux);}
+  else if(!estMemo(d)){
+    m.modifs={...(m.modifs||{}),[cle]:true};
+    if(cle==="entete"&&!m.titre_ia&&vieux.titre&&vieux.titre!==m.titre)m.titre_ia=vieux.titre;
+  }
+  data=d;edition.sale=false;
+  apresChangement("Modification enregistrée.",t);
+  if(type==="section")listerPartiesSansPerdre();
+  return true;
+}
+function deplacer(but){
+  if(but<0||(edition.sale&&!enregistrerEdition()))return;
+  avantChangement();
+  const l=lieuDe(data,edition.cle),pas=but>l.rang?1:-1;
+  const [x]=l.liste.splice(l.rang,1);l.liste.splice(but,0,x);
+  if(estMemo(data))edition.cle=`${l.section.id}-${but+1}`;else l.section.ordre=true;
+  apresChangement(pas<0?"Bloc monté.":"Bloc descendu.");rendre();
+  const b=fiche.querySelector(`[data-p="${CSS.escape(edition.cle)}"]`);if(b)b.scrollIntoView({block:"center"});
+}
+function supprimer(){
+  avantChangement();
+  const l=lieuDe(data,edition.cle),x=l.valeur;
+  l.liste.splice(l.rang,1);
+  if(!estMemo(data)){
+    data.meta.retires=tab(data.meta.retires).concat(x.modifie||empreinte(x));
+    elementsDe(data).forEach(e=>{if(e.pour===x.id)delete e.pour;});
+  }
+  clearTimeout(edition.minuterie);edition=null;
+  apresChangement("Bloc supprimé. « Annuler la dernière » est dans le panneau.");
+  listerPartiesSansPerdre();rendre();
+}
+
+/* ---------- Recoller une réponse de l’IA sans perdre ses modifications ---------- */
+function reporterModifs(ancien,neuf){
+  const bilan={garde:0,perdu:[]};
+  if(!ancien||!neuf||estMemo(ancien)||estMemo(neuf))return bilan;
+  const a=ancien.meta||{},n=neuf.meta||(neuf.meta={});
+  if(simpleTitre(a.titre)!==simpleTitre(n.titre))return bilan;
+  const dedans=new Set(tab(neuf.sections).map(s=>s.id));
+  const trouver=(m,strict)=>{
+    const l=elementsDe(neuf).filter(e=>e.type===m.type);
+    if(m.titre)return l.find(e=>e.id===m.id&&simpleTitre(e.titre)===simpleTitre(m.titre))||l.find(e=>simpleTitre(e.titre)===simpleTitre(m.titre));
+    const e=l.find(x=>x.id===m.id&&!x.titre);
+    return e&&(!strict||String(e.texte||e.f||e.code||"").slice(0,60)===m.debut)?e:null;
+  };
+  const place=(e,f)=>{for(const s of neuf.sections){const i=tab(s.elements).indexOf(e);if(i>=0){f(s.elements,i);return;}}};
+  for(const s of tab(ancien.sections)){
+    for(const e of tab(s.elements))if(e.modifie){
+      const deja=elementsDe(neuf).find(x=>x.id===e.id&&x.modifie);
+      if(deja){bilan.garde++;continue;}
+      const c=trouver(e.modifie);
+      if(!c){if(dedans.has(s.id))bilan.perdu.push(e.titre||LABELS[e.type]||e.id);continue;}
+      const v=copie(e);v.id=c.id;if(c.pour)v.pour=c.pour;else delete v.pour;
+      if(!v.schema&&!v.svg&&(c.schema||c.svg)&&v.schema_voulu){if(c.schema)v.schema=c.schema;else v.svg=c.svg;}
+      place(c,(l,i)=>{l[i]=v;});bilan.garde++;
+    }
+  }
+  for(const m of tab(a.retires)){
+    /* un autre bloc du même nom est toujours là : seul le même identifiant compte */
+    const autre=m.titre&&elementsDe(ancien).some(e=>e.type===m.type&&simpleTitre(e.titre)===simpleTitre(m.titre));
+    const c=trouver(m,true);if(!c||(autre&&c.id!==m.id)||elementsDe(ancien).some(e=>e.id===c.id))continue;
+    place(c,(l,i)=>l.splice(i,1));elementsDe(neuf).forEach(e=>{if(e.pour===c.id)delete e.pour;});bilan.garde++;
+  }
+  if(a.retires)n.retires=a.retires;
+  for(const s of tab(ancien.sections))if(s.ordre){
+    const t=neuf.sections.find(x=>x.id===s.id),rang=new Map(tab(s.elements).map((e,i)=>[e.id,i]));
+    if(t&&tab(t.elements).every(e=>rang.has(e.id))){t.elements.sort((x,y)=>rang.get(x.id)-rang.get(y.id));t.ordre=true;bilan.garde++;}
+  }
+  for(const k of Object.keys(a.modifs||{})){
+    if(k==="entete"){for(const c of ["titre","niveau","source","titre_ia"])if(a[c]!==undefined)n[c]=a[c];}
+    else if(k.startsWith("titre ")){const x=ancien.sections.find(s=>s.id===k.slice(6)),y=neuf.sections.find(s=>s.id===k.slice(6));if(!x||!y)continue;y.titre=x.titre;}
+    else if(k==="pieges"||k==="autotest"){const la=new Set(tab(ancien[k]).map(x=>x.section));neuf[k]=copie(tab(ancien[k])).concat(tab(neuf[k]).filter(x=>!la.has(x.section)));}
+    else neuf[k]=copie(tab(ancien[k]));
+    bilan.garde++;
+  }
+  if(a.modifs)n.modifs={...a.modifs};
+  return bilan;
+}
+/* l’en-tête du bilan, avec de quoi repartir de la réponse brute */
+function direModifs(b,brut){
+  if(!b.garde&&!b.perdu.length)return;
+  const g=b.garde;reponseIA=brut||"";
+  const z=$("#etat");
+  z.insertAdjacentHTML("afterbegin",`<div class="bilan">${g?`<b>✓ ${g>1?`Tes ${g} modifications ont été gardées`:"Ta modification a été gardée"}</b>`:""}`
+    +(b.perdu.length?`<ul>${b.perdu.map(x=>`<li>${esc(x)} : ta modification n’a pas été reprise, ce bloc a changé dans la réponse de l’IA.</li>`).join("")}</ul>`:"")
+    +(reponseIA&&g?`<div class="lignebtn"><button class="btn mini" id="btnOublier">Oublier mes modifications</button></div>`:"")+`</div>`);
+  const o=$("#btnOublier");
+  if(o)o.addEventListener("click",()=>{
+    if(!confirm("Remplacer tes modifications par la réponse de l’IA ?"))return;
+    oublierModifs(data);lireTexte(reponseIA);
+  });
+}
+const aDesModifs=d=>!!(d&&!estMemo(d)&&d.meta&&(d.meta.modifs||d.meta.retires||tab(d.sections).some(s=>s.ordre||tab(s.elements).some(e=>e&&e.modifie))));
+function oublierModifs(d){
+  const m=d.meta||{};if(m.titre_ia)m.titre=m.titre_ia;
+  delete m.modifs;delete m.retires;delete m.titre_ia;
+  tab(d.sections).forEach(s=>{delete s.ordre;tab(s.elements).forEach(e=>delete e.modifie);});
+}
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==="z"&&retours.length&&!edition&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")){e.preventDefault();revenir();}
+});
+
 /* ---------- Alphabet grec et symboles : un banc d’essai pour les formules ---------- */
 {
   const min="alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi pi rho sigma tau upsilon phi chi psi omega".split(" ");
@@ -5779,6 +6226,7 @@ function fusionner(ancien,neuf){
   return {data:d,ajoutees,remplacees};
 }
 function utiliser(obj,texteBrut){
+  edition=null;retours=[];nbModifs=0;majModifs();
   /* On répare ce qui peut l'être sans rien inventer, AVANT de valider : ce qui
      reste signalé après coup est ce qu'aucun programme ne peut deviner. */
   dernierRapport=reparer(obj);
@@ -5840,7 +6288,7 @@ function promptReparation(defauts){
   const liste=[...cibles].map(([k,l],i)=>{
     let v=connus.get(k).lire();
     if(v&&typeof v==="object"){
-      v={...v};delete v.entrainement;delete v.schema_voulu;
+      v={...v};delete v.entrainement;delete v.modifie;delete v.schema_voulu;
       if(!l.some(x=>/sch[ée]ma|SVG/.test(x))){delete v.schema;delete v.svg;}
     }
     return `${i+1}. "remplace": "${connus.get(k).nom}"\n   Défaut : ${l.join(" ")}\n   Actuel : ${JSON.stringify(v)}`;});
@@ -5884,6 +6332,7 @@ function recevoirCorrections(obj){
     data=essai;bilan.poses++;
   }
   derniersDefauts=controler(data);dernierRapport=[];
+  retours=[];nbModifs=0;majModifs();
   memoriser("lecon",JSON.stringify(data));
   afficherEtat(derniersDefauts,(data.meta&&data.meta.titre)||"sans titre",null,bilan);
   rendre();
@@ -5898,8 +6347,15 @@ async function copierReparation(){
     toast("Copie impossible : le prompt est dans la zone de texte.");}
 }
 function lireTexte(txt){
+  if(edition){if(edition.sale&&!confirm("Une modification est en cours sur la fiche. L’abandonner ?"))return;edition=null;}
   try{
     let obj=chargerJson(txt);
+    /* la fiche a été renommée à la main : la réponse de l’IA porte encore l’ancien titre */
+    const m0=data&&data.meta||{},ob=obj&&obj.sections&&obj.meta;
+    if(ob&&m0.titre_ia&&simpleTitre(ob.titre)===simpleTitre(m0.titre_ia)&&!aDesModifs(obj))ob.titre=m0.titre;
+    if(obj&&(obj.sections||obj.blocs)&&aDesModifs(data)&&simpleTitre((obj.meta||{}).titre)!==simpleTitre(m0.titre)
+      &&!biblio().some(x=>x.titre===m0.titre)
+      &&!confirm(`« ${m0.titre||"Leçon sans titre"} » a des modifications qui ne sont pas dans « Mes leçons ».\n\nOuvrir l’autre leçon et les perdre ?`)){rendre();return;}
     if(obj&&obj.vide===true)throw new Error("L’IA indique que cette partie n’existe pas dans la leçon.");
     if(obj&&obj.entrainement&&!obj.sections){         /* la réponse au deuxième prompt */
       const b=recevoirEntrainement(obj);
@@ -5933,27 +6389,32 @@ function lireTexte(txt){
     if(ajout){
       devinerEtape(obj);
       reparer(obj);                                /* on répare la partie avant de la coudre */
-      const f=fusionner(data,obj);
+      const dejaModif=aDesModifs(obj),f=fusionner(data,obj);
       if(parEtapes(obj)&&!parEtapes(f.data)){          /* le début de la leçon était complet : il le reste */
         const la=new Set(tab(obj.sections).map(x=>x.id));
         f.data.meta.etape="cours";for(const x of f.data.sections)if(!la.has(x.id))x.entrainement="fait";
       }
       reporterEntrainement(data,f.data);reporterSchemas(data,f.data);
+      const bm=dejaModif?null:reporterModifs(data,f.data);
       utiliser(f.data,JSON.stringify(f.data));
+      if(bm&&bm.perdu.length)direModifs({garde:0,perdu:bm.perdu});
       toast(f.ajoutees?`Partie ajoutée : ${data.sections.length} parties en tout.`
                       :"Partie remplacée.");
       majEtapes(true);return;
     }
-    if(data&&!estMemo(data)&&!estMemo(obj)){devinerEtape(obj);normaliserDemandes(obj);reporterEntrainement(data,obj);reporterSchemas(data,obj);}
+    let bm=null;const aReporter=aDesModifs(data)&&!aDesModifs(obj);
+    if(data&&!estMemo(data)&&!estMemo(obj)){devinerEtape(obj);normaliserDemandes(obj);reporterEntrainement(data,obj);reporterSchemas(data,obj);
+      if(aReporter)bm=reporterModifs(data,obj);}
     else devinerEtape(obj);
     utiliser(obj,txt);
-    if(etapeSuivante()){$("#json").value="";memoriser("lecon",JSON.stringify(data));}
+    if(bm)direModifs(bm,txt);
+    if(bm||etapeSuivante()){$("#json").value="";memoriser("lecon",JSON.stringify(data));}
     majEtapes(true);
   }
   catch(e){
     /* une réponse illisible ne doit pas emporter la leçon déjà lue : on signale, on garde. */
     const avait=!!data;
-    if(!avait){data=null;$("#btnPrint").disabled=true;$("#btnHtml").disabled=true;}
+    if(!avait){data=null;$("#btnModifier").disabled=true;$("#btnPrint").disabled=true;$("#btnHtml").disabled=true;}
     const z=$("#etat");z.className="etat ko";
     z.innerHTML="⚠ JSON illisible : "+esc(e.message)+
       "<ul><li>Vérifie que tu as copié tout le bloc, de la première accolade à la dernière.</li>"
@@ -6152,6 +6613,7 @@ $("#btnHtml").addEventListener("click",()=>{
   const css=$("#ficheCss").textContent;
   const defs=$("#defs").outerHTML;
   const propre=fiche.cloneNode(true);propre.querySelectorAll(".noprint").forEach(x=>x.remove());
+  propre.querySelectorAll("[data-p]").forEach(x=>{x.removeAttribute("data-p");x.classList.remove("enedition");});
   const doc=`<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(titre)}</title>
 <style>:root{--co:#b8652f;--cv:#4f7a5a}body{margin:0;background:#fff}
